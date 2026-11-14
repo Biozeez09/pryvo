@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Pryvo typography check: Hausa hooked letters</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600&family=Noto+Sans:wght@400;600&family=Poppins:wght@500;600&family=Space+Grotesk:wght@400&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --ink: #0b1f3a;
+        --muted: #5b6b82;
+        --line: #dde3ec;
+        --brand: #2563eb;
+        --accent: #047857;
+        --bg: #ffffff;
+        --surface: #f6f8fb;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        padding: 40px 24px 72px;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Space Grotesk", "Noto Sans", system-ui, sans-serif;
+        line-height: 1.65;
+      }
+
+      main {
+        max-width: 960px;
+        margin: 0 auto;
+      }
+
+      h1 {
+        margin: 0 0 8px;
+        font-family: "Poppins", "Noto Sans", system-ui, sans-serif;
+        font-size: 2rem;
+        font-weight: 600;
+        letter-spacing: -0.02em;
+        line-height: 1.2;
+      }
+
+      .lead {
+        margin: 0 0 32px;
+        color: var(--muted);
+        max-width: 70ch;
+      }
+
+      h2 {
+        margin: 40px 0 12px;
+        font-family: "Poppins", "Noto Sans", system-ui, sans-serif;
+        font-size: 1.25rem;
+        font-weight: 600;
+        letter-spacing: -0.01em;
+      }
+
+      .panel {
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        background: var(--surface);
+        padding: 20px;
+        margin-bottom: 16px;
+      }
+
+      .meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px 16px;
+        margin-bottom: 12px;
+        font-size: 0.8125rem;
+        color: var(--muted);
+      }
+
+      .tag {
+        display: inline-block;
+        padding: 2px 8px;
+        border-radius: 999px;
+        background: #e8eefb;
+        color: var(--brand);
+        font-size: 0.75rem;
+        font-weight: 600;
+      }
+
+      .sample {
+        margin: 0;
+        font-size: 1.5rem;
+        line-height: 1.5;
+      }
+
+      .glyphs {
+        margin: 8px 0 0;
+        font-size: 2.5rem;
+        letter-spacing: 0.12em;
+      }
+
+      .font-poppins {
+        font-family: "Poppins", "Noto Sans", system-ui, sans-serif;
+        font-weight: 500;
+      }
+
+      .font-space {
+        font-family: "Space Grotesk", "Noto Sans", system-ui, sans-serif;
+        font-weight: 400;
+      }
+
+      .font-noto {
+        font-family: "Noto Sans", system-ui, sans-serif;
+        font-weight: 400;
+      }
+
+      .font-cairo {
+        font-family: "Cairo", "Noto Sans", system-ui, sans-serif;
+        font-weight: 400;
+      }
+
+      #results {
+        margin: 12px 0 0;
+        padding: 0;
+        list-style: none;
+        font-size: 0.875rem;
+      }
+
+      #results li {
+        padding: 6px 0;
+        border-top: 1px solid var(--line);
+      }
+
+      .pass {
+        color: var(--accent);
+        font-weight: 600;
+      }
+
+      .fail {
+        color: #b91c1c;
+        font-weight: 600;
+      }
+
+      .warn {
+        color: #a16207;
+        font-weight: 600;
+      }
+
+      code {
+        padding: 1px 5px;
+        border-radius: 4px;
+        background: #eef2f7;
+        font-size: 0.875em;
+      }
+
+      .note {
+        margin: 24px 0 0;
+        padding: 16px 20px;
+        border-inline-start: 3px solid var(--brand);
+        background: var(--surface);
+        color: var(--ink);
+        font-size: 0.9375rem;
+      }
+
+      .note strong {
+        font-family: "Poppins", "Noto Sans", system-ui, sans-serif;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Hausa hooked letters in the Pryvo type stack</h1>
+      <p class="lead">
+        Open this file in a browser and compare the four rows. The build uses Poppins for headings,
+        Space Grotesk for body text and Noto Sans as the fallback. Cairo is used for Arabic. The
+        letters below must render as one shape inside the same font, never as a separate box, a
+        wider gap or a mismatched weight.
+      </p>
+
+      <div class="panel">
+        <p class="glyphs" aria-label="Hausa hooked letters">ɓ ɗ ƙ ƴ</p>
+        <div class="meta">
+          <span>U+0253, U+0257, U+0199, U+01B4</span>
+          <span>Latin Extended-B</span>
+        </div>
+        <p class="sample">
+          Ƙarfinka ya ƙaru. Ɗan’uwana ya ɓata hanya. Ƴan kasuwa suna ɗaukar kaya.
+        </p>
+      </div>
+
+      <h2>Poppins 500</h2>
+      <div class="panel">
+        <div class="meta"><span class="tag">Headings</span><span>weight 500</span></div>
+        <p class="sample font-poppins">ɓ ɗ ƙ ƴ: Ƙarfinka ya ƙaru, ɗan’uwa.</p>
+      </div>
+
+      <h2>Space Grotesk 400</h2>
+      <div class="panel">
+        <div class="meta"><span class="tag">Body</span><span>weight 400</span></div>
+        <p class="sample font-space">ɓ ɗ ƙ ƴ: Ƙarfinka ya ƙaru, ɗan’uwa.</p>
+      </div>
+
+      <h2>Noto Sans 400</h2>
+      <div class="panel">
+        <div class="meta"><span class="tag">Fallback</span><span>weight 400</span></div>
+        <p class="sample font-noto">ɓ ɗ ƙ ƴ: Ƙarfinka ya ƙaru, ɗan’uwa.</p>
+      </div>
+
+      <h2>Cairo 400, Arabic sample</h2>
+      <div class="panel" dir="rtl" lang="ar">
+        <div class="meta"><span class="tag">Arabic UI</span><span>no letter spacing</span></div>
+        <p class="sample font-cairo">انقل أي شيء، إلى أي مكان في نيجيريا.</p>
+      </div>
+
+      <h2>Automated width check</h2>
+      <p class="lead">
+        This check compares the width of each hooked letter with the width of a missing glyph box. A
+        large difference is a strong signal that the font lacks the letter and the browser fell back
+        to another family.
+      </p>
+      <ul id="results">
+        <li>Running check.</li>
+      </ul>
+
+      <p class="note">
+        <strong>Reading the result.</strong> A pass means the font has its own drawing for the
+        letter. It does not prove the shape is correct. A Hausa speaker must still confirm that the
+        hook is visible, sits at the right height and matches the surrounding letters. If Poppins or
+        Space Grotesk fails, keep Noto Sans in the stack and report the gap before launch. Do not
+        edit the font files and do not modify anything in <code>public/images</code>.
+      </p>
+    </main>
+
+    <script>
+      (function () {
+        var letters = ["ɓ", "ɗ", "ƙ", "ƴ"];
+        var stacks = [
+          { name: "Poppins 500", css: '500 48px "Poppins", "Noto Sans"' },
+          { name: "Space Grotesk 400", css: '400 48px "Space Grotesk", "Noto Sans"' },
+          { name: "Noto Sans 400", css: '400 48px "Noto Sans"' },
+          { name: "Cairo 400", css: '400 48px "Cairo"' },
+        ];
+        var canvas = document.createElement("canvas");
+        canvas.width = 200;
+        canvas.height = 80;
+        var context = canvas.getContext("2d");
+        var list = document.getElementById("results");
+        list.innerHTML = "";
+
+        function widthFor(text, font) {
+          context.font = font;
+          return context.measureText(text).width;
+        }
+
+        function row(name, status, detail) {
+          var item = document.createElement("li");
+          var label = document.createElement("span");
+          label.className = status;
+          label.textContent = status === "pass" ? "Pass" : status === "warn" ? "Check" : "Fail";
+          item.appendChild(label);
+          item.appendChild(document.createTextNode(" " + name + ": " + detail));
+          list.appendChild(item);
+        }
+
+        document.fonts.ready.then(function () {
+          stacks.forEach(function (stack) {
+            var missing = widthFor("\uFFFF\uFFFF", stack.css) / 2;
+            var gaps = [];
+            letters.forEach(function (letter) {
+              var width = widthFor(letter, stack.css);
+              if (Math.abs(width - missing) < 0.5) {
+                gaps.push(letter);
+              }
+            });
+            if (gaps.length === 0) {
+              row(stack.name, "pass", "all four hooked letters have a font glyph.");
+            } else if (gaps.length === letters.length) {
+              row(stack.name, "warn", "no hooked letters found, fallback handles the text.");
+            } else {
+              row(stack.name, "fail", "missing glyphs for " + gaps.join(" ") + ".");
+            }
+          });
+        });
+      })();
+    </script>
+  </body>
+</html>

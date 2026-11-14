@@ -1,0 +1,408 @@
+@import "tailwindcss";
+
+/* Explicit sources keep utility generation deterministic in CI and in folders
+   that are not yet Git repositories. Paths are relative to this stylesheet. */
+@source "../**/*.{ts,tsx}";
+@source "../../messages/**/*.json";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  color-scheme: light;
+
+  --pryvo-brand: #0b1f3a;
+  --pryvo-brand-raised: #112a4d;
+  --pryvo-brand-secondary: #2563eb;
+  --pryvo-accent: #10b981;
+
+  --pryvo-bg: #ffffff;
+  --pryvo-surface: #f6f8fb;
+  --pryvo-raised: #eef2f7;
+  --pryvo-border: #dde3ec;
+  --pryvo-text: #0b1f3a;
+  --pryvo-muted: #5b6b82;
+  --pryvo-link: #2563eb;
+  --pryvo-success: #047857;
+  --pryvo-danger: #dc2626;
+
+  --pryvo-on-primary: #ffffff;
+  --pryvo-on-accent: #0b1f3a;
+  --pryvo-on-dark: #ffffff;
+  --pryvo-focus: #2563eb;
+  --pryvo-logo-plate: #ffffff;
+
+  --pryvo-footer-bg: #0b1f3a;
+  --pryvo-footer-text: #f4f7fb;
+  --pryvo-footer-muted: #a9b6c9;
+  --pryvo-footer-border: rgba(255, 255, 255, 0.14);
+  --pryvo-hero-text: #ffffff;
+  --pryvo-scrim: rgba(7, 20, 39, 0.62);
+
+  --pryvo-shadow-card: 0 1px 2px rgba(11, 31, 58, 0.04), 0 10px 28px rgba(11, 31, 58, 0.05);
+  --pryvo-shadow-control: 0 2px 10px rgba(11, 31, 58, 0.16);
+  --pryvo-shadow-raised: 0 1px 2px rgba(11, 31, 58, 0.06), 0 18px 45px rgba(11, 31, 58, 0.08);
+
+  --font-heading-stack:
+    var(--font-poppins), "Poppins Fallback", var(--font-noto-sans), ui-sans-serif, system-ui,
+    sans-serif;
+  --font-body-stack:
+    var(--font-space-grotesk), "Space Grotesk Fallback", var(--font-noto-sans), ui-sans-serif,
+    system-ui, sans-serif;
+  --font-button-stack:
+    var(--font-poppins), "Poppins Fallback", var(--font-noto-sans), ui-sans-serif, system-ui,
+    sans-serif;
+
+  --pryvo-hero-overlay: linear-gradient(
+    90deg,
+    rgba(11, 31, 58, 0.95) 0%,
+    rgba(11, 31, 58, 0.9) 36%,
+    rgba(11, 31, 58, 0.84) 60%,
+    rgba(11, 31, 58, 0.62) 100%
+  );
+
+  --pryvo-media-gradient:
+    radial-gradient(
+      120% 120% at 15% 20%,
+      color-mix(in srgb, var(--pryvo-brand-secondary) 54%, transparent) 0%,
+      transparent 55%
+    ),
+    radial-gradient(
+      100% 100% at 85% 80%,
+      color-mix(in srgb, var(--pryvo-accent) 30%, transparent) 0%,
+      transparent 55%
+    ),
+    linear-gradient(
+      135deg,
+      var(--pryvo-brand) 0%,
+      var(--pryvo-brand-raised) 55%,
+      var(--pryvo-brand) 100%
+    );
+}
+
+.dark {
+  color-scheme: dark;
+
+  --pryvo-bg: #071427;
+  --pryvo-surface: #0b1f3a;
+  --pryvo-raised: #112a4d;
+  --pryvo-border: #1f3a5f;
+  --pryvo-text: #f4f7fb;
+  --pryvo-muted: #a9b6c9;
+  --pryvo-link: #60a5fa;
+  --pryvo-success: #10b981;
+  --pryvo-danger: #f87171;
+  --pryvo-focus: #60a5fa;
+
+  --pryvo-footer-bg: #0b1f3a;
+  --pryvo-footer-text: #f4f7fb;
+  --pryvo-footer-muted: #a9b6c9;
+  --pryvo-footer-border: rgba(255, 255, 255, 0.14);
+
+  --pryvo-shadow-card: 0 1px 2px rgba(0, 0, 0, 0.24), 0 12px 32px rgba(0, 0, 0, 0.22);
+  --pryvo-shadow-control: 0 2px 12px rgba(0, 0, 0, 0.35);
+  --pryvo-shadow-raised: 0 1px 2px rgba(0, 0, 0, 0.3), 0 20px 50px rgba(0, 0, 0, 0.28);
+}
+
+[dir="rtl"] {
+  --pryvo-hero-overlay: linear-gradient(
+    270deg,
+    rgba(11, 31, 58, 0.95) 0%,
+    rgba(11, 31, 58, 0.9) 36%,
+    rgba(11, 31, 58, 0.84) 60%,
+    rgba(11, 31, 58, 0.62) 100%
+  );
+}
+
+html[lang="ar"] {
+  --leading-boost: 4px;
+  --button-tracking: 0px;
+  --heading-tracking: 0;
+  --font-heading-stack: var(--font-cairo), "Cairo Fallback", ui-sans-serif, system-ui, sans-serif;
+  --font-body-stack: var(--font-cairo), "Cairo Fallback", ui-sans-serif, system-ui, sans-serif;
+  --font-button-stack: var(--font-cairo), "Cairo Fallback", ui-sans-serif, system-ui, sans-serif;
+  letter-spacing: 0;
+}
+
+@theme inline {
+  --color-brand: var(--pryvo-brand);
+  --color-brand-raised: var(--pryvo-brand-raised);
+  --color-brand-secondary: var(--pryvo-brand-secondary);
+  --color-accent: var(--pryvo-accent);
+
+  --color-bg: var(--pryvo-bg);
+  --color-surface: var(--pryvo-surface);
+  --color-raised: var(--pryvo-raised);
+  --color-border: var(--pryvo-border);
+  --color-text: var(--pryvo-text);
+  --color-muted: var(--pryvo-muted);
+  --color-link: var(--pryvo-link);
+  --color-success: var(--pryvo-success);
+  --color-danger: var(--pryvo-danger);
+  --color-on-primary: var(--pryvo-on-primary);
+  --color-on-accent: var(--pryvo-on-accent);
+  --color-on-dark: var(--pryvo-on-dark);
+  --color-focus: var(--pryvo-focus);
+  --color-logo-plate: var(--pryvo-logo-plate);
+  --color-footer: var(--pryvo-footer-bg);
+  --color-footer-text: var(--pryvo-footer-text);
+  --color-footer-muted: var(--pryvo-footer-muted);
+  --color-footer-border: var(--pryvo-footer-border);
+  --color-hero-text: var(--pryvo-hero-text);
+  --color-scrim: var(--pryvo-scrim);
+
+  --radius-card: 12px;
+  --radius-control: 10px;
+
+  --shadow-card: var(--pryvo-shadow-card);
+  --shadow-control: var(--pryvo-shadow-control);
+  --shadow-raised: var(--pryvo-shadow-raised);
+
+  --font-heading: var(--font-heading-stack);
+  --font-body: var(--font-body-stack);
+  --font-button: var(--font-button-stack);
+}
+
+@layer base {
+  * {
+    border-color: var(--pryvo-border);
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--pryvo-bg);
+    color: var(--pryvo-text);
+    font-family: var(--font-body-stack);
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-heading-stack);
+  }
+
+  ::selection {
+    background-color: var(--pryvo-brand-secondary);
+    color: var(--pryvo-on-primary);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--pryvo-focus);
+    outline-offset: 3px;
+  }
+
+  select option {
+    background-color: var(--pryvo-bg);
+    color: var(--pryvo-text);
+  }
+}
+
+@layer components {
+  .container-page {
+    width: 100%;
+    max-width: 1200px;
+    margin-inline: auto;
+    padding-inline: 16px;
+  }
+
+  @media (min-width: 768px) {
+    .container-page {
+      padding-inline: 24px;
+    }
+  }
+
+  .type-hero {
+    font-family: var(--font-heading-stack);
+    font-weight: 600;
+    font-size: 36px;
+    line-height: calc(44px + var(--leading-boost, 0px));
+    letter-spacing: var(--heading-tracking, 0);
+  }
+
+  .type-h2 {
+    font-family: var(--font-heading-stack);
+    font-weight: 600;
+    font-size: 28px;
+    line-height: calc(36px + var(--leading-boost, 0px));
+    letter-spacing: var(--heading-tracking, 0);
+  }
+
+  .type-h3 {
+    font-family: var(--font-heading-stack);
+    font-weight: 600;
+    font-size: 18px;
+    line-height: calc(28px + var(--leading-boost, 0px));
+    letter-spacing: var(--heading-tracking, 0);
+  }
+
+  .type-body {
+    font-family: var(--font-body-stack);
+    font-weight: 400;
+    font-size: 16px;
+    line-height: calc(26px + var(--leading-boost, 0px));
+  }
+
+  .type-button {
+    font-family: var(--font-button-stack);
+    font-weight: 500;
+    font-size: 16px;
+    line-height: calc(24px + var(--leading-boost, 0px));
+    letter-spacing: var(--button-tracking, 0.4px);
+  }
+
+  @media (min-width: 768px) {
+    .type-hero {
+      font-size: 48px;
+      line-height: calc(54px + var(--leading-boost, 0px));
+    }
+
+    .type-h2 {
+      font-size: 30px;
+      line-height: calc(38px + var(--leading-boost, 0px));
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .type-hero {
+      font-size: 60px;
+      line-height: calc(65px + var(--leading-boost, 0px));
+    }
+
+    .type-h2 {
+      font-size: 36px;
+      line-height: calc(45px + var(--leading-boost, 0px));
+    }
+  }
+
+  .hero-overlay {
+    background: var(--pryvo-hero-overlay);
+  }
+
+  .media-fallback {
+    background-color: var(--pryvo-brand);
+    background-image: var(--pryvo-media-gradient);
+  }
+
+  .logo-plate {
+    background-color: var(--pryvo-logo-plate);
+    border-radius: var(--radius-control);
+    padding: 6px 8px;
+  }
+
+  .header-over-hero .logo-plate,
+  .dark .logo-plate {
+    box-shadow: var(--pryvo-shadow-control);
+  }
+
+  .mobile-menu {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    max-width: none;
+    height: 100%;
+    max-height: none;
+    margin: 0;
+    border: 0;
+    padding: 0;
+    overflow-y: auto;
+    background-color: var(--pryvo-bg);
+    color: var(--pryvo-text);
+  }
+
+  .mobile-menu:not([open]) {
+    display: none;
+  }
+
+  .mobile-menu::backdrop {
+    background-color: var(--pryvo-scrim);
+  }
+
+  body:has(.mobile-menu[open]) {
+    overflow: hidden;
+  }
+
+  [dir="rtl"] .rtl-flip {
+    transform: scaleX(-1);
+  }
+}
+
+@layer utilities {
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal {
+      opacity: 0;
+      transform: translateY(16px);
+      transition:
+        opacity 500ms ease,
+        transform 500ms ease;
+    }
+
+    .reveal[data-visible="true"] {
+      opacity: 1;
+      transform: none;
+    }
+
+    .mobile-menu[open] {
+      animation: pryvo-menu-in 180ms ease-out;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .reveal {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @keyframes pryvo-menu-in {
+    from {
+      opacity: 0;
+      transform: translateY(-8px);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
+
+@media (max-width: 767px) {
+  :root {
+    --pryvo-hero-overlay: linear-gradient(
+      180deg,
+      rgba(11, 31, 58, 0.95) 0%,
+      rgba(11, 31, 58, 0.92) 60%,
+      rgba(11, 31, 58, 0.88) 100%
+    );
+  }
+
+  [dir="rtl"] {
+    --pryvo-hero-overlay: linear-gradient(
+      180deg,
+      rgba(11, 31, 58, 0.95) 0%,
+      rgba(11, 31, 58, 0.92) 60%,
+      rgba(11, 31, 58, 0.88) 100%
+    );
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

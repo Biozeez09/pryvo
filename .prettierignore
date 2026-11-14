@@ -1,0 +1,10 @@
+.next
+out
+node_modules
+package-lock.json
+AGENTS.md
+public/images
+public/.htaccess
+coverage
+playwright-report
+test-results

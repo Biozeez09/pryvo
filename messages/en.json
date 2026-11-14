@@ -1,0 +1,150 @@
+{
+  "meta": {
+    "siteName": "Pryvo Logistics",
+    "home": {
+      "title": "Pryvo Logistics: move anything, anywhere in Nigeria",
+      "description": "Book a seat, send a parcel or hire a truck. Compare options, pay safely and track every journey. Pryvo is coming soon."
+    },
+    "notFound": {
+      "title": "Page not found",
+      "description": "The page you are looking for does not exist."
+    }
+  },
+  "common": {
+    "skipToContent": "Skip to main content",
+    "home": "Home",
+    "menu": "Menu",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "close": "Close",
+    "language": "Language",
+    "selectLanguage": "Select language",
+    "theme": "Theme",
+    "toggleTheme": "Switch between light and dark mode",
+    "light": "Light",
+    "dark": "Dark",
+    "system": "Device setting",
+    "pauseVideo": "Pause background video",
+    "playVideo": "Play background video",
+    "joinWaitlist": "Join the waitlist",
+    "comingSoon": "Coming soon",
+    "preLaunch": "Pryvo is preparing to launch",
+    "backHome": "Back to home",
+    "loading": "Loading",
+    "externalLink": "Opens in a new tab"
+  },
+  "nav": {
+    "travel": "Travel",
+    "sendGoods": "Send goods",
+    "operators": "Operators",
+    "businesses": "Businesses",
+    "howItWorks": "How it works",
+    "safety": "Safety and trust",
+    "about": "About",
+    "faq": "FAQ",
+    "contact": "Contact",
+    "waitlist": "Waitlist",
+    "operatorRegistration": "Operator pre-registration",
+    "privacy": "Privacy",
+    "terms": "Terms",
+    "move": "Move",
+    "company": "Company",
+    "legal": "Legal"
+  },
+  "hero": {
+    "title": "Move anything, anywhere in Nigeria.",
+    "description": "Book a seat, send a parcel or hire a truck. Compare options, pay safely and track every journey.",
+    "primaryCta": "Book or send",
+    "secondaryCta": "Earn with Pryvo"
+  },
+  "media": {
+    "heroPoster": "People and goods moving through a busy Nigerian city",
+    "homeEmptySeats": "A passenger settling into a shared bus seat in Nigeria",
+    "homeOperators": "A Nigerian transport operator checking bookings on a phone beside a van",
+    "homeBusinesses": "A Nigerian business owner preparing parcels for delivery",
+    "homeSafety": "A passenger sharing trip details from a phone",
+    "travelHero": "Commuters boarding a bus in Lagos",
+    "goodsHero": "A market trader handing over a parcel in Nigeria",
+    "operatorsHero": "A Nigerian driver standing beside a clean bus",
+    "businessesHero": "A Nigerian business team planning deliveries",
+    "safetyHero": "A passenger checking a journey on a phone",
+    "aboutHero": "A busy Nigerian street with people and vehicles",
+    "ogDefault": "Pryvo Logistics, move anything, anywhere in Nigeria"
+  },
+  "footer": {
+    "tagline": "One trusted place for people, goods and services across Nigeria.",
+    "status": "Pryvo is preparing to launch. Join the waitlist for updates.",
+    "contact": "Contact",
+    "email": "Email",
+    "phone": "Phone",
+    "address": "Address",
+    "follow": "Follow Pryvo",
+    "rights": "All rights reserved.",
+    "builtFor": "Built for Nigeria."
+  },
+  "pages": {
+    "travel": {
+      "title": "Travel",
+      "lead": "Daily commutes, inter-state journeys, group travel and corporate transport will live here."
+    },
+    "sendGoods": {
+      "title": "Send goods",
+      "lead": "Parcels, business inventory, furniture and bulk cargo will live here."
+    },
+    "operators": {
+      "title": "Operators",
+      "lead": "Turn empty seats and spare cargo space into extra income. Pre-register for the Founding Partner Programme."
+    },
+    "businesses": {
+      "title": "Businesses",
+      "lead": "Corporate transport, logistics support and bulk cargo for teams and markets."
+    },
+    "howItWorks": {
+      "title": "How it works",
+      "lead": "Choose what you want to move, compare options, pay safely and track the journey."
+    },
+    "safety": {
+      "title": "Safety and trust",
+      "lead": "Verified operators, tracked journeys, trip sharing and digital receipts."
+    },
+    "about": {
+      "title": "About",
+      "lead": "Pryvo is a trusted digital bridge between people who need to move something and verified operators who can move it."
+    },
+    "faq": {
+      "title": "FAQ",
+      "lead": "Answers to common questions before launch."
+    },
+    "contact": {
+      "title": "Contact",
+      "lead": "Have a question? Send us a message and we will reply as soon as we can."
+    },
+    "operatorRegistration": {
+      "title": "Operator pre-registration",
+      "lead": "Register your interest in the Founding Partner Programme."
+    },
+    "waitlist": {
+      "title": "Waitlist",
+      "lead": "Join the waitlist and we will tell you when booking opens."
+    },
+    "privacy": {
+      "title": "Privacy",
+      "lead": "Our privacy notice is being prepared and will be reviewed by a lawyer before launch."
+    },
+    "terms": {
+      "title": "Terms",
+      "lead": "Our terms of use are being prepared and will be reviewed by a lawyer before launch."
+    }
+  },
+  "notFound": {
+    "title": "We could not find that page.",
+    "description": "The link may be old, or the page may have moved. You can go back home or join the waitlist.",
+    "ctaHome": "Go to home",
+    "ctaWaitlist": "Join the waitlist"
+  },
+  "placeholder": {
+    "notice": "This page is being prepared for launch.",
+    "body": "Pryvo is pre-launch. Join the waitlist and we will tell you when booking opens.",
+    "cta": "Join the waitlist"
+  }
+}

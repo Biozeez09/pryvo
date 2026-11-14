@@ -1,0 +1,52 @@
+import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { getTranslations, setRequestLocale } from "next-intl/server";
+
+import { HeroVideo } from "@/components/media/hero-video";
+import { Button } from "@/components/ui/button";
+import { Container } from "@/components/ui/container";
+import { media } from "@/config/media";
+
+type HomePageProps = {
+  params: Promise<{ locale: string }>;
+};
+
+export default async function HomePage({ params }: HomePageProps) {
+  const { locale } = await params;
+  setRequestLocale(locale);
+
+  const t = await getTranslations("hero");
+  const tMedia = await getTranslations("media");
+
+  return (
+    <section
+      aria-labelledby="hero-title"
+      className="bg-brand relative isolate flex min-h-[100svh] items-center overflow-hidden"
+    >
+      <HeroVideo
+        video={media.hero.video}
+        poster={media.hero.poster}
+        posterAlt={tMedia("heroPoster")}
+      />
+      <div aria-hidden="true" className="hero-overlay absolute inset-0 z-10" />
+
+      <Container className="relative z-20 py-32 md:py-40">
+        <div className="text-hero-text max-w-3xl">
+          <h1 id="hero-title" className="type-hero max-w-3xl">
+            {t("title")}
+          </h1>
+          <p className="type-body text-on-dark/85 mt-6 max-w-xl">{t("description")}</p>
+          <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:items-center">
+            <Button href="/travel" size="lg">
+              {t("primaryCta")}
+              <ArrowRight className="rtl-flip size-5" aria-hidden="true" />
+            </Button>
+            <Button href="/operators" variant="inverseOutline" size="lg">
+              {t("secondaryCta")}
+              <ArrowUpRight className="rtl-flip size-5" aria-hidden="true" />
+            </Button>
+          </div>
+        </div>
+      </Container>
+    </section>
+  );
+}

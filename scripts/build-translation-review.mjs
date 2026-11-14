@@ -1,0 +1,86 @@
+#!/usr/bin/env node
+// Regenerates docs/TRANSLATION_REVIEW.md from messages/en.json.
+// Run with: npm run docs:translation-review
+
+import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const root = join(dirname(fileURLToPath(import.meta.url)), "..");
+const source = JSON.parse(readFileSync(join(root, "messages", "en.json"), "utf8"));
+
+function flatten(value, prefix = "") {
+  const rows = [];
+  for (const [key, entry] of Object.entries(value)) {
+    const path = prefix ? `${prefix}.${key}` : key;
+    if (entry !== null && typeof entry === "object" && !Array.isArray(entry)) {
+      rows.push(...flatten(entry, path));
+    } else {
+      rows.push({ key: path, value: String(entry) });
+    }
+  }
+  return rows;
+}
+
+function focusFor(key) {
+  if (key.startsWith("meta."))
+    return "Search and social wording. Check length, accuracy and proper nouns.";
+  if (key.startsWith("common."))
+    return "Interface label. Check native UI convention, tone and length.";
+  if (key.startsWith("nav."))
+    return "Navigation label. Keep it short and consistent with the page title.";
+  if (key.startsWith("hero."))
+    return "Primary message. Must stay honest while Pryvo is pre-launch.";
+  if (key.startsWith("media."))
+    return "Alternative text. Describe the intended photo, not a live feature.";
+  if (key.startsWith("footer.")) return "Footer wording. Check legal and contact accuracy.";
+  if (key.startsWith("pages.")) return "Page heading and lead. Must not imply the feature is live.";
+  if (key.startsWith("notFound.")) return "Error and recovery wording. Keep it calm and plain.";
+  if (key.startsWith("placeholder.")) return "Pre-launch notice. Must not promise a launch date.";
+  return "General tone, grammar and spelling.";
+}
+
+const rows = flatten(source);
+if (rows.length === 0) {
+  throw new Error("messages/en.json produced no keys");
+}
+
+const lines = [
+  "# Translation review",
+  "",
+  "Status: all English, Hausa and Arabic copy in this repository is a draft. Native speakers and a lawyer must review it before launch. This file is generated from `messages/en.json`. Run `npm run docs:translation-review` after changing any catalogue.",
+  "",
+  "## How to review",
+  "",
+  "1. Open `messages/en.json` first. It is the source copy.",
+  "2. Compare `messages/ha.json` and `messages/ar.json` key by key. The `npm run check:i18n` script proves parity, not quality.",
+  "3. Check meaning, tone, grammar, punctuation and length in the interface.",
+  "4. Check Arabic right to left rendering, joining letters and the absence of letter spacing.",
+  "5. Check Hausa hooked letters ɓ, ɗ, ƙ and ƴ. They must not fall back to a mismatched font.",
+  "6. Use Western digits 0 to 9 in every locale, including Arabic. Format naira with `Intl.NumberFormat` and the ₦ symbol.",
+  "7. Never mix two languages on one page.",
+  "",
+  "## High risk areas",
+  "",
+  "- Legal text: `pages.privacy.lead` and `pages.terms.lead` are placeholders. The full policies must be written and reviewed by a lawyer before launch.",
+  "- Safety and trust: any claim about verification, tracking, emergency tools, trip sharing, receipts or payment protection must match what the product actually does.",
+  '- Payments: the hero says "pay safely". Confirm that wording is acceptable before any payment feature is live. Do not promise escrow, refunds or insurance unless the legal and product teams approve the exact wording.',
+  "- Operators: the Founding Partner Programme and the promise of extra income must be checked for accuracy and for local regulatory wording.",
+  "- Pre-launch status: no copy may imply that the website, mobile apps, bookings, payouts or tracking are live.",
+  "",
+  `## Every key (${rows.length} keys)`,
+  "",
+  "| Key | English draft | Review focus |",
+  "| --- | --- | --- |",
+];
+
+for (const row of rows) {
+  const value = row.value.replace(/\|/g, "\\|").replace(/\r?\n/g, " ");
+  lines.push(`| \`${row.key}\` | ${value} | ${focusFor(row.key)} |`);
+}
+
+lines.push("");
+
+mkdirSync(join(root, "docs"), { recursive: true });
+writeFileSync(join(root, "docs", "TRANSLATION_REVIEW.md"), lines.join("\n"), "utf8");
+console.log(`Wrote docs/TRANSLATION_REVIEW.md with ${rows.length} keys.`);

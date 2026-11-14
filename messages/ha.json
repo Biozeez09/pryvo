@@ -1,0 +1,150 @@
+{
+  "meta": {
+    "siteName": "Pryvo Logistics",
+    "home": {
+      "title": "Pryvo Logistics: aika ko ɗaukar komai, a ko'ina a Najeriya",
+      "description": "Nemi wuri, aika kunshin kaya ko hayar babbar mota. Kwatanta zaɓuɓɓuka, biya cikin aminci, sannan ka bi diddigin kowace tafiya. Pryvo na zuwa nan ba da daɗewa ba."
+    },
+    "notFound": {
+      "title": "Ba a sami shafin ba",
+      "description": "Shafin da kake nema babu shi."
+    }
+  },
+  "common": {
+    "skipToContent": "Tsallake zuwa babban abun ciki",
+    "home": "Gida",
+    "menu": "Menu",
+    "openMenu": "Buɗe menu",
+    "closeMenu": "Rufe menu",
+    "close": "Rufe",
+    "language": "Harshe",
+    "selectLanguage": "Zaɓi harshe",
+    "theme": "Yanayin kallo",
+    "toggleTheme": "Sauya tsakanin yanayin haske da duhu",
+    "light": "Haske",
+    "dark": "Duhu",
+    "system": "Saitin na'ura",
+    "pauseVideo": "Dakatar da bidiyon baya",
+    "playVideo": "Kunna bidiyon baya",
+    "joinWaitlist": "Shiga jerin jira",
+    "comingSoon": "Nan ba da daɗewa ba",
+    "preLaunch": "Pryvo na shirin ƙaddamarwa",
+    "backHome": "Koma gida",
+    "loading": "Ana lodawa",
+    "externalLink": "Yana buɗewa a sabon shafi"
+  },
+  "nav": {
+    "travel": "Tafiya",
+    "sendGoods": "Aika kaya",
+    "operators": "Masu sufuri",
+    "businesses": "Kasuwanci",
+    "howItWorks": "Yadda yake aiki",
+    "safety": "Tsaro da amana",
+    "about": "Game da mu",
+    "faq": "Tambayoyi",
+    "contact": "Tuntuɓe mu",
+    "waitlist": "Jerin jira",
+    "operatorRegistration": "Rajistar ma'aikacin sufuri",
+    "privacy": "Sirri",
+    "terms": "Sharuɗɗa",
+    "move": "Motsi",
+    "company": "Kamfani",
+    "legal": "Doka"
+  },
+  "hero": {
+    "title": "Ka iya aika ko ɗaukar komai, a ko'ina a Najeriya.",
+    "description": "Nemi wuri, aika kunshin kaya ko hayar babbar mota. Kwatanta zaɓuɓɓuka, biya cikin aminci, sannan ka bi diddigin kowace tafiya.",
+    "primaryCta": "Nemi wuri ko aika",
+    "secondaryCta": "Sami kuɗi da Pryvo"
+  },
+  "media": {
+    "heroPoster": "Mutane da kaya suna tafiya a wani babban birni na Najeriya",
+    "homeEmptySeats": "Fasinja yana zama a kujerar da aka raba a cikin mota a Najeriya",
+    "homeOperators": "Ma'aikacin sufuri na Najeriya yana duba oda a wayarsa kusa da mota",
+    "homeBusinesses": "Mai kasuwanci a Najeriya yana shirya kaya don aikawa",
+    "homeSafety": "Fasinja yana raba bayanan tafiya daga wayarsa",
+    "travelHero": "Fasinjoji suna shiga mota a Legas",
+    "goodsHero": "Mai kasuwa yana miƙa kunshin kaya a Najeriya",
+    "operatorsHero": "Direban Najeriya yana tsaye kusa da mota mai tsabta",
+    "businessesHero": "Ƙungiyar kasuwanci ta Najeriya tana shirya aikawa",
+    "safetyHero": "Fasinja yana duba tafiya a wayarsa",
+    "aboutHero": "Wani titi a Najeriya cike da mutane da motoci",
+    "ogDefault": "Pryvo Logistics, aika ko ɗaukar komai a ko'ina a Najeriya"
+  },
+  "footer": {
+    "tagline": "Wuri ɗaya amintacce don mutane, kaya da ayyuka a faɗin Najeriya.",
+    "status": "Pryvo na shirin ƙaddamarwa. Shiga jerin jira don samun labarai.",
+    "contact": "Tuntuɓe mu",
+    "email": "Imel",
+    "phone": "Waya",
+    "address": "Adireshi",
+    "follow": "Bi Pryvo",
+    "rights": "An kiyaye duk haƙƙoƙi.",
+    "builtFor": "An gina shi don Najeriya."
+  },
+  "pages": {
+    "travel": {
+      "title": "Tafiya",
+      "lead": "Tafiye-tafiyen yau da kullum, tafiya tsakanin jihohi, tafiyar ƙungiya da sufurin kamfanoni za su kasance a nan."
+    },
+    "sendGoods": {
+      "title": "Aika kaya",
+      "lead": "Aika kunshin kaya, kayan kasuwanci, kayan gida da manyan kaya za su kasance a nan."
+    },
+    "operators": {
+      "title": "Masu sufuri",
+      "lead": "Maida kujerun da ba kowa da sararin kaya da ba kowa zuwa ƙarin kuɗi. Yi rajista don Shirin Abokin Tarayya na Farko."
+    },
+    "businesses": {
+      "title": "Kasuwanci",
+      "lead": "Sufurin ma'aikata, taimakon jigilar kaya da jigilar kaya mai yawa ga ƙungiyoyi da kasuwanni."
+    },
+    "howItWorks": {
+      "title": "Yadda yake aiki",
+      "lead": "Zaɓi abin da kake son motsawa, kwatanta zaɓuɓɓuka, biya cikin aminci, sannan ka bi diddigin tafiya."
+    },
+    "safety": {
+      "title": "Tsaro da amana",
+      "lead": "Tabbatar da masu sufuri, bin diddigin tafiya, raba tafiya da shaidar dijital."
+    },
+    "about": {
+      "title": "Game da mu",
+      "lead": "Pryvo shine amintaccen gada tsakanin mutanen da suke son motsa wani abu da masu sufuri da aka tabbatar."
+    },
+    "faq": {
+      "title": "Tambayoyi",
+      "lead": "Amsoshin tambayoyin da mutane ke yi kafin ƙaddamarwa."
+    },
+    "contact": {
+      "title": "Tuntuɓe mu",
+      "lead": "Kana da tambaya? Aiko mana da saƙo, za mu amsa da zarar mun iya."
+    },
+    "operatorRegistration": {
+      "title": "Rajistar ma'aikacin sufuri",
+      "lead": "Yi rajista don nuna sha'awar shiga Shirin Abokin Tarayya na Farko."
+    },
+    "waitlist": {
+      "title": "Jerin jira",
+      "lead": "Shiga jerin jira mu sanar da kai lokacin da za a fara karɓar oda."
+    },
+    "privacy": {
+      "title": "Sirri",
+      "lead": "Ana shirya sanarwar sirrinmu kuma lauya zai duba ta kafin ƙaddamarwa."
+    },
+    "terms": {
+      "title": "Sharuɗɗa",
+      "lead": "Ana shirya sharuɗɗan amfani kuma lauya zai duba su kafin ƙaddamarwa."
+    }
+  },
+  "notFound": {
+    "title": "Ba mu sami wannan shafin ba.",
+    "description": "Hanyar haɗin na iya zama tsohuwa, ko shafin ya koma wani wuri. Kana iya komawa gida ko shiga jerin jira.",
+    "ctaHome": "Koma gida",
+    "ctaWaitlist": "Shiga jerin jira"
+  },
+  "placeholder": {
+    "notice": "Ana shirya wannan shafi don ƙaddamarwa.",
+    "body": "Pryvo na gabanin ƙaddamarwa. Shiga jerin jira mu sanar da kai lokacin da za a fara karɓar oda.",
+    "cta": "Shiga jerin jira"
+  }
+}
