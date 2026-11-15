@@ -10,6 +10,8 @@ type MediaImageProps = {
   sizes?: string;
   preload?: boolean;
   fill?: boolean;
+  loading?: "eager" | "lazy";
+  fetchPriority?: "high" | "low" | "auto";
 };
 
 export function MediaImage({
@@ -19,6 +21,8 @@ export function MediaImage({
   sizes = "100vw",
   preload = false,
   fill = false,
+  loading,
+  fetchPriority,
 }: MediaImageProps) {
   if (!item.available) {
     return <div role="img" aria-label={alt} className={cn("media-fallback", className)} />;
@@ -32,6 +36,8 @@ export function MediaImage({
         fill
         sizes={sizes}
         preload={preload}
+        loading={loading}
+        fetchPriority={fetchPriority}
         unoptimized
         className={className}
       />
@@ -46,6 +52,8 @@ export function MediaImage({
       height={item.height}
       sizes={sizes}
       preload={preload}
+      loading={loading}
+      fetchPriority={fetchPriority}
       unoptimized
       className={className}
     />

@@ -52,24 +52,170 @@
     "legal": "Doka"
   },
   "hero": {
-    "title": "Ka iya aika ko ɗaukar komai, a ko'ina a Najeriya.",
+    "title": "Ka iya <accent>aika</accent> ko ɗaukar komai, a ko'ina a <accent>Najeriya</accent>.",
     "description": "Nemi wuri, aika kunshin kaya ko hayar babbar mota. Kwatanta zaɓuɓɓuka, biya cikin aminci, sannan ka bi diddigin kowace tafiya.",
     "primaryCta": "Nemi wuri ko aika",
     "secondaryCta": "Sami kuɗi da Pryvo"
   },
   "media": {
-    "heroPoster": "Mutane da kaya suna tafiya a wani babban birni na Najeriya",
-    "homeEmptySeats": "Fasinja yana zama a kujerar da aka raba a cikin mota a Najeriya",
-    "homeOperators": "Ma'aikacin sufuri na Najeriya yana duba oda a wayarsa kusa da mota",
-    "homeBusinesses": "Mai kasuwanci a Najeriya yana shirya kaya don aikawa",
-    "homeSafety": "Fasinja yana raba bayanan tafiya daga wayarsa",
-    "travelHero": "Fasinjoji suna shiga mota a Legas",
-    "goodsHero": "Mai kasuwa yana miƙa kunshin kaya a Najeriya",
-    "operatorsHero": "Direban Najeriya yana tsaye kusa da mota mai tsabta",
-    "businessesHero": "Ƙungiyar kasuwanci ta Najeriya tana shirya aikawa",
-    "safetyHero": "Fasinja yana duba tafiya a wayarsa",
-    "aboutHero": "Wani titi a Najeriya cike da mutane da motoci",
-    "ogDefault": "Pryvo Logistics, aika ko ɗaukar komai a ko'ina a Najeriya"
+    "heroPoster": "Hoto maras motsi daga bidiyon baya a saman shafin gida",
+    "heroVideo": "Bidiyon baya a saman shafin gida",
+    "homeAbout": "Wurin hoton sashen game da mu",
+    "advertPoster": "Wurin hoton bidiyon talla",
+    "advertVideo": "Bidiyon talla na Pryvo",
+    "homeEmptySeats": "Wurin hoton sashen kujerun da ba kowa",
+    "homeOperators": "Wurin hoton sashen masu sufuri",
+    "homeBusinesses": "Wurin hoton sashen kasuwanci",
+    "homeSafety": "Wurin hoton sashen tsaro",
+    "travelHero": "Wurin hoton shafin tafiya",
+    "goodsHero": "Wurin hoton shafin aika kaya",
+    "operatorsHero": "Wurin hoton shafin masu sufuri",
+    "businessesHero": "Wurin hoton shafin kasuwanci",
+    "safetyHero": "Wurin hoton shafin tsaro",
+    "aboutHero": "Wurin hoton shafin game da mu",
+    "ogDefault": "Katin rabawa na Pryvo Logistics"
+  },
+  "home": {
+    "about": {
+      "title": "Gada amintacciya ga kowace tafiya.",
+      "lead": "Pryvo na haɗa mutane da kasuwanci da ƙwararrun masu jigilar kaya, don jigilar wani abu ta kasance mai sauƙi, bayyananne kuma amintacce.",
+      "everyMove": {
+        "title": "Wuri ɗaya ga duk abin da ke motsi",
+        "body": "Mutane, fakiti, kayan kasuwanci da manyan kaya. Fara a wuri ɗaya ka kwatanta zaɓuɓɓuka."
+      },
+      "clearPrices": {
+        "title": "Farashi bayyananne don kwatance",
+        "body": "Ka ga kuɗin kowane zaɓi kafin ka zaɓa. Babu abin mamaki a ƙarshe."
+      },
+      "verified": {
+        "title": "Ƙwararrun masu jigila da aka tabbatar, tafiye-tafiye da ake bibiya",
+        "body": "Muna tabbatar da masu jigila kafin su shigo. Kana iya bin tafiyar ka raba ta da wanda ka amince."
+      },
+      "missionLabel": "Manufarmu",
+      "mission": "Mu ba kamfanin jigilar kaya ba ne. Mu amintacciyar gada ce da ke sa Najeriya ta ci gaba."
+    },
+    "process": {
+      "title": "An gina shi don ka amince da kowace tafiya.",
+      "lead": "Matakai huɗu bayyananne, daga tabbatarwa zuwa biyan kuɗi.",
+      "link": "Karanta yadda muke kare kowace tafiya",
+      "steps": {
+        "verify": {
+          "title": "Tabbatar",
+          "body": "Muna duba shaidar mutum, takardu da abin hawa kafin mai jigila ya shigo."
+        },
+        "match": {
+          "title": "Haɗa",
+          "body": "Ka ga zaɓuɓɓukan da suka dace, farashi da lokuta, sannan ka zaɓi abin da ya fi maka."
+        },
+        "track": {
+          "title": "Bibiya",
+          "body": "Bi tafiyar yayin da take faruwa kuma ka raba ta da wanda ka amince."
+        },
+        "settle": {
+          "title": "Kammala",
+          "body": "Biya da rasit suna wuri ɗaya, don kowane ɓangare ya san matsayinsa."
+        }
+      },
+      "pillars": {
+        "reliable": {
+          "title": "Abin dogaro",
+          "one": "Masu jigila suna tabbatar kafin tafiya ta fara.",
+          "two": "Kana samun cikakken bayanin ɗauka da isowa.",
+          "three": "Akwai tallafi idan shirin ya canja."
+        },
+        "confident": {
+          "title": "Kwarin gwiwa",
+          "one": "Ana nuna farashi kafin ka biya.",
+          "two": "Bayanan tafiya suna da sauƙin samu.",
+          "three": "Ana adana rasit ɗinka."
+        },
+        "trustworthy": {
+          "title": "Amintacce",
+          "one": "Tabbatarwa na faruwa kafin yarda.",
+          "two": "Ana iya raba tafiya da iyali.",
+          "three": "Ana iya bayar da rahoton matsala a manhajar."
+        }
+      }
+    },
+    "offer": {
+      "title": "Dandali ɗaya. Ƙarin hanyoyin motsi.",
+      "lead": "Zaɓi abin da ya dace yau. Ana gina ƙarin zaɓuɓɓuka.",
+      "tiles": {
+        "people": {
+          "title": "Mutane",
+          "body": "Yi rijistar wuri don tafiyar yau da kullum ko tafiya tsakanin jihohi.",
+          "cta": "Duba tafiye-tafiye"
+        },
+        "goods": {
+          "title": "Kaya",
+          "body": "Aika fakiti, kayan kasuwanci ko wani abu mafi girma.",
+          "cta": "Aika kaya"
+        },
+        "services": {
+          "title": "Ayyuka",
+          "body": "Nemo taimako da isar da kaya, ayyukan yau da kullum da dabaru na kasuwanci.",
+          "cta": "Duba ayyuka"
+        },
+        "emptySeats": {
+          "title": "Wuraren da ba kowa da sararin kaya",
+          "body": "Masu jigila suna samun ƙarin kuɗi daga tafiye-tafiyen da suke yi.",
+          "cta": "Zama abokin tarayya"
+        },
+        "corporate": {
+          "title": "Yarjejeniyar kamfanoni",
+          "body": "Saita jigilar kaya na yau da kullum ga ƙungiyarka.",
+          "cta": "Tuntuɓe mu"
+        },
+        "wallet": {
+          "title": "Walat da lada",
+          "body": "Ajiya, biya da bin lada a wuri ɗaya.",
+          "cta": "Sami labarai",
+          "comingSoon": "Yana zuwa nan ba da daɗewa ba"
+        }
+      },
+      "roadmap": {
+        "title": "Inda muke zuwa",
+        "lead": "Duraki uku bayyananne. Babu kwanaki har sai kowanne ya shirya.",
+        "now": {
+          "title": "Yanzu",
+          "body": "Gina ainihin tsarin rijista, bibiya da biyan kuɗi."
+        },
+        "next": {
+          "title": "Na gaba",
+          "body": "Ƙara hanyoyi, ƙarin masu jigila da kayan aikin kasuwanci."
+        },
+        "then": {
+          "title": "Bayan haka",
+          "body": "Ci gaba a faɗin Najeriya da lada da sabbin ayyuka."
+        }
+      },
+      "waitlistCta": "Shiga jerin jira",
+      "partnerCta": "Zama abokin kafa"
+    }
+  },
+  "film": {
+    "title": "Ga Pryvo a motsi.",
+    "lead": "Duba kaɗan yadda tafiya da Pryvo za ta kasance.",
+    "transcriptTitle": "Bayanin bidiyo",
+    "transcript": "Pryvo na haɗa mutanen da suke son jigilar wani abu da ƙwararrun masu jigila. Wannan ɗan bidiyo na nuna tafiya daga rijista zuwa isowa. Bidiyon ƙarshe zai kasance da rubutun kalmomi cikin Turanci, Hausa da Larabci.",
+    "play": "Kunna bidiyo",
+    "pause": "Dakatar da bidiyo",
+    "mute": "Kashe sauti",
+    "unmute": "Kunna sauti",
+    "fullscreen": "Cika allon",
+    "exitFullscreen": "Fita daga cikakken allo",
+    "progress": "Ci gaban bidiyo",
+    "captions": "Rubutun kalmomi",
+    "transcriptShow": "Karanta bayanin",
+    "transcriptHide": "Ɓoye bayanin",
+    "error": "An kasa kunna bidiyon. Da fatan za a sake gwadawa."
+  },
+  "pageShell": {
+    "breadcrumb": "Hanyar shafi",
+    "ctaTitle": "A shirye ka yi tafiya da kwarin gwiwa?",
+    "ctaLead": "Shiga jerin jira mu sanar da kai lokacin da rijista ta buɗe a yankinka.",
+    "ctaPrimary": "Shiga jerin jira",
+    "ctaSecondary": "Zama abokin kafa"
   },
   "footer": {
     "tagline": "Wuri ɗaya amintacce don mutane, kaya da ayyuka a faɗin Najeriya.",

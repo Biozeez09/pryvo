@@ -35,6 +35,21 @@ const forbidden = new Map([
 ]);
 
 const problems = [];
+let generatedBlocksSkipped = 0;
+
+function stripManagedNextBlock(content) {
+  const startMarker = "<!-- BEGIN:nextjs-agent-rules -->";
+  const endMarker = "<!-- END:nextjs-agent-rules -->";
+  const start = content.indexOf(startMarker);
+  const end = content.indexOf(endMarker, start);
+
+  if (start === -1 || end === -1) {
+    return content;
+  }
+
+  generatedBlocksSkipped += 1;
+  return `${content.slice(0, start)}${content.slice(end + endMarker.length)}`;
+}
 
 function scanFile(file) {
   const extension = path.extname(file).toLowerCase();
@@ -42,7 +57,12 @@ function scanFile(file) {
     return;
   }
 
-  const content = fs.readFileSync(file, "utf8");
+  let content = fs.readFileSync(file, "utf8");
+
+  if (path.basename(file) === "AGENTS.md") {
+    content = stripManagedNextBlock(content);
+  }
+
   const lines = content.split(/\r?\n/);
 
   lines.forEach((line, index) => {
@@ -95,3 +115,8 @@ if (problems.length > 0) {
 }
 
 console.log("check:dashes passed. No en dashes or em dashes found.");
+if (generatedBlocksSkipped > 0) {
+  console.log(
+    "check:dashes skipped the Next.js managed block in AGENTS.md. next dev rewrites that block byte for byte, so project copy cannot change it.",
+  );
+}

@@ -1,9 +1,10 @@
+import { Loader2 } from "lucide-react";
 import type { ComponentPropsWithoutRef, ReactNode } from "react";
 
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/cn";
 
-type ButtonVariant = "primary" | "secondary" | "ghost" | "accent" | "inverse" | "inverseOutline";
+type ButtonVariant = "primary" | "accent" | "outline" | "text" | "inverse" | "inverseOutline";
 
 type ButtonSize = "md" | "lg";
 
@@ -11,6 +12,7 @@ type ButtonBaseProps = {
   variant?: ButtonVariant;
   size?: ButtonSize;
   fullWidth?: boolean;
+  loading?: boolean;
   className?: string;
   children: ReactNode;
 };
@@ -30,12 +32,12 @@ type ButtonLinkProps = ButtonBaseProps & {
 export type ButtonProps = ButtonElementProps | ButtonLinkProps;
 
 const variantClasses: Record<ButtonVariant, string> = {
-  primary: "bg-brand-secondary text-on-primary hover:bg-brand-secondary/90",
-  secondary: "border border-brand-secondary bg-transparent text-link hover:bg-brand-secondary/5",
-  ghost: "bg-transparent text-text hover:bg-raised",
-  accent: "bg-accent text-on-accent hover:bg-accent/90",
-  inverse: "bg-on-dark text-brand hover:bg-on-dark/90",
-  inverseOutline: "border border-on-dark/50 text-on-dark hover:bg-on-dark/10",
+  primary: "btn-primary",
+  accent: "btn-accent",
+  outline: "btn-outline",
+  text: "btn-text",
+  inverse: "btn-inverse",
+  inverseOutline: "btn-inverse-outline",
 };
 
 const sizeClasses: Record<ButtonSize, string> = {
@@ -43,12 +45,27 @@ const sizeClasses: Record<ButtonSize, string> = {
   lg: "min-h-12 px-6 py-3",
 };
 
+function ButtonContent({ loading, children }: { loading: boolean; children: ReactNode }) {
+  return (
+    <>
+      {loading ? <Loader2 aria-hidden="true" className="size-4 shrink-0 animate-spin" /> : null}
+      {children}
+    </>
+  );
+}
+
 export function Button(props: ButtonProps) {
-  const { variant = "primary", size = "md", fullWidth, className, children } = props;
+  const {
+    variant = "primary",
+    size = "md",
+    fullWidth,
+    loading = false,
+    className,
+    children,
+  } = props;
 
   const classes = cn(
-    "type-button inline-flex items-center justify-center gap-2 rounded-control transition-colors",
-    "disabled:pointer-events-none disabled:opacity-60",
+    "btn type-button inline-flex items-center justify-center gap-2 rounded-control transition-colors",
     variantClasses[variant],
     sizeClasses[size],
     fullWidth && "w-full",
@@ -63,23 +80,29 @@ export function Button(props: ButtonProps) {
       href.startsWith("tel:") ||
       href.startsWith("#");
 
+    const linkProps = {
+      "aria-busy": loading || undefined,
+      "aria-disabled": loading || undefined,
+      onClick: loading ? undefined : onClick,
+      className: classes,
+    };
+
     if (isExternal) {
       return (
         <a
           href={href}
           target={target}
           rel={rel ?? (target === "_blank" ? "noopener noreferrer" : undefined)}
-          onClick={onClick}
-          className={classes}
+          {...linkProps}
         >
-          {children}
+          <ButtonContent loading={loading}>{children}</ButtonContent>
         </a>
       );
     }
 
     return (
-      <Link href={href} onClick={onClick} prefetch={false} className={classes}>
-        {children}
+      <Link href={href} prefetch={false} {...linkProps}>
+        <ButtonContent loading={loading}>{children}</ButtonContent>
       </Link>
     );
   }
@@ -88,14 +111,21 @@ export function Button(props: ButtonProps) {
     variant: _variant,
     size: _size,
     fullWidth: _fullWidth,
+    loading: _loading,
     className: _className,
     children: _children,
+    disabled,
     ...buttonProps
   } = props;
 
   return (
-    <button className={classes} {...buttonProps}>
-      {children}
+    <button
+      className={classes}
+      disabled={disabled || loading}
+      aria-busy={loading || undefined}
+      {...buttonProps}
+    >
+      <ButtonContent loading={loading}>{children}</ButtonContent>
     </button>
   );
 }

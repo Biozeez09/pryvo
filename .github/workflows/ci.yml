@@ -2,20 +2,15 @@ name: CI
 
 on:
   push:
-    branches: [main]
+    branches: ["main"]
   pull_request:
 
 permissions:
   contents: read
 
 jobs:
-  quality:
-    name: Lint, typecheck, test, build and audit
+  checks:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
-    env:
-      NEXT_PUBLIC_SITE_URL: https://example.com
-      NEXT_PUBLIC_USE_MOCK_API: "true"
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -23,17 +18,14 @@ jobs:
       - name: Set up Node
         uses: actions/setup-node@v4
         with:
-          node-version: 24
+          node-version: 22
           cache: npm
 
       - name: Install dependencies
         run: npm ci
 
-      - name: Check translations
-        run: npm run check:i18n
-
-      - name: Check for en dashes and em dashes
-        run: npm run check:dashes
+      - name: Locked rules
+        run: npm run check:rules
 
       - name: Lint
         run: npm run lint
@@ -42,17 +34,19 @@ jobs:
         run: npm run typecheck
 
       - name: Unit tests
-        run: npm run test
+        run: npm test
 
-      - name: Production build
+      - name: Translation keys
+        run: npm run check:i18n
+
+      - name: Dashes
+        run: npm run check:dashes
+
+      - name: Contrast
+        run: npm run check:contrast
+
+      - name: Build static export
         run: npm run build
 
-      - name: Dependency audit
+      - name: Audit
         run: npm audit --audit-level=high
-
-      - name: Upload static output
-        uses: actions/upload-artifact@v4
-        with:
-          name: pryvo-out
-          path: out
-          retention-days: 7

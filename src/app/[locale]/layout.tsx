@@ -84,19 +84,31 @@ export async function generateMetadata({ params }: LocaleLayoutProps): Promise<M
       index: true,
       follow: true,
     },
+    manifest: "/site.webmanifest",
     icons: {
       icon: [
         {
           url: media.logos.favicon.src,
+          type: "image/x-icon",
+          sizes: "16x16 32x32 48x48",
+        },
+        {
+          url: media.logos.icon192.src,
           type: "image/png",
-          sizes: "4801x4801",
+          sizes: "192x192",
+        },
+        {
+          url: media.logos.icon512.src,
+          type: "image/png",
+          sizes: "512x512",
         },
       ],
+      shortcut: media.logos.favicon.src,
       apple: [
         {
-          url: media.logos.favicon.src,
+          url: media.logos.appleTouch.src,
           type: "image/png",
-          sizes: "4801x4801",
+          sizes: "180x180",
         },
       ],
     },
@@ -123,6 +135,8 @@ export default async function LocaleLayout({ children, params }: LocaleLayoutPro
     common: messages.common ?? {},
     nav: messages.nav ?? {},
     hero: messages.hero ?? {},
+    media: messages.media ?? {},
+    film: messages.film ?? {},
   };
 
   const sameAs = Object.values(siteConfig.social).filter(hasValue);
@@ -131,7 +145,7 @@ export default async function LocaleLayout({ children, params }: LocaleLayoutPro
     "@type": "Organization",
     name: siteConfig.name,
     url: siteConfig.url,
-    logo: `${siteConfig.url}${media.logos.favicon.src}`,
+    logo: `${siteConfig.url}${media.logos.icon512.src}`,
     description: t("home.description"),
     areaServed: "Nigeria",
     knowsLanguage: ["en", "ha", "ar"],
@@ -142,13 +156,17 @@ export default async function LocaleLayout({ children, params }: LocaleLayoutPro
     <html
       lang={locale}
       dir={localeDirections[locale]}
+      data-scroll-behavior="smooth"
       suppressHydrationWarning
       className={`${poppins.variable} ${spaceGrotesk.variable} ${cairo.variable} ${notoSans.variable}`}
     >
       <head>
         <script src="/locale-redirect.js" defer />
       </head>
-      <body className="bg-bg font-body text-text min-h-svh antialiased">
+      <body
+        suppressHydrationWarning
+        className="bg-bg font-body text-text min-h-svh antialiased"
+      >
         <ThemeProvider
           attribute="class"
           defaultTheme="system"

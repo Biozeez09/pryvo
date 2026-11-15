@@ -1,0 +1,115 @@
+{
+  "generatedAt": "2026-11-15T15:34:35.524Z",
+  "generator": "scripts/optimize-hero-media.mjs",
+  "source": {
+    "file": "hero-source.mp4",
+    "width": 1920,
+    "height": 1080,
+    "durationSeconds": 18.933,
+    "frameRate": "30/1"
+  },
+  "output": {
+    "loopFadeSeconds": 1,
+    "durationSeconds": 11
+  },
+  "overlay": {
+    "color": "#0B1F3A",
+    "strong": 0.88,
+    "soft": 0.62
+  },
+  "hero": {
+    "focusX": 0.5,
+    "highResolutionSource": true,
+    "desktop": {
+      "width": 1920,
+      "height": 1080,
+      "mp4": {
+        "src": "/videos/hero-desktop.mp4",
+        "bytes": 3811359
+      },
+      "webm": {
+        "src": "/videos/hero-desktop.webm",
+        "bytes": 2765490
+      }
+    },
+    "tablet": {
+      "width": 1280,
+      "height": 720,
+      "mp4": {
+        "src": "/videos/hero-tablet.mp4",
+        "bytes": 1387805
+      },
+      "webm": {
+        "src": "/videos/hero-tablet.webm",
+        "bytes": 1187091
+      }
+    },
+    "portrait": {
+      "width": 540,
+      "height": 960,
+      "mp4": {
+        "src": "/videos/hero-portrait.mp4",
+        "bytes": 685041
+      },
+      "webm": {
+        "src": "/videos/hero-portrait.webm",
+        "bytes": 744037
+      }
+    },
+    "posters": {
+      "desktop": {
+        "src": "/images/hero-poster.webp",
+        "width": 1920,
+        "height": 1080,
+        "bytes": 98250
+      },
+      "portrait": {
+        "src": "/images/hero-poster-portrait.webp",
+        "width": 540,
+        "height": 960,
+        "bytes": 31084
+      }
+    }
+  },
+  "advert": {
+    "sourceFile": "motion-source.mp4",
+    "width": 1920,
+    "height": 1080,
+    "durationSeconds": 16.682,
+    "frameRate": "30/1",
+    "audio": {
+      "present": true,
+      "codec": "aac"
+    },
+    "full": {
+      "width": 1920,
+      "height": 1080,
+      "mp4": {
+        "src": "/videos/advert-1080.mp4",
+        "bytes": 10759408
+      },
+      "webm": {
+        "src": "/videos/advert-1080.webm",
+        "bytes": 9242486
+      }
+    },
+    "small": {
+      "width": 1280,
+      "height": 720,
+      "mp4": {
+        "src": "/videos/advert-720.mp4",
+        "bytes": 8049016
+      },
+      "webm": {
+        "src": "/videos/advert-720.webm",
+        "bytes": 7237555
+      }
+    },
+    "poster": {
+      "src": "/images/advert-poster.webp",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 293626
+    }
+  }
+}

@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Pryvo logo variant previews</title>
+    <style>
+      :root {
+        color-scheme: light;
+        font-family:
+          system-ui,
+          -apple-system,
+          "Segoe UI",
+          sans-serif;
+        --navy: #0b1f3a;
+        --deep: #071427;
+        --blue: #2563eb;
+        --border: #dde3ec;
+        --muted: #5b6b82;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        padding: 40px 24px 64px;
+        background: #f6f8fb;
+        color: var(--navy);
+        line-height: 1.55;
+      }
+
+      main {
+        max-width: 1080px;
+        margin: 0 auto;
+      }
+
+      h1 {
+        margin: 0 0 8px;
+        font-size: 32px;
+        line-height: 1.2;
+      }
+
+      h2 {
+        margin: 0 0 6px;
+        font-size: 20px;
+        line-height: 1.3;
+      }
+
+      p {
+        margin: 0 0 16px;
+        max-width: 68ch;
+      }
+
+      .lede {
+        color: var(--muted);
+        margin-bottom: 32px;
+      }
+
+      .grid {
+        display: grid;
+        gap: 20px;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        margin-bottom: 36px;
+      }
+
+      .swatch {
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 24px;
+      }
+
+      .swatch h2 {
+        font-size: 15px;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+      }
+
+      .light {
+        background: #ffffff;
+        color: var(--navy);
+      }
+
+      .navy {
+        background: var(--navy);
+        color: #ffffff;
+      }
+
+      .deep {
+        background: var(--deep);
+        color: #ffffff;
+      }
+
+      .hero {
+        background-image:
+          linear-gradient(rgba(7, 20, 39, 0.55), rgba(7, 20, 39, 0.55)),
+          url("../public/images/hero-poster.webp");
+        background-size: cover;
+        background-position: center;
+        color: #ffffff;
+      }
+
+      .header-size {
+        height: 32px;
+        width: auto;
+      }
+
+      .footer-size {
+        width: 190px;
+        height: auto;
+      }
+
+      .stack {
+        display: grid;
+        gap: 24px;
+      }
+
+      .caption {
+        margin: 10px 0 0;
+        font-size: 13px;
+        opacity: 0.75;
+      }
+
+      .notes {
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        background: #ffffff;
+        padding: 24px;
+      }
+
+      .notes ul {
+        margin: 8px 0 0;
+        padding-left: 20px;
+      }
+
+      .notes li {
+        margin-bottom: 8px;
+        max-width: 75ch;
+      }
+
+      code {
+        font-size: 13px;
+        background: #eef2f7;
+        border-radius: 4px;
+        padding: 1px 5px;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Pryvo logo variant previews</h1>
+      <p class="lede">
+        Generated from the supplied raster originals. The originals are unchanged. Each variant is
+        a WebP at twice the display size, with transparency and no plate or halo.
+      </p>
+
+      <section class="grid" aria-label="Header logo at 32px display height">
+        <div class="swatch light">
+          <h2>White on white (do not use)</h2>
+          <img
+            class="header-size"
+            src="../public/images/brand/header-logo-white.webp"
+            alt="Pryvo header logo in white on a white surface"
+          />
+          <p class="caption">The white variant is invisible on a light surface. Use navy instead.</p>
+        </div>
+
+        <div class="swatch light">
+          <h2>Navy on white (light header)</h2>
+          <img
+            class="header-size"
+            src="../public/images/brand/header-logo-navy.webp"
+            alt="Pryvo header logo in navy on a white surface"
+          />
+          <p class="caption">Recommended for the light solid header and light mobile sheet.</p>
+        </div>
+
+        <div class="swatch navy">
+          <h2>White on #0B1F3A (dark header)</h2>
+          <img
+            class="header-size"
+            src="../public/images/brand/header-logo-white.webp"
+            alt="Pryvo header logo in white on navy"
+          />
+          <p class="caption">Recommended for the dark solid header and footer band.</p>
+        </div>
+
+        <div class="swatch deep">
+          <h2>White on #071427</h2>
+          <img
+            class="header-size"
+            src="../public/images/brand/header-logo-white.webp"
+            alt="Pryvo header logo in white on deep navy"
+          />
+          <p class="caption">The white variant keeps contrast on the darkest page background.</p>
+        </div>
+
+        <div class="swatch hero">
+          <h2>White over the hero poster</h2>
+          <img
+            class="header-size"
+            src="../public/images/brand/header-logo-white.webp"
+            alt="Pryvo header logo in white over the hero poster"
+          />
+          <p class="caption">
+            The poster already carries a dark scrim. White stays readable without a logo box.
+          </p>
+        </div>
+      </section>
+
+      <section class="grid" aria-label="Footer logo at 190px display width">
+        <div class="swatch navy">
+          <h2>Footer white on #0B1F3A</h2>
+          <img
+            class="footer-size"
+            src="../public/images/brand/footer-logo-white.webp"
+            alt="Pryvo footer logo in white on navy"
+          />
+          <p class="caption">Recommended footer lockup. No white box behind it.</p>
+        </div>
+
+        <div class="swatch light">
+          <h2>Footer navy on white</h2>
+          <img
+            class="footer-size"
+            src="../public/images/brand/footer-logo-navy.webp"
+            alt="Pryvo footer logo in navy on white"
+          />
+          <p class="caption">For light surfaces only. Do not place on the navy footer.</p>
+        </div>
+      </section>
+
+      <section class="notes">
+        <h2>Findings</h2>
+        <ul>
+          <li>
+            The header lockup is 295 by 64 pixels, displayed 32 pixels high. The small subtitle line
+            is about 10 source pixels tall. On a 2x screen it remains readable. On a 1x screen it is
+            legible but soft. It is not comfortable for low vision at 32 pixels.
+          </li>
+          <li>
+            The footer lockup is 380 by 263 pixels, displayed 190 pixels wide. The subtitle line is
+            larger in the artwork and stays legible at this size in both variants.
+          </li>
+          <li>
+            The white and navy variants are solid monochrome. The source alpha channel is used as the
+            mask, with a curve that keeps thin strokes alive. RGB is replaced with the target colour,
+            so there is no white fringe on light surfaces.
+          </li>
+          <li>
+            Recommendation: replace the header raster with vector artwork, or a simplified lockup
+            without the subtitle, if the subtitle must stay crisp at every size and on every screen.
+            The generated WebP variants are the best result possible from the supplied raster
+            originals.
+          </li>
+        </ul>
+      </section>
+    </main>
+  </body>
+</html>

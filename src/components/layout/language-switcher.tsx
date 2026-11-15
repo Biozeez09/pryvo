@@ -1,83 +1,150 @@
 "use client";
 
-import { ChevronDown, Globe } from "lucide-react";
+import { Check, ChevronDown, Globe } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
-import { useId, useTransition } from "react";
+import { useEffect, useId, useRef, useState, type KeyboardEvent } from "react";
 
 import { localeNames, locales, type Locale } from "@/config/locales";
-import { usePathname, useRouter } from "@/i18n/navigation";
+import { Link, usePathname } from "@/i18n/navigation";
 import { cn } from "@/lib/cn";
 
 type LanguageSwitcherProps = {
   tone?: "default" | "onDark";
   fullWidth?: boolean;
   className?: string;
+  menuPlacement?: "top" | "bottom";
 };
 
 export function LanguageSwitcher({
   tone = "default",
   fullWidth = false,
   className,
+  menuPlacement = "bottom",
 }: LanguageSwitcherProps) {
   const t = useTranslations("common");
   const locale = useLocale();
   const pathname = usePathname();
-  const router = useRouter();
   const id = useId();
-  const [isPending, startTransition] = useTransition();
+  const menuId = `${id}-menu`;
+  const containerRef = useRef<HTMLElement>(null);
+  const buttonRef = useRef<HTMLButtonElement>(null);
+  const [open, setOpen] = useState(false);
   const onDark = tone === "onDark";
 
-  function handleChange(nextLocale: string) {
+  useEffect(() => {
+    if (!open) {
+      return;
+    }
+
+    function handlePointerDown(event: PointerEvent) {
+      if (!containerRef.current?.contains(event.target as Node)) {
+        setOpen(false);
+      }
+    }
+
+    document.addEventListener("pointerdown", handlePointerDown);
+    return () => document.removeEventListener("pointerdown", handlePointerDown);
+  }, [open]);
+
+  function closeMenu(returnFocus = false) {
+    setOpen(false);
+    if (returnFocus) {
+      buttonRef.current?.focus();
+    }
+  }
+
+  function rememberLocale(nextLocale: Locale) {
     try {
       window.localStorage.setItem("pryvo-locale", nextLocale);
     } catch {
       // The site still works when storage is blocked.
     }
+  }
 
-    startTransition(() => {
-      router.replace(pathname, { locale: nextLocale as Locale });
-    });
+  function handleKeyDown(event: KeyboardEvent<HTMLElement>) {
+    if (event.key === "Escape" && open) {
+      event.preventDefault();
+      closeMenu(true);
+    }
   }
 
   return (
-    <div className={cn("relative inline-flex items-center", fullWidth && "w-full", className)}>
-      <Globe
-        aria-hidden="true"
+    <nav
+      ref={containerRef}
+      aria-label={t("language")}
+      onKeyDown={handleKeyDown}
+      className={cn("relative inline-flex", fullWidth && "w-full", className)}
+    >
+      <button
+        ref={buttonRef}
+        type="button"
+        aria-expanded={open}
+        aria-controls={open ? menuId : undefined}
+        aria-label={`${t("selectLanguage")}: ${localeNames[locale as Locale]}`}
+        onClick={() => setOpen((current) => !current)}
         className={cn(
-          "pointer-events-none absolute start-3 size-4",
-          onDark ? "text-on-dark/80" : "text-muted",
-        )}
-      />
-      <label htmlFor={id} className="sr-only">
-        {t("selectLanguage")}
-      </label>
-      <select
-        id={id}
-        value={locale}
-        onChange={(event) => handleChange(event.target.value)}
-        disabled={isPending}
-        className={cn(
-          "rounded-control font-heading min-h-11 appearance-none border bg-transparent py-2 ps-9 pe-9 text-sm font-medium transition-colors",
+          "rounded-control font-heading inline-flex min-h-11 items-center gap-2 border px-3 py-2 text-sm font-medium transition-colors",
           onDark
             ? "border-on-dark/35 text-on-dark hover:bg-on-dark/10"
             : "border-border bg-bg text-text hover:bg-raised",
-          fullWidth ? "w-full" : "min-w-[9.5rem]",
-          isPending && "opacity-70",
+          fullWidth ? "w-full justify-between" : "min-w-[9.5rem]",
         )}
       >
-        {locales.map((item) => (
-          <option key={item} value={item} lang={item}>
-            {localeNames[item]}
-          </option>
-        ))}
-      </select>
-      <ChevronDown
-        aria-hidden="true"
-        className={cn(
-          "pointer-events-none absolute end-3 size-4",
-          onDark ? "text-on-dark/80" : "text-muted",
-        )}
-      />
-    </div>
+        <Globe
+          aria-hidden="true"
+          className={cn("size-4", onDark ? "text-on-dark/80" : "text-muted")}
+        />
+        <span className="flex-1 text-start">{localeNames[locale as Locale]}</span>
+        <ChevronDown
+          aria-hidden="true"
+          className={cn(
+            "size-4 shrink-0 transition-transform",
+            open && "rotate-180",
+            onDark ? "text-on-dark/80" : "text-muted",
+          )}
+        />
+      </button>
+
+      {open ? (
+        <ul
+          id={menuId}
+          aria-label={t("language")}
+          className={cn(
+            "border-border bg-bg shadow-raised rounded-control absolute z-50 min-w-full overflow-hidden border p-1",
+            fullWidth ? "inset-x-0" : "end-0",
+            menuPlacement === "top" ? "bottom-full mb-2" : "top-full mt-2",
+          )}
+        >
+          {locales.map((item) => {
+            const selected = item === locale;
+            return (
+              <li key={item}>
+                <Link
+                  href={pathname}
+                  locale={item}
+                  lang={item}
+                  hrefLang={item}
+                  aria-current={selected ? "true" : undefined}
+                  onClick={() => {
+                    rememberLocale(item);
+                    closeMenu();
+                  }}
+                  prefetch={false}
+                  className={cn(
+                    "rounded-control font-body flex min-h-11 items-center justify-between gap-3 px-3 py-2 text-sm",
+                    selected ? "text-link bg-raised" : "text-text hover:bg-raised",
+                  )}
+                >
+                  <span lang={item} dir={item === "ar" ? "rtl" : "ltr"}>
+                    {localeNames[item]}
+                  </span>
+                  {selected ? <Check aria-hidden="true" className="size-4 shrink-0" /> : null}
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
+      ) : null}
+    </nav>
   );
 }

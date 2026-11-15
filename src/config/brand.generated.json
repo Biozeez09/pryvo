@@ -1,0 +1,114 @@
+{
+  "generatedAt": "2026-11-15T15:20:34.330Z",
+  "generator": "scripts/optimize-brand-images.mjs",
+  "source": {
+    "header": {
+      "file": "pryvo-logo-header.png",
+      "width": 4116,
+      "height": 894,
+      "pixFmt": "rgba",
+      "bytes": 123188
+    },
+    "footer": {
+      "file": "pryvo-logo-footer.png",
+      "width": 2995,
+      "height": 2072,
+      "pixFmt": "rgba",
+      "bytes": 136999
+    },
+    "favicon": {
+      "file": "pryvo-logistics-favicon.png",
+      "width": 4520,
+      "height": 4520,
+      "pixFmt": "rgba",
+      "bytes": 211947
+    }
+  },
+  "logos": {
+    "header": {
+      "src": "/images/brand/header-logo.webp",
+      "width": 295,
+      "height": 64,
+      "bytes": 10636,
+      "displayHeight": 32
+    },
+    "footer": {
+      "src": "/images/brand/footer-logo.webp",
+      "width": 232,
+      "height": 161,
+      "bytes": 10090,
+      "displayWidth": 116
+    },
+    "headerWhite": {
+      "src": "/images/brand/header-logo-white.webp",
+      "width": 295,
+      "height": 64,
+      "bytes": 5238,
+      "displayHeight": 32,
+      "tone": "white",
+      "alphaSource": true
+    },
+    "headerNavy": {
+      "src": "/images/brand/header-logo-navy.webp",
+      "width": 295,
+      "height": 64,
+      "bytes": 5248,
+      "displayHeight": 32,
+      "tone": "navy",
+      "alphaSource": true
+    },
+    "footerWhite": {
+      "src": "/images/brand/footer-logo-white.webp",
+      "width": 232,
+      "height": 161,
+      "bytes": 6120,
+      "displayWidth": 116,
+      "tone": "white",
+      "alphaSource": true
+    },
+    "footerNavy": {
+      "src": "/images/brand/footer-logo-navy.webp",
+      "width": 232,
+      "height": 161,
+      "bytes": 6180,
+      "displayWidth": 116,
+      "tone": "navy",
+      "alphaSource": true
+    }
+  },
+  "icons": {
+    "favicon": {
+      "src": "/images/brand/favicon.ico",
+      "sizes": [
+        16,
+        32,
+        48
+      ],
+      "bytes": 13322,
+      "version": "2c28e7a076ba"
+    },
+    "appleTouch": {
+      "src": "/images/brand/apple-touch-icon.png",
+      "width": 180,
+      "height": 180,
+      "bytes": 12582,
+      "version": "2c28e7a076ba"
+    },
+    "manifest": [
+      {
+        "src": "/images/brand/icon-192.png",
+        "width": 192,
+        "height": 192,
+        "bytes": 13340,
+        "version": "2c28e7a076ba"
+      },
+      {
+        "src": "/images/brand/icon-512.png",
+        "width": 512,
+        "height": 512,
+        "bytes": 33473,
+        "version": "2c28e7a076ba"
+      }
+    ]
+  }
+}

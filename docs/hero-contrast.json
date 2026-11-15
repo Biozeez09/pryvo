@@ -1,0 +1,72 @@
+{
+  "generatedAt": "2026-11-15T15:41:37.051Z",
+  "note": "Worst sampled frame contrast for the hero headline, accent words and body copy.",
+  "results": [
+    {
+      "name": "desktop",
+      "frames": 22,
+      "headline": {
+        "ratio": 8.49,
+        "frame": "desktop-013.png",
+        "position": 0.429,
+        "alpha": 0.74
+      },
+      "accent": {
+        "ratio": 3.35,
+        "frame": "desktop-013.png",
+        "position": 0.429,
+        "alpha": 0.74
+      },
+      "body": {
+        "ratio": 7.91,
+        "frame": "desktop-010.png",
+        "position": 0.304,
+        "alpha": 0.779
+      }
+    },
+    {
+      "name": "tablet",
+      "frames": 22,
+      "headline": {
+        "ratio": 8.55,
+        "frame": "tablet-020.png",
+        "position": 0.563,
+        "alpha": 0.698
+      },
+      "accent": {
+        "ratio": 3.37,
+        "frame": "tablet-020.png",
+        "position": 0.563,
+        "alpha": 0.698
+      },
+      "body": {
+        "ratio": 6.87,
+        "frame": "tablet-005.png",
+        "position": 0.438,
+        "alpha": 0.737
+      }
+    },
+    {
+      "name": "portrait",
+      "frames": 22,
+      "headline": {
+        "ratio": 9.49,
+        "frame": "portrait-012.png",
+        "position": 0.617,
+        "alpha": 0.811
+      },
+      "accent": {
+        "ratio": 3.74,
+        "frame": "portrait-012.png",
+        "position": 0.617,
+        "alpha": 0.811
+      },
+      "body": {
+        "ratio": 7.39,
+        "frame": "portrait-012.png",
+        "position": 0.617,
+        "alpha": 0.811
+      }
+    }
+  ]
+}

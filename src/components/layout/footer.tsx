@@ -28,7 +28,7 @@ export async function Footer() {
   const socialItems = Object.entries(siteConfig.social).filter(([, value]) => hasValue(value));
 
   return (
-    <footer className="bg-footer text-footer-text">
+    <footer className="site-footer bg-footer text-footer-text">
       <div className="container-page py-14 md:py-20">
         <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_1fr]">
           <div className="max-w-sm">
@@ -39,11 +39,11 @@ export async function Footer() {
               aria-label={siteConfig.shortName}
             >
               <Image
-                src={media.logos.footer.src}
-                alt="Pryvo"
-                width={media.logos.footer.width}
-                height={media.logos.footer.height}
-                className="h-auto w-[190px]"
+                src={media.logos.footerWhite.src}
+                alt="Pryvo Logistics"
+                width={media.logos.footerWhite.width}
+                height={media.logos.footerWhite.height}
+                className="h-auto w-[104px] md:w-[116px]"
                 unoptimized
               />
             </Link>
@@ -52,7 +52,7 @@ export async function Footer() {
             <Link
               href="/waitlist"
               prefetch={false}
-              className="font-heading text-footer-text mt-3 inline-flex min-h-11 items-center text-sm font-medium underline-offset-4 hover:underline"
+              className="footer-link type-button mt-3 inline-flex min-h-11 items-center"
             >
               {tCommon("joinWaitlist")}
             </Link>
@@ -66,10 +66,7 @@ export async function Footer() {
                       <dt className="text-footer-muted text-sm">{item.label}</dt>
                       <dd className="type-body">
                         {item.href ? (
-                          <a
-                            href={item.href}
-                            className="text-footer-text inline-flex min-h-11 items-center underline-offset-4 hover:underline"
-                          >
+                          <a href={item.href} className="footer-link inline-flex min-h-11 items-center">
                             {item.value}
                           </a>
                         ) : (
@@ -92,7 +89,7 @@ export async function Footer() {
                         href={value}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="text-footer-muted hover:text-footer-text inline-flex min-h-11 items-center underline-offset-4 hover:underline"
+                        className="footer-link inline-flex min-h-11 items-center"
                       >
                         {key}
                       </a>
@@ -105,7 +102,7 @@ export async function Footer() {
 
           {footerGroups.map((group) => (
             <nav key={group.titleKey} aria-labelledby={`footer-${group.titleKey}`}>
-              <h2 id={`footer-${group.titleKey}`} className="type-h3 text-footer-text">
+              <h2 id={`footer-${group.titleKey}`} className="footer-heading type-h3">
                 {tNav(group.titleKey)}
               </h2>
               <ul className="mt-3">
@@ -114,7 +111,7 @@ export async function Footer() {
                     <Link
                       href={link.href}
                       prefetch={false}
-                      className="text-footer-muted hover:text-footer-text inline-flex min-h-11 items-center text-sm transition-colors"
+                      className="footer-link inline-flex min-h-11 items-center text-sm"
                     >
                       {tNav(link.key)}
                     </Link>
@@ -131,8 +128,12 @@ export async function Footer() {
             <span className="ms-1">{t("builtFor")}</span>
           </p>
           <div className="flex flex-wrap items-center gap-2">
-            <LanguageSwitcher tone="onDark" />
-            <ThemeToggle tone="onDark" />
+            <LanguageSwitcher
+              tone="onDark"
+              menuPlacement="top"
+              className="header-control"
+            />
+            <ThemeToggle tone="onDark" className="header-control" />
           </div>
         </div>
       </div>

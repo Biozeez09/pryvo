@@ -30,9 +30,19 @@ function focusFor(key) {
   if (key.startsWith("nav."))
     return "Navigation label. Keep it short and consistent with the page title.";
   if (key.startsWith("hero."))
-    return "Primary message. Must stay honest while Pryvo is pre-launch.";
+    return "Primary message. Must stay honest while Pryvo is pre-launch. Hero accent words need native review.";
+  if (key === "media.heroPoster")
+    return "Alternative text. Hausa draft now reads 'Hoto maras motsi'. Native review needed for 'maras motsi' and 'bidiyon baya'.";
+  if (key === "media.heroVideo")
+    return "Alternative text. Native review needed for 'bidiyon baya' in the Hausa draft.";
   if (key.startsWith("media."))
-    return "Alternative text. Describe the intended photo, not a live feature.";
+    return "Alternative text. Describe only what is visible. Do not add an unconfirmed place or person type.";
+  if (key.startsWith("home."))
+    return "Home section copy. Plain language, benefit first. No invented numbers, dates, testimonials or partner logos.";
+  if (key.startsWith("film."))
+    return "Video player label or description. Keep controls short, clear and easy to translate.";
+  if (key.startsWith("pageShell."))
+    return "Inner page shell copy. Must not imply the feature is live.";
   if (key.startsWith("footer.")) return "Footer wording. Check legal and contact accuracy.";
   if (key.startsWith("pages.")) return "Page heading and lead. Must not imply the feature is live.";
   if (key.startsWith("notFound.")) return "Error and recovery wording. Keep it calm and plain.";
@@ -67,6 +77,10 @@ const lines = [
   '- Payments: the hero says "pay safely". Confirm that wording is acceptable before any payment feature is live. Do not promise escrow, refunds or insurance unless the legal and product teams approve the exact wording.',
   "- Operators: the Founding Partner Programme and the promise of extra income must be checked for accuracy and for local regulatory wording.",
   "- Pre-launch status: no copy may imply that the website, mobile apps, bookings, payouts or tracking are live.",
+  "- Hausa alt text: `media.heroPoster` now reads \"Hoto maras motsi daga bidiyon baya a saman shafin gida\". A native reviewer must confirm \"maras motsi\" and \"bidiyon baya\". The same reviewer should check every use of \"bidiyon baya\".",
+  "- Home commitments: `home.process` and `home.offer` describe what is being built. Confirm each commitment against the product before launch.",
+  "- Roadmap: `home.offer.roadmap` must stay free of dates, statistics and invented numbers.",
+  "- Hero accent words: the English title highlights \"Move\" and \"Nigeria\". The Hausa draft highlights \"aika\" and \"Najeriya\". The Arabic draft highlights \"انقل\" and \"نيجيريا\". Native reviewers must confirm that these are the words that carry the same emphasis and that highlighting them reads naturally.",
   "",
   `## Every key (${rows.length} keys)`,
   "",

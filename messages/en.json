@@ -52,24 +52,170 @@
     "legal": "Legal"
   },
   "hero": {
-    "title": "Move anything, anywhere in Nigeria.",
+    "title": "<accent>Move</accent> anything, anywhere in <accent>Nigeria</accent>.",
     "description": "Book a seat, send a parcel or hire a truck. Compare options, pay safely and track every journey.",
     "primaryCta": "Book or send",
     "secondaryCta": "Earn with Pryvo"
   },
   "media": {
-    "heroPoster": "People and goods moving through a busy Nigerian city",
-    "homeEmptySeats": "A passenger settling into a shared bus seat in Nigeria",
-    "homeOperators": "A Nigerian transport operator checking bookings on a phone beside a van",
-    "homeBusinesses": "A Nigerian business owner preparing parcels for delivery",
-    "homeSafety": "A passenger sharing trip details from a phone",
-    "travelHero": "Commuters boarding a bus in Lagos",
-    "goodsHero": "A market trader handing over a parcel in Nigeria",
-    "operatorsHero": "A Nigerian driver standing beside a clean bus",
-    "businessesHero": "A Nigerian business team planning deliveries",
-    "safetyHero": "A passenger checking a journey on a phone",
-    "aboutHero": "A busy Nigerian street with people and vehicles",
-    "ogDefault": "Pryvo Logistics, move anything, anywhere in Nigeria"
+    "heroPoster": "Still image from the background video at the top of the home page",
+    "heroVideo": "Background video at the top of the home page",
+    "homeAbout": "Placeholder for the about section image",
+    "advertPoster": "Placeholder for the advert film poster",
+    "advertVideo": "Pryvo advert film",
+    "homeEmptySeats": "Placeholder for the empty seats image",
+    "homeOperators": "Placeholder for the operators image",
+    "homeBusinesses": "Placeholder for the businesses image",
+    "homeSafety": "Placeholder for the safety image",
+    "travelHero": "Placeholder for the travel page image",
+    "goodsHero": "Placeholder for the send goods page image",
+    "operatorsHero": "Placeholder for the operators page image",
+    "businessesHero": "Placeholder for the businesses page image",
+    "safetyHero": "Placeholder for the safety page image",
+    "aboutHero": "Placeholder for the about page image",
+    "ogDefault": "Pryvo Logistics share card"
+  },
+  "home": {
+    "about": {
+      "title": "The trusted bridge for every move.",
+      "lead": "Pryvo connects people and businesses with verified operators, so moving something is simple, clear and safe.",
+      "everyMove": {
+        "title": "One place for everything that moves",
+        "body": "People, parcels, business stock and cargo. Start in one place and compare your options."
+      },
+      "clearPrices": {
+        "title": "Clear prices to compare",
+        "body": "See what each option costs before you choose. No surprises at the end."
+      },
+      "verified": {
+        "title": "Verified operators and tracked trips",
+        "body": "We check operators before they join. You can follow the trip and share it with someone you trust."
+      },
+      "missionLabel": "Our mission",
+      "mission": "We are not a transport company. We are the trusted bridge that gets Nigeria moving."
+    },
+    "process": {
+      "title": "Built so you can trust every trip.",
+      "lead": "Four clear steps, from the first check to the final payment.",
+      "link": "Read how we protect every trip",
+      "steps": {
+        "verify": {
+          "title": "Verify",
+          "body": "We check identity, documents and vehicles before an operator joins."
+        },
+        "match": {
+          "title": "Match",
+          "body": "You see suitable options, prices and times, then choose what works for you."
+        },
+        "track": {
+          "title": "Track",
+          "body": "Follow the trip as it happens and share the journey with someone you trust."
+        },
+        "settle": {
+          "title": "Settle",
+          "body": "Payment and receipts stay in one place, so both sides know where they stand."
+        }
+      },
+      "pillars": {
+        "reliable": {
+          "title": "Reliable",
+          "one": "Operators confirm before a trip starts.",
+          "two": "You get clear pickup and arrival details.",
+          "three": "Support is there when plans change."
+        },
+        "confident": {
+          "title": "Confident",
+          "one": "Prices are shown before you pay.",
+          "two": "Trip details are easy to find.",
+          "three": "Receipts are saved for you."
+        },
+        "trustworthy": {
+          "title": "Trustworthy",
+          "one": "Verification happens before approval.",
+          "two": "Trips can be shared with family.",
+          "three": "Problems can be reported in the app."
+        }
+      }
+    },
+    "offer": {
+      "title": "One platform. More ways to move.",
+      "lead": "Choose what fits today. More options are being built.",
+      "tiles": {
+        "people": {
+          "title": "People",
+          "body": "Book a seat for daily travel or a journey across states.",
+          "cta": "Explore travel"
+        },
+        "goods": {
+          "title": "Goods",
+          "body": "Send a parcel, business stock or something larger.",
+          "cta": "Send goods"
+        },
+        "services": {
+          "title": "Services",
+          "body": "Find help with deliveries, errands and business logistics.",
+          "cta": "See services"
+        },
+        "emptySeats": {
+          "title": "Empty seats and spare cargo space",
+          "body": "Operators earn more from trips they already make.",
+          "cta": "Become a partner"
+        },
+        "corporate": {
+          "title": "Corporate contracts",
+          "body": "Set up regular transport and logistics for your team.",
+          "cta": "Talk to us"
+        },
+        "wallet": {
+          "title": "Wallet and rewards",
+          "body": "Save, pay and track rewards in one place.",
+          "cta": "Get updates",
+          "comingSoon": "Coming soon"
+        }
+      },
+      "roadmap": {
+        "title": "Where we are going",
+        "lead": "Three clear stops. No dates until each one is ready.",
+        "now": {
+          "title": "Now",
+          "body": "Build the core booking, tracking and payment experience."
+        },
+        "next": {
+          "title": "Next",
+          "body": "Add more routes, more operators and business tools."
+        },
+        "then": {
+          "title": "Then",
+          "body": "Grow across Nigeria with rewards and new services."
+        }
+      },
+      "waitlistCta": "Join the waitlist",
+      "partnerCta": "Become a founding partner"
+    }
+  },
+  "film": {
+    "title": "See Pryvo in motion.",
+    "lead": "A short look at how moving with Pryvo will feel.",
+    "transcriptTitle": "Video description",
+    "transcript": "Pryvo connects people who need to move something with verified operators. This short film shows the journey from booking to arrival. The final film will include captions in English, Hausa and Arabic.",
+    "play": "Play video",
+    "pause": "Pause video",
+    "mute": "Mute video",
+    "unmute": "Unmute video",
+    "fullscreen": "Enter fullscreen",
+    "exitFullscreen": "Exit fullscreen",
+    "progress": "Video progress",
+    "captions": "Captions",
+    "transcriptShow": "Read the transcript",
+    "transcriptHide": "Hide the transcript",
+    "error": "The video could not play. Please try again."
+  },
+  "pageShell": {
+    "breadcrumb": "Breadcrumb",
+    "ctaTitle": "Ready to move with confidence?",
+    "ctaLead": "Join the waitlist and we will tell you when booking opens in your area.",
+    "ctaPrimary": "Join the waitlist",
+    "ctaSecondary": "Become a founding partner"
   },
   "footer": {
     "tagline": "One trusted place for people, goods and services across Nigeria.",

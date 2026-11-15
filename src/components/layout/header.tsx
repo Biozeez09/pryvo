@@ -3,6 +3,7 @@
 import { ArrowRight, ChevronRight, Menu } from "lucide-react";
 import Image from "next/image";
 import { useTranslations } from "next-intl";
+import { useTheme } from "next-themes";
 import { useEffect, useRef, useState } from "react";
 
 import { CloseButton } from "@/components/layout/close-button";
@@ -13,6 +14,41 @@ import { media } from "@/config/media";
 import { primaryNav } from "@/config/nav";
 import { Link, usePathname } from "@/i18n/navigation";
 import { cn } from "@/lib/cn";
+import { useHydrated } from "@/lib/use-hydrated";
+
+type HeaderLogoProps = {
+  overHero: boolean;
+  inSheet?: boolean;
+};
+
+function HeaderLogo({ overHero, inSheet = false }: HeaderLogoProps) {
+  return (
+    <>
+      <Image
+        src={media.logos.headerWhite.src}
+        alt="Pryvo Logistics"
+        width={media.logos.headerWhite.width}
+        height={media.logos.headerWhite.height}
+        className={cn(
+          "block h-8 w-auto",
+          inSheet ? "hidden dark:block" : overHero ? "block" : "hidden dark:block",
+        )}
+        unoptimized
+      />
+      <Image
+        src={media.logos.headerNavy.src}
+        alt="Pryvo Logistics"
+        width={media.logos.headerNavy.width}
+        height={media.logos.headerNavy.height}
+        className={cn(
+          "block h-8 w-auto",
+          inSheet ? "block dark:hidden" : overHero ? "hidden" : "block dark:hidden",
+        )}
+        unoptimized
+      />
+    </>
+  );
+}
 
 export function Header() {
   const t = useTranslations("nav");
@@ -21,13 +57,18 @@ export function Header() {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const mounted = useHydrated();
+  const { resolvedTheme } = useTheme();
 
   const isHome = pathname === "/";
   const overHero = isHome && !scrolled;
+  const isDark = mounted && resolvedTheme === "dark";
+  const onDarkSurface = overHero || isDark;
+  const solid = scrolled || !isHome;
 
   useEffect(() => {
     function handleScroll() {
-      setScrolled(window.scrollY > 16);
+      setScrolled(window.scrollY > 24);
     }
 
     handleScroll();
@@ -76,22 +117,13 @@ export function Header() {
 
   return (
     <header
-      className={cn(
-        "fixed inset-x-0 top-0 z-50 transition-colors duration-200",
-        overHero ? "header-over-hero bg-transparent" : "border-border bg-bg border-b",
-      )}
+      className="site-header fixed inset-x-0 top-0 z-50"
+      data-scrolled={solid}
+      data-over-hero={overHero}
     >
-      <div className="container-page flex h-18 items-center justify-between gap-4">
-        <Link href="/" prefetch={false} className="logo-plate inline-flex shrink-0 items-center">
-          <Image
-            src={media.logos.header.src}
-            alt="Pryvo"
-            width={media.logos.header.width}
-            height={media.logos.header.height}
-            className="block h-8 w-auto"
-            preload
-            unoptimized
-          />
+      <div className="container-page flex h-full items-center justify-between gap-4">
+        <Link href="/" prefetch={false} className="inline-flex shrink-0 items-center">
+          <HeaderLogo overHero={overHero} />
         </Link>
 
         <nav aria-label={tCommon("menu")} className="hidden xl:block">
@@ -105,12 +137,11 @@ export function Header() {
                     prefetch={false}
                     aria-current={active ? "page" : undefined}
                     className={cn(
-                      "rounded-control font-heading inline-flex min-h-11 items-center px-3 py-2 text-sm font-medium transition-colors",
-                      overHero ? "text-on-dark hover:bg-on-dark/10" : "text-text hover:bg-raised",
-                      active && (overHero ? "bg-on-dark/10" : "bg-raised text-link"),
+                      "nav-link rounded-control font-heading inline-flex min-h-11 items-center px-3 py-2 text-sm font-medium",
+                      active && "nav-link-active",
                     )}
                   >
-                    {t(item.key)}
+                    <span className="inline-flex items-center gap-2">{t(item.key)}</span>
                   </Link>
                 </li>
               );
@@ -119,12 +150,15 @@ export function Header() {
         </nav>
 
         <div className="hidden items-center gap-2 xl:flex">
-          <LanguageSwitcher tone={overHero ? "onDark" : "default"} />
-          <ThemeToggle tone={overHero ? "onDark" : "default"} />
+          <LanguageSwitcher
+            tone={onDarkSurface ? "onDark" : "default"}
+            className="header-control"
+          />
+          <ThemeToggle tone={onDarkSurface ? "onDark" : "default"} className="header-control" />
         </div>
 
         <div className="flex items-center gap-1 xl:hidden">
-          <ThemeToggle tone={overHero ? "onDark" : "default"} />
+          <ThemeToggle tone={onDarkSurface ? "onDark" : "default"} />
           <button
             type="button"
             onClick={() => setMenuOpen(true)}
@@ -133,10 +167,8 @@ export function Header() {
             aria-haspopup="dialog"
             aria-controls="mobile-menu"
             className={cn(
-              "rounded-control inline-flex size-11 items-center justify-center border transition-colors",
-              overHero
-                ? "border-on-dark/35 text-on-dark hover:bg-on-dark/10"
-                : "border-border text-text hover:bg-raised",
+              "header-control rounded-control inline-flex size-11 items-center justify-center border",
+              onDarkSurface ? "border-on-dark/35 text-on-dark" : "border-border text-text",
             )}
           >
             <Menu className="size-5" aria-hidden="true" />
@@ -152,21 +184,14 @@ export function Header() {
         onClose={() => setMenuOpen(false)}
       >
         <div className="container-page flex min-h-full flex-col py-3">
-          <div className="flex h-18 items-center justify-between gap-4">
+          <div className="flex h-16 items-center justify-between gap-4">
             <Link
               href="/"
               prefetch={false}
-              className="logo-plate inline-flex shrink-0 items-center"
+              className="inline-flex shrink-0 items-center"
               onClick={() => setMenuOpen(false)}
             >
-              <Image
-                src={media.logos.header.src}
-                alt="Pryvo"
-                width={media.logos.header.width}
-                height={media.logos.header.height}
-                className="block h-8 w-auto"
-                unoptimized
-              />
+              <HeaderLogo overHero={overHero} inSheet />
             </Link>
             <CloseButton onClick={() => setMenuOpen(false)} />
           </div>
@@ -187,7 +212,15 @@ export function Header() {
                         active ? "text-link" : "text-text",
                       )}
                     >
-                      <span>{t(item.key)}</span>
+                      <span className="inline-flex items-center gap-3">
+                        {active ? (
+                          <span
+                            aria-hidden="true"
+                            className="bg-brand-secondary size-2 rounded-full"
+                          />
+                        ) : null}
+                        {t(item.key)}
+                      </span>
                       <ChevronRight
                         aria-hidden="true"
                         className="text-muted rtl-flip size-5 shrink-0"
@@ -200,7 +233,7 @@ export function Header() {
           </nav>
 
           <div className="border-border mt-auto space-y-4 border-t pt-6 pb-4">
-            <LanguageSwitcher fullWidth />
+            <LanguageSwitcher fullWidth menuPlacement="top" />
             <div className="flex items-center justify-between gap-4">
               <span className="font-heading text-muted text-sm font-medium">
                 {tCommon("theme")}

@@ -33,10 +33,15 @@ font-src 'self';
 style-src 'self' 'unsafe-inline';
 script-src 'self' 'unsafe-inline';
 connect-src 'self';
+frame-src https://www.youtube-nocookie.com;
 manifest-src 'self';
 worker-src 'self';
 upgrade-insecure-requests
 ```
+
+`frame-src` allows only the YouTube privacy enhanced player origin, which is needed when the advert media config is set to type `youtube`. The default advert type is `file`, so no frame loads until a visitor clicks the facade.
+
+`connect-src 'self'` must include the API origin in Stage 4 when the public site starts calling authenticated endpoints. Keep that origin explicit, with no wildcard.
 
 `unsafe-inline` is allowed for scripts and styles for these reasons:
 
@@ -45,7 +50,7 @@ upgrade-insecure-requests
 3. The Organization JSON-LD block is an inline script. Its content is generated from static configuration and escaped with `safeJsonLd` in `src/lib/metadata.ts`.
 4. Inline style attributes are used by the framework and by the reveal and theme setup. Tailwind CSS and next/font output is served from the same origin.
 
-There is no `unsafe-eval`. Once the site moves to a host with a server, replace `unsafe-inline` with nonces or hashes.
+There is no `unsafe-eval`. Once the site moves to a host with a server, replace `unsafe-inline` with nonces or hashes. Before launch, replace the inline `script-src` allowance with hashes for the theme bootstrap and the JSON-LD block, and keep style hashes or a nonce for the framework output.
 
 `connect-src` must be widened to the exact API origin when the backend is connected. Do not add a wildcard. Update the value in `.htaccess` and document it in the deployment checklist.
 

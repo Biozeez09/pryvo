@@ -3,7 +3,7 @@ import type { ComponentPropsWithoutRef } from "react";
 import { cn } from "@/lib/cn";
 
 type SectionProps = ComponentPropsWithoutRef<"section"> & {
-  variant?: "default" | "surface";
+  variant?: "default" | "surface" | "alt";
   spacing?: "normal" | "compact" | "none";
 };
 
@@ -18,7 +18,8 @@ export function Section({
     <section
       className={cn(
         variant === "surface" && "bg-surface",
-        spacing === "normal" && "py-16 md:py-24",
+        variant === "alt" && "bg-bg-alt",
+        spacing === "normal" && "section-y",
         spacing === "compact" && "py-10 md:py-14",
         className,
       )}

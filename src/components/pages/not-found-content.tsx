@@ -23,7 +23,7 @@ export async function NotFoundContent() {
               {t("ctaHome")}
               <ArrowRight className="rtl-flip size-5" aria-hidden="true" />
             </Button>
-            <Button href="/waitlist" variant="secondary">
+            <Button href="/waitlist" variant="primary">
               {t("ctaWaitlist")}
             </Button>
           </div>

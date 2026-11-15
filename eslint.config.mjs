@@ -12,6 +12,9 @@ export default defineConfig([
     "next-env.d.ts",
     "playwright-report/**",
     "test-results/**",
+    "coverage/**",
+    "media-source/**",
+    "review/**",
   ]),
   {
     rules: {

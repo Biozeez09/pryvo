@@ -17,6 +17,10 @@ playwright-report/
 test-results/
 blob-report/
 
+# Original media and review packages
+media-source/
+review/
+
 # Tooling
 *.tsbuildinfo
 next-env.d.ts

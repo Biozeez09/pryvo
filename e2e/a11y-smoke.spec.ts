@@ -1,0 +1,95 @@
+import AxeBuilder from "@axe-core/playwright";
+import { expect, test, type Page } from "@playwright/test";
+
+test.setTimeout(120_000);
+
+const locales = ["en", "ha", "ar"] as const;
+const themes = ["light", "dark"] as const;
+const viewports = [
+  { name: "mobile", width: 390, height: 844 },
+  { name: "desktop", width: 1440, height: 900 },
+] as const;
+
+type AxeViolation = Awaited<ReturnType<AxeBuilder["analyze"]>>["violations"][number];
+
+function describeViolations(violations: AxeViolation[]) {
+  return violations
+    .map((violation) => {
+      const targets = violation.nodes
+        .map((node) => `    ${node.target.join(" ")}`)
+        .join("\n");
+      return [
+        `[${violation.impact ?? "unknown"}] ${violation.id}: ${violation.help}`,
+        `  ${violation.helpUrl}`,
+        targets,
+      ].join("\n");
+    })
+    .join("\n\n");
+}
+
+async function preparePage(page: Page, locale: string, theme: string, width: number, height: number) {
+  await page.addInitScript(
+    ({ nextTheme, nextLocale }) => {
+      try {
+        window.localStorage.setItem("theme", nextTheme);
+        window.localStorage.setItem("pryvo-locale", nextLocale);
+      } catch {
+        // Storage can be blocked. The route still sets the language.
+      }
+    },
+    { nextTheme: theme, nextLocale: locale },
+  );
+
+  await page.setViewportSize({ width, height });
+  await page.emulateMedia({ colorScheme: theme as "light" | "dark", reducedMotion: "reduce" });
+  await page.goto(`/${locale}/`, { waitUntil: "load" });
+  await page.waitForFunction(
+    (expected) => document.documentElement.classList.contains(expected),
+    theme,
+  );
+  await page.evaluate(() => document.fonts.ready);
+}
+
+for (const locale of locales) {
+  for (const theme of themes) {
+    for (const viewport of viewports) {
+      test(`home page passes axe WCAG AA: ${locale}, ${theme}, ${viewport.name}`, async ({
+        page,
+      }) => {
+        await preparePage(page, locale, theme, viewport.width, viewport.height);
+
+        const results = await new AxeBuilder({ page })
+          .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
+          .analyze();
+
+        const message =
+          results.violations.length > 0
+            ? `Accessibility violations for ${locale} ${theme} ${viewport.name}:\n\n${describeViolations(results.violations)}`
+            : "";
+
+        expect(results.violations, message).toEqual([]);
+      });
+    }
+  }
+}
+
+for (const theme of themes) {
+  for (const viewport of viewports) {
+    test(`film and footer pass axe WCAG AA: en, ${theme}, ${viewport.name}`, async ({ page }) => {
+      await preparePage(page, "en", theme, viewport.width, viewport.height);
+
+      const results = await new AxeBuilder({ page })
+        .include("#film")
+        .include("footer")
+        .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
+        .analyze();
+
+      const message =
+        results.violations.length > 0
+          ? `Film and footer violations for ${theme} ${viewport.name}:\n\n${describeViolations(results.violations)}`
+          : "";
+
+      expect(results.violations, message).toEqual([]);
+    });
+  }
+}

@@ -8,3 +8,5 @@ public/.htaccess
 coverage
 playwright-report
 test-results
+review
+media-source

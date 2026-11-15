@@ -32,6 +32,10 @@ ErrorDocument 404 /en/404/index.html
   # Deny dotfiles, except ACME challenges for AutoSSL.
   RewriteCond %{REQUEST_URI} !^/\.well-known/
   RewriteRule (^|/)\. - [F]
+
+  # The oversized supplied brand originals are never served. Only the
+  # optimised derivatives in /images/brand/ are public.
+  RewriteRule ^images/(pryvo-logo-header|pryvo-logo-footer|pryvo-logistics-favicon)\.png$ - [F,L]
 </IfModule>
 
 <IfModule mod_deflate.c>
@@ -58,7 +62,7 @@ ErrorDocument 404 /en/404/index.html
   Header always set X-Frame-Options "DENY"
   Header always set X-Permitted-Cross-Domain-Policies "none"
   Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=(), browsing-topics=(), interest-cohort=()"
-  Header always set Content-Security-Policy "default-src 'self'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; object-src 'none'; img-src 'self' data:; media-src 'self'; font-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; upgrade-insecure-requests"
+  Header always set Content-Security-Policy "default-src 'self'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; object-src 'none'; img-src 'self' data:; media-src 'self'; font-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; connect-src 'self'; frame-src https://www.youtube-nocookie.com; manifest-src 'self'; worker-src 'self'; upgrade-insecure-requests"
   Header always set Cache-Control "public, max-age=31536000, immutable" env=hashed_asset
   Header always set Cache-Control "public, max-age=2592000" env=static_asset
 </IfModule>
@@ -66,6 +70,9 @@ ErrorDocument 404 /en/404/index.html
 <IfModule mod_mime.c>
   AddType application/manifest+json .webmanifest
   AddType font/woff2 .woff2
+  AddType video/mp4 .mp4
+  AddType video/webm .webm
+  AddType text/vtt .vtt
 </IfModule>
 
 <FilesMatch "\.html$">
