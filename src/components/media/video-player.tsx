@@ -14,6 +14,15 @@ type VideoPlayerProps = {
   className?: string;
 };
 
+type SourceTier = "small" | "medium" | "full";
+
+type NetworkInformationLike = {
+  saveData?: boolean;
+  effectiveType?: string;
+  addEventListener?: (type: "change", listener: () => void) => void;
+  removeEventListener?: (type: "change", listener: () => void) => void;
+};
+
 function formatTime(seconds: number) {
   if (!Number.isFinite(seconds) || seconds < 0) {
     return "0:00";
@@ -38,7 +47,7 @@ export function VideoPlayer({ item, posterAlt, className }: VideoPlayerProps) {
   const [progress, setProgress] = useState(0);
   const [duration, setDuration] = useState(0);
   const [fullscreen, setFullscreen] = useState(false);
-  const [smallScreen, setSmallScreen] = useState(false);
+  const [sourceTier, setSourceTier] = useState<SourceTier>("full");
   const [error, setError] = useState(false);
 
   useEffect(() => {
@@ -51,15 +60,48 @@ export function VideoPlayer({ item, posterAlt, className }: VideoPlayerProps) {
   }, []);
 
   useEffect(() => {
-    const query = window.matchMedia("(max-width: 767px)");
-    const update = () => setSmallScreen(query.matches);
+    const connection = (
+      navigator as Navigator & { connection?: NetworkInformationLike }
+    ).connection;
+
+    function update() {
+      const width = window.innerWidth;
+      const effectiveType = connection?.effectiveType;
+
+      if (connection?.saveData || effectiveType === "slow-2g" || effectiveType === "2g") {
+        setSourceTier("small");
+        return;
+      }
+
+      if (effectiveType === "3g") {
+        setSourceTier(width < 768 ? "small" : "medium");
+        return;
+      }
+
+      if (width < 640) {
+        setSourceTier("small");
+        return;
+      }
+
+      setSourceTier(width < 1024 ? "medium" : "full");
+    }
 
     update();
-    query.addEventListener("change", update);
-    return () => query.removeEventListener("change", update);
+    window.addEventListener("resize", update);
+    connection?.addEventListener?.("change", update);
+
+    return () => {
+      window.removeEventListener("resize", update);
+      connection?.removeEventListener?.("change", update);
+    };
   }, []);
 
-  const sources = smallScreen ? item.smallSources : item.sources;
+  const sources =
+    sourceTier === "small"
+      ? item.smallSources
+      : sourceTier === "medium"
+        ? item.mediumSources
+        : item.sources;
 
   const caption = item.captions.find((track) => track.locale === locale && track.available);
 

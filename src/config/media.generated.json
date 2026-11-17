@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-15T15:34:35.524Z",
+  "generatedAt": "2026-11-16T13:26:45.245Z",
   "generator": "scripts/optimize-hero-media.mjs",
   "source": {
     "file": "hero-source.mp4",
@@ -86,24 +86,41 @@
       "height": 1080,
       "mp4": {
         "src": "/videos/advert-1080.mp4",
-        "bytes": 10759408
+        "bytes": 5433461
       },
       "webm": {
         "src": "/videos/advert-1080.webm",
-        "bytes": 9242486
+        "bytes": 6089235
       }
     },
-    "small": {
+    "medium": {
       "width": 1280,
       "height": 720,
       "mp4": {
         "src": "/videos/advert-720.mp4",
-        "bytes": 8049016
+        "bytes": 3084336
       },
       "webm": {
         "src": "/videos/advert-720.webm",
-        "bytes": 7237555
+        "bytes": 3435274
       }
+    },
+    "small": {
+      "width": 960,
+      "height": 540,
+      "mp4": {
+        "src": "/videos/advert-540.mp4",
+        "bytes": 1876098
+      },
+      "webm": {
+        "src": "/videos/advert-540.webm",
+        "bytes": 2074367
+      }
+    },
+    "targetsBytes": {
+      "full": 6291456,
+      "medium": 3670016,
+      "small": 2306867
     },
     "poster": {
       "src": "/images/advert-poster.webp",

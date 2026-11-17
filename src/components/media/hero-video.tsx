@@ -11,12 +11,8 @@ import {
 } from "react";
 
 import { MediaImage } from "@/components/media/media-image";
-import {
-  heroPortraitQuery,
-  heroTabletQuery,
-  type ImageMedia,
-  type VideoMedia,
-} from "@/config/media";
+import { heroPortraitQuery, heroTabletQuery } from "@/config/hero-media-query";
+import type { ImageMedia, VideoMedia } from "@/config/media";
 import { cn } from "@/lib/cn";
 
 type NetworkInformationLike = {

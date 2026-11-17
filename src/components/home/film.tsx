@@ -1,7 +1,7 @@
 import { ChevronDown } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 
-import { VideoPlayer } from "@/components/media/video-player";
+import { LazyVideoPlayer } from "@/components/media/lazy-video-player";
 import { Container } from "@/components/ui/container";
 import { Reveal } from "@/components/ui/reveal";
 import { RouteLine } from "@/components/ui/route";
@@ -37,7 +37,7 @@ export async function HomeFilm() {
         </Reveal>
 
         <Reveal className="mt-10" delayMs={60}>
-          <VideoPlayer item={media.advert} posterAlt={tMedia("advertPoster")} />
+          <LazyVideoPlayer item={media.advert} posterAlt={tMedia("advertPoster")} />
         </Reveal>
 
         <details className="group border-border mt-8 max-w-3xl rounded-tile border">
