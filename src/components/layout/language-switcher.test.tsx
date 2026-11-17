@@ -22,11 +22,13 @@ vi.mock("@/i18n/navigation", () => ({
     href,
     locale,
     children,
+    prefetch: _prefetch,
     ...props
   }: {
     href: string;
     locale?: string;
     children: ReactNode;
+    prefetch?: boolean;
   } & AnchorHTMLAttributes<HTMLAnchorElement>) => (
     <a href={`/${locale}${href === "/" ? "/" : href}/`} {...props}>
       {children}

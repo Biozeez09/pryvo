@@ -73,6 +73,51 @@ for (const locale of locales) {
   }
 }
 
+const stage2bSections = [
+  "seats",
+  "operators",
+  "business",
+  "languages",
+  "app",
+  "faq",
+  "cta",
+] as const;
+
+for (const locale of locales) {
+  for (const theme of themes) {
+    for (const viewport of viewports) {
+      test(`stage 2b sections pass axe WCAG AA: ${locale}, ${theme}, ${viewport.name}`, async ({
+        page,
+      }) => {
+        await preparePage(page, locale, theme, viewport.width, viewport.height);
+
+        for (const section of stage2bSections) {
+          await expect(page.locator(`#${section}`), `#${section} must exist`).toHaveCount(1);
+        }
+
+        const builder = new AxeBuilder({ page }).withTags([
+          "wcag2a",
+          "wcag2aa",
+          "wcag21a",
+          "wcag21aa",
+        ]);
+
+        for (const section of stage2bSections) {
+          builder.include(`#${section}`);
+        }
+
+        const results = await builder.analyze();
+        const message =
+          results.violations.length > 0
+            ? `Stage 2B section violations for ${locale} ${theme} ${viewport.name}:\n\n${describeViolations(results.violations)}`
+            : "";
+
+        expect(results.violations, message).toEqual([]);
+      });
+    }
+  }
+}
+
 for (const theme of themes) {
   for (const viewport of viewports) {
     test(`film and footer pass axe WCAG AA: en, ${theme}, ${viewport.name}`, async ({ page }) => {

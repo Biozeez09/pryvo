@@ -9,6 +9,7 @@ export default defineConfig({
   workers: 1,
   forbidOnly: Boolean(process.env.CI),
   retries: 0,
+  timeout: 90_000,
   reporter: [["list"], ["html", { outputFolder: "playwright-report/hero", open: "never" }]],
   use: {
     ...devices["Desktop Chrome"],
@@ -20,9 +21,10 @@ export default defineConfig({
   webServer: process.env.PLAYWRIGHT_BASE_URL
     ? undefined
     : {
-        command: "npm run dev",
+        command: "node ./node_modules/serve/build/main.js out -l 3000 --no-clipboard",
         url: `${baseURL}/en/`,
         reuseExistingServer: !process.env.CI,
         timeout: 120_000,
+        stdout: "ignore",
       },
 });
