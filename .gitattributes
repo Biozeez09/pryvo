@@ -1,0 +1,25 @@
+# Normalize text files and keep binary media untouched.
+* text=auto eol=lf
+
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.avif binary
+*.ico binary
+*.mp4 binary
+*.webm binary
+*.woff binary
+*.woff2 binary
+*.ttf binary
+
+media-source/** -text
+public/videos/** -text
+public/images/** -text
+review/** -text
+package-lock.json text eol=lf
+
+# Generated files are still reviewed, but collapse them in pull requests.
+src/config/media.generated.json linguist-generated=true
+src/config/brand.generated.json linguist-generated=true
+src/config/brand.overrides.json linguist-generated=true

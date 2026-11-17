@@ -89,9 +89,10 @@ HSTS with includeSubDomains is a commitment. Confirm that every Pryvo subdomain 
 ### Dependencies and review
 
 - `npm audit --audit-level=high` runs in CI after the build.
-- Dependabot checks npm and GitHub Actions weekly.
-- `.github/workflows/security-review.yml` runs `anthropics/claude-code-security-review` on every pull request. It reads `CLAUDE_API_KEY` from GitHub secrets only.
-- The action is not hardened against prompt injection. Require approval for external contributors before workflows run on their pull requests.
+- Dependabot checks npm and GitHub Actions weekly, with grouped minor and patch updates and a separate security group.
+- `.github/workflows/security-review.yml` runs `anthropics/claude-code-security-review` on every pull request. It reads `CLAUDE_API_KEY` from GitHub secrets only. The repository owner must add that secret before the check can pass. The workflow is automated; the secret is the only manual setup step.
+- `.github/workflows/secret-scan.yml` runs the open source gitleaks CLI on every pull request and every push to `main`, with full history and redacted output.
+- The security review action is not hardened against prompt injection. Require approval for external contributors before workflows run on their pull requests.
 
 ## Backend rules for later phases
 
@@ -109,7 +110,7 @@ The following locked rules cannot be applied in a static frontend. They must be 
 | 8. Protect admin routes with server auth and role checks                | No admin in this phase.                                                                                              |
 | 9. Disable debugging in production                                      | Applied for the frontend. No production source maps and console calls are removed. Backend must set APP_DEBUG=false. |
 | 10. Keep API secrets on the server                                      | Applied. No secrets in the frontend.                                                                                 |
-| 11. Run the security review on every pull request                       | Applied through `.github/workflows/security-review.yml`.                                                             |
+| 11. Run the security review on every pull request                       | Automated through `.github/workflows/security-review.yml`. Requires the `CLAUDE_API_KEY` repository secret.          |
 | 12. Rate limit requests                                                 | Not applicable now. The backend must rate limit, with stricter limits on login, OTP and uploads.                     |
 | 13. Validate uploads by content, size, private storage and random names | No uploads in this phase.                                                                                            |
 | 14. Keep sensitive data out of logs                                     | No sensitive data is handled. Future logging must exclude NIN, passwords, tokens and documents.                      |

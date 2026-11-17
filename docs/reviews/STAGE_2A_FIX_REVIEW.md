@@ -253,7 +253,7 @@ Serve the static export with `npm run preview` after `npm run build`. Use `npm r
 
 ## 13. Rules that could not be fully applied at this stage
 
-- Rule 11, `claude-code-security-review` on every pull request, is not automated because the tool is not installed in this environment. The checklist item is documented and must be run manually or added to the repository workflow when the tool is available.
+- Rule 11, `claude-code-security-review` on every pull request, was not automated when this stage closed. Stage 2B added `.github/workflows/security-review.yml`. The repository owner must add the `CLAUDE_API_KEY` repository secret before the workflow can pass. See `STAGE_2B_REVIEW.md`.
 - The hero source licence, source URL, contributor and model release are still unrecorded. The hero is not ready for production approval until `docs/LICENSES.md` is complete or the clip is replaced.
 - The advert source licence, source URL, contributor and model release are still unrecorded. The advert is not ready for production approval until the pre-launch gate in `docs/LICENSES.md` is complete.
 - English, Hausa and Arabic advert captions are not supplied. `advert.captions` stays unavailable. Captions must not be written from memory or from the storyboard.

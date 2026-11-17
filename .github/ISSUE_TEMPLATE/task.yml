@@ -1,0 +1,49 @@
+name: Task
+description: Track a scoped piece of stage work.
+title: "task: "
+labels: ["task"]
+body:
+  - type: textarea
+    id: goal
+    attributes:
+      label: Goal
+      description: What should be true when this task is done?
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: Scope
+      description: Files, sections or routes in scope. State what is out of scope.
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance checks
+      placeholder: |
+        - Copy exists in en, ha and ar
+        - Light and dark pass at 390px and 1440px
+        - Claims register updated
+    validations:
+      required: true
+  - type: dropdown
+    id: stage
+    attributes:
+      label: Stage
+      options:
+        - PART 0
+        - Stage 2B
+        - Stage 3
+        - Stage 4
+        - Stage 5
+        - Later
+  - type: checkboxes
+    id: rules
+    attributes:
+      label: Locked rules
+      options:
+        - label: This task does not require an unconfirmed fact, price, fee or launch location.
+          required: false
+        - label: Sensitive media or secrets will not be committed.
+          required: true

@@ -298,7 +298,7 @@ Serve the static export with `npm run preview` after `npm run build`. Use `npm r
 
 ## 14. Rules that could not be fully applied at this stage
 
-- Rule 11, `claude-code-security-review` on every pull request, is not automated because the tool is not installed in this environment. The checklist item is documented and must be run manually or added to the repository workflow when the tool is available.
+- Rule 11, `claude-code-security-review` on every pull request, was not automated when this stage closed. Stage 2B added `.github/workflows/security-review.yml`. The repository owner must add the `CLAUDE_API_KEY` repository secret before the workflow can pass. See `STAGE_2B_REVIEW.md`.
 - The hero source licence, source URL, contributor and model release are still unrecorded. The hero is not ready for production approval until `docs/LICENSES.md` is complete or the clip is replaced.
 - There is no real advert film or caption file. The film section is TEMP and uses the hero landscape clip. The real 16:9 film and the English, Hausa and Arabic captions are required before launch.
 - The Next.js managed block in `AGENTS.md` still contains em dashes because `next dev` rewrites it. The dash check excludes that block and prints the exception.

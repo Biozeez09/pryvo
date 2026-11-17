@@ -2,6 +2,7 @@
   "name": "pryvo-web",
   "version": "0.1.0",
   "private": true,
+  "license": "UNLICENSED",
   "description": "Public website for Pryvo Logistics, pre-launch.",
   "engines": {
     "node": ">=20.9.0"
@@ -9,7 +10,7 @@
   "scripts": {
     "dev": "next dev",
     "predev": "node scripts/check-brand-overrides.mjs",
-    "prebuild": "node scripts/check-brand-overrides.mjs && npm run check:i18n && npm run check:dashes && npm run check:rules",
+    "prebuild": "node scripts/check-brand-overrides.mjs && npm run check:i18n && npm run check:dashes && npm run check:rules && npm run check:claims",
     "build": "next build",
     "postbuild": "node scripts/clean-brand-originals.mjs",
     "preview": "serve out",
@@ -25,12 +26,15 @@
     "check:dashes": "node scripts/check-dashes.mjs",
     "check:rules": "node scripts/check-rules.mjs",
     "check:contrast": "node scripts/check-contrast.mjs",
+    "check:claims": "node scripts/check-claims.mjs",
     "check:brand-overrides": "node scripts/check-brand-overrides.mjs",
+    "analyze:bundle": "node scripts/analyze-bundle.mjs",
     "contrast:hero": "node scripts/check-hero-contrast.mjs",
     "media:optimize": "node scripts/optimize-hero-media.mjs",
     "brand:optimize": "node scripts/optimize-brand-images.mjs",
     "review:pack": "node scripts/review-pack.mjs",
     "docs:translation-review": "node scripts/build-translation-review.mjs",
+    "docs:claims-register": "node scripts/build-claims-register.mjs",
     "format": "prettier --write .",
     "format:check": "prettier --check ."
   },

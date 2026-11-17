@@ -1,0 +1,13 @@
+# Code owners
+
+# The repository owner reviews every change.
+* @biozeez
+
+# Security and release configuration need an explicit owner review.
+/.github/ @biozeez
+/.env.example @biozeez
+/SECURITY.md @biozeez
+/.htaccess @biozeez
+/public/.htaccess @biozeez
+/docs/LOCKED_RULES.md @biozeez
+/docs/decisions/ @biozeez
