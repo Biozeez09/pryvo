@@ -31,6 +31,20 @@ export const contentPages = [
 
 export type ContentPageSlug = (typeof contentPages)[number]["slug"];
 
+export const homeSectionLinks = [
+  { key: "about", id: "about" },
+  { key: "process", id: "process" },
+  { key: "offer", id: "offer" },
+  { key: "film", id: "film" },
+  { key: "seats", id: "seats" },
+  { key: "operators", id: "operators" },
+  { key: "business", id: "business" },
+  { key: "languages", id: "languages" },
+  { key: "app", id: "app" },
+  { key: "faq", id: "faq" },
+  { key: "cta", id: "cta" },
+] as const;
+
 export const footerGroups: readonly { titleKey: string; links: readonly NavItem[] }[] = [
   {
     titleKey: "move",

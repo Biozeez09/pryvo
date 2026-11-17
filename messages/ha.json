@@ -191,6 +191,178 @@
       },
       "waitlistCta": "Shiga jerin jira",
       "partnerCta": "Zama abokin kafa"
+    },
+    "seats": {
+      "title": "Kowane wuri da ya fanko zai iya ɗaukar wani.",
+      "lead": "Fasinjoji suna samun hanyar da ta bayyana don yin rijista. Masu jigila suna samun ƙari daga tafiye-tafiye da suke yi.",
+      "travellersTitle": "Ga fasinjoji",
+      "travellers": {
+        "one": "Kwatanta wuraren da suke buɗe da lokuta kafin ka zaɓa.",
+        "two": "Ka ga farashi kafin ka biya.",
+        "three": "Ka bi tafiyarka sannan ka raba ta da wanda ka amince da shi."
+      },
+      "operatorsTitle": "Ga masu jigila",
+      "operators": {
+        "one": "Sanya wuraren da za su fanko da sararin kaya.",
+        "two": "Tabbatar da kowane rijista kafin tafiya ta fara.",
+        "three": "Ajiye bayanan tafiya da biya a wuri ɗaya."
+      },
+      "primaryCta": "Zama abokin tarayya na farko",
+      "secondaryCta": "Shiga jerin jira",
+      "seatLegendAvailable": "Wuri a buɗe",
+      "seatLegendTaken": "Wuri an ajiye",
+      "routeStart": "Farko",
+      "routeEnd": "Inda za a je",
+      "previewLabel": "Misalin taswirar wurare"
+    },
+    "operators": {
+      "title": "An gina shi bisa aikin da masu jigila suke yi.",
+      "lead": "An shirya Pryvo ta zama kasuwa ga masu jigila da aka tabbatar, ba wata kamfanin sufuri ba.",
+      "benefits": {
+        "earn": {
+          "title": "Ƙari daga kowace tafiya",
+          "body": "Cika wuraren da suka fanko da sararin kaya da kake da shi."
+        },
+        "control": {
+          "title": "Zaɓi abin da za ka karɓa",
+          "body": "Ka ga bayanan rijista kafin ka tabbatar."
+        },
+        "onePlace": {
+          "title": "Wuri ɗaya don gudanar da tafiye-tafiye",
+          "body": "Ajiye rijista, matsayin tafiya da bayanan biya tare."
+        }
+      },
+      "stepsLabel": "Daga sha'awa zuwa rijista ta farko",
+      "steps": {
+        "register": {
+          "title": "Nuna sha'awa",
+          "body": "Faɗa mana game da motarka da hanyoyin da kake bi."
+        },
+        "verify": {
+          "title": "Kammala bincike",
+          "body": "Za mu tabbatar da suna, takardu da bayanan mota kafin amincewa."
+        },
+        "start": {
+          "title": "Fara karɓar rijista",
+          "body": "Karɓi aikin da ya dace da hanyarka sa'ad da dandali ya buɗe."
+        }
+      },
+      "dashboardLabel": "Misalin allon masu jigila",
+      "dashboard": {
+        "earnings": "Kuɗin shiga",
+        "bookings": "Rijista",
+        "reviews": "Kimantawa"
+      },
+      "typesTitle": "Nau'ikan masu jigila da muke shirin tallafawa",
+      "types": {
+        "drivers": "Direbobin bas, mota da jirgin tafiya",
+        "couriers": "Masu aika kaya da babura",
+        "haulage": "Masu manyan motoci da jigilar kaya",
+        "fleet": "Masu ƙananan ayari"
+      },
+      "planned": "Kuɗin hukumar, lokacin biya da amfanin abokin tarayya na farko suna buƙatar tabbatarwa daga mai shi.",
+      "primaryCta": "Yi rijista a matsayin mai jigila",
+      "secondaryCta": "Duba yadda tsaro yake aiki"
+    },
+    "business": {
+      "title": "Motsa kasuwancinka bai kamata ya zama aikin ƙari ba.",
+      "lead": "An shirya Pryvo don Kasuwanci don ba ƙungiyoyi wuri ɗaya na shirya sufuri da jigilar kaya.",
+      "checklistLabel": "Jerin ayyukan kasuwanci",
+      "checklist": {
+        "one": "Shirya tafiyar ma'aikata da tafiye-tafiyen kasuwanci.",
+        "two": "Aika kaya, fakiti da manyan kaya.",
+        "three": "Ajiye kowane rijista a asusu ɗaya.",
+        "four": "Yi amfani da farashi bayyananne kafin ka tabbatar."
+      },
+      "planned": "An shirya daftari da kula da asusu na musamman, amma bayanan ba a tabbatar ba tukuna.",
+      "primaryCta": "Yi magana da mu",
+      "secondaryCta": "Duba yadda yake aiki"
+    },
+    "languages": {
+      "title": "An gina shi don harsunan da mutane suke amfani da su.",
+      "lead": "Ana tsara Pryvo cikin Turanci, Hausa da Larabci tun daga farko, ba a ƙara su daga baya ba.",
+      "samplesTitle": "Misalan kanun shafin farko",
+      "samples": {
+        "en": "Move anything, anywhere in Nigeria.",
+        "ha": "Aika ko ɗaukar komai, a ko'ina a Najeriya.",
+        "ar": "انقل أي شيء إلى أي مكان في نيجيريا."
+      },
+      "open": "Buɗe a wannan harshe",
+      "directionLtr": "Hagu zuwa dama",
+      "directionRtl": "Dama zuwa hagu",
+      "commitments": {
+        "plain": {
+          "title": "Harshe mai sauƙi da farko",
+          "body": "Gajerun jumloli da ayyuka bayyananne, har a kan ƙaramin allo."
+        },
+        "direction": {
+          "title": "Dama zuwa hagu tsarin farko ne",
+          "body": "Shafukan Larabci suna juya tsarin, ba kalmomi kawai ba."
+        },
+        "access": {
+          "title": "Tallafin madannai da mai karanta allo",
+          "body": "Kowane iko yana aiki ba tare da linzamin kwamfuta ba."
+        }
+      },
+      "reviewNote": "Rubutun Hausa da Larabci daftari ne har sai masu harshe sun duba su."
+    },
+    "app": {
+      "title": "Duk tafiyar, a hannunka.",
+      "lead": "Ana shirin aikace-aikacen abokin ciniki da na mai jigila. An tsara su don wayoyi masu sauƙi da cibiyoyin sadarwa masu jinkiri.",
+      "customerTitle": "Ga abokan ciniki",
+      "customerBody": "Yi rijista, biya sannan ka bi tafiya ko fakiti daga wuri ɗaya.",
+      "operatorTitle": "Ga masu jigila",
+      "operatorBody": "Ka ga rijista, tabbatar da tafiye-tafiye sannan ka ajiye bayanai a wuri ɗaya.",
+      "customerPreview": "Misalin wayar abokin ciniki",
+      "operatorPreview": "Misalin wayar mai jigila",
+      "status": "Aikace-aikacen bai samu ba tukuna. Babu hanyar saukewa har sai ya shirya.",
+      "primaryCta": "Shiga jerin jira",
+      "accentCta": "Yi rijista a matsayin mai jigila"
+    },
+    "faq": {
+      "title": "Tambayoyin da mutane suke yi kafin ƙaddamarwa.",
+      "lead": "Amsoshi kai tsaye game da inda Pryvo yake yau.",
+      "items": {
+        "launch": {
+          "question": "Yaushe Pryvo zai fara?",
+          "answer": "Ba mu sanya ranar ƙaddamarwa ta jama'a ba. Shiga jerin jira kuma za mu gaya maka idan rijista ta buɗe."
+        },
+        "where": {
+          "question": "A ina Pryvo zai fara aiki?",
+          "answer": "Ba a tabbatar da birni na farko da hanyar farko ba. Za mu wallafa su idan shawarar ta ƙare."
+        },
+        "cost": {
+          "question": "Nawa ne kuɗin tafiya ko aika kaya?",
+          "answer": "Farashi, kuɗi da hukuma ba su ƙare ba. Za ka ga farashi kafin ka tabbatar da wani abu."
+        },
+        "payments": {
+          "question": "Yaya biyan kuɗi zai kasance?",
+          "answer": "Ana shirin biyan kuɗi. Za mu bayyana hanyoyin da ake da su, rasit da ka'idojin mayarwa kafin ƙaddamarwa."
+        },
+        "verification": {
+          "question": "Yaya ake bincika masu jigila?",
+          "answer": "Muna shirin bincika suna, takardu da bayanan mota kafin amincewa. Matakan ƙarshe suna buƙatar tabbatarwa daga mai shi."
+        },
+        "tracking": {
+          "question": "Zan iya bin tafiya ko fakiti?",
+          "answer": "Ana shirin bin tafiye-tafiye da fakiti. Raba tafiya da wanda ka amince da shi ma ana shirinsa."
+        },
+        "business": {
+          "question": "Kasuwancina zai iya samun daftari?",
+          "answer": "An shirya daftari da kula da asusu na musamman ga asusun kasuwanci. Bayanan ba su ƙare ba."
+        },
+        "join": {
+          "question": "Yaya zan shiga a matsayin mai jigila?",
+          "answer": "Yi amfani da shafin rijista na farko don nuna sha'awa. Kuɗin hukumar, lokacin biya da amfanin abokin tarayya na farko suna buƙatar tabbatarwa daga mai shi."
+        }
+      }
+    },
+    "cta": {
+      "title": "Kasance cikin shiri don hanyar farko.",
+      "lead": "Shiga jerin jira don labaran ƙaddamarwa, ko yi rijista a matsayin mai jigila na farko.",
+      "primaryCta": "Shiga jerin jira",
+      "secondaryCta": "Zama abokin tarayya na farko",
+      "note": "Pryvo yana shirin ƙaddamarwa. Babu rijista ko biyan kuɗi kai tsaye tukuna."
     }
   },
   "film": {
@@ -226,7 +398,21 @@
     "address": "Adireshi",
     "follow": "Bi Pryvo",
     "rights": "An kiyaye duk haƙƙoƙi.",
-    "builtFor": "An gina shi don Najeriya."
+    "builtFor": "An gina shi don Najeriya.",
+    "onThisPage": "A wannan shafi",
+    "sections": {
+      "about": "Game da Pryvo",
+      "process": "Yadda yake aiki",
+      "offer": "Abin da muke bayarwa",
+      "film": "Kalli fim ɗin",
+      "seats": "Wuraren da suka fanko",
+      "operators": "Ga masu jigila",
+      "business": "Ga kasuwanci",
+      "languages": "Harsuna",
+      "app": "Aikace-aikacen",
+      "faq": "Tambayoyi",
+      "cta": "Fara"
+    }
   },
   "pages": {
     "travel": {

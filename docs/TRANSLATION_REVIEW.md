@@ -23,8 +23,16 @@ Status: all English, Hausa and Arabic copy in this repository is a draft. Native
 - Home commitments: `home.process` and `home.offer` describe what is being built. Confirm each commitment against the product before launch.
 - Roadmap: `home.offer.roadmap` must stay free of dates, statistics and invented numbers.
 - Hero accent words: the English title highlights "Move" and "Nigeria". The Hausa draft highlights "aika" and "Najeriya". The Arabic draft highlights "انقل" and "نيجيريا". Native reviewers must confirm that these are the words that carry the same emphasis and that highlighting them reads naturally.
+- Hausa Move verb: `aika` means send. Reviewers must choose the best Hausa verb for Move that covers both travelling and sending goods. The same decision applies to `home.languages.samples.ha` and the hero.
+- Section 6 seats: the English, Hausa and Arabic drafts describe booking, payment and trip sharing that are not live. They must stay consistent with the planned product.
+- Section 7 operators: the dashboard is a decorative preview. The copy must not imply that earnings, bookings or ratings are live. Commission, payout timing and founding partner benefits need owner approval.
+- Section 8 business: invoicing and dedicated account management are planned only. The Arabic and Hausa drafts must not use wording that suggests these features exist.
+- Section 9 languages: the English, Hausa and Arabic sample headlines are drafts. Native reviewers must check all three samples and the direction labels. The Arabic sample uses the Arabic script inside a left to right page, and the Arabic card itself must render right to left.
+- Section 10 app: the phone outlines are decorative. No copy may imply that an app can be downloaded or that a store listing exists.
+- Section 11 FAQ: all eight answers are pre-launch statements. The launch date, first city, fares, commission, payment methods, verification steps, invoicing and founding partner benefits are not confirmed. The owner and a native reviewer must check every answer.
+- Section 12 call to action: no launch date or booking promise may be added.
 
-## Every key (188 keys)
+## Every key (304 keys)
 
 | Key | English draft | Review focus |
 | --- | --- | --- |
@@ -154,6 +162,110 @@ Status: all English, Hausa and Arabic copy in this repository is a draft. Native
 | `home.offer.roadmap.then.body` | Grow across Nigeria with rewards and new services. | Home section copy. Plain language, benefit first. No invented numbers, dates, testimonials or partner logos. |
 | `home.offer.waitlistCta` | Join the waitlist | Home section copy. Plain language, benefit first. No invented numbers, dates, testimonials or partner logos. |
 | `home.offer.partnerCta` | Become a founding partner | Home section copy. Plain language, benefit first. No invented numbers, dates, testimonials or partner logos. |
+| `home.seats.title` | Every empty seat can carry someone. | Home section copy. Plain language, benefit first. No invented numbers, dates, testimonials or partner logos. |
+| `home.seats.lead` | Travellers get a clear way to book. Operators get more from trips they already make. | Home section copy. Plain language, benefit first. No invented numbers, dates, testimonials or partner logos. |
+| `home.seats.travellersTitle` | For travellers | Home section copy. Plain language, benefit first. No invented numbers, dates, testimonials or partner logos. |
+| `home.seats.travellers.one` | Compare open seats and times before you choose. | Home section copy. Plain language, benefit first. No invented numbers, dates, testimonials or partner logos. |
+| `home.seats.travellers.two` | See the price before you pay. | Home section copy. Plain language, benefit first. No invented numbers, dates, testimonials or partner logos. |
+| `home.seats.travellers.three` | Follow your trip and share it with someone you trust. | Home section copy. Plain language, benefit first. No invented numbers, dates, testimonials or partner logos. |
+| `home.seats.operatorsTitle` | For operators | Home section copy. Plain language, benefit first. No invented numbers, dates, testimonials or partner logos. |
+| `home.seats.operators.one` | List seats and cargo space that would otherwise stay empty. | Home section copy. Plain language, benefit first. No invented numbers, dates, testimonials or partner logos. |
+| `home.seats.operators.two` | Confirm each booking before the trip starts. | Home section copy. Plain language, benefit first. No invented numbers, dates, testimonials or partner logos. |
+| `home.seats.operators.three` | Keep trip and payment details in one place. | Home section copy. Plain language, benefit first. No invented numbers, dates, testimonials or partner logos. |
+| `home.seats.primaryCta` | Become a founding partner | Home section copy. Plain language, benefit first. No invented numbers, dates, testimonials or partner logos. |
+| `home.seats.secondaryCta` | Join the waitlist | Home section copy. Plain language, benefit first. No invented numbers, dates, testimonials or partner logos. |
+| `home.seats.seatLegendAvailable` | Open seat | Home section copy. Plain language, benefit first. No invented numbers, dates, testimonials or partner logos. |
+| `home.seats.seatLegendTaken` | Reserved seat | Home section copy. Plain language, benefit first. No invented numbers, dates, testimonials or partner logos. |
+| `home.seats.routeStart` | Start | Home section copy. Plain language, benefit first. No invented numbers, dates, testimonials or partner logos. |
+| `home.seats.routeEnd` | Destination | Home section copy. Plain language, benefit first. No invented numbers, dates, testimonials or partner logos. |
+| `home.seats.previewLabel` | Decorative seat map preview | Home section copy. Plain language, benefit first. No invented numbers, dates, testimonials or partner logos. |
+| `home.operators.title` | Built around the work operators already do. | Home section copy. Plain language, benefit first. No invented numbers, dates, testimonials or partner logos. |
+| `home.operators.lead` | Pryvo is planned as a marketplace for verified operators, not another transport company. | Home section copy. Plain language, benefit first. No invented numbers, dates, testimonials or partner logos. |
+| `home.operators.benefits.earn.title` | More from every trip | Home section copy. Plain language, benefit first. No invented numbers, dates, testimonials or partner logos. |
+| `home.operators.benefits.earn.body` | Fill seats and spare cargo space that you already have. | Home section copy. Plain language, benefit first. No invented numbers, dates, testimonials or partner logos. |
+| `home.operators.benefits.control.title` | Choose what you accept | Home section copy. Plain language, benefit first. No invented numbers, dates, testimonials or partner logos. |
+| `home.operators.benefits.control.body` | See the booking details before you confirm. | Home section copy. Plain language, benefit first. No invented numbers, dates, testimonials or partner logos. |
+| `home.operators.benefits.onePlace.title` | One place to manage trips | Home section copy. Plain language, benefit first. No invented numbers, dates, testimonials or partner logos. |
+| `home.operators.benefits.onePlace.body` | Keep bookings, trip status and payment records together. | Home section copy. Plain language, benefit first. No invented numbers, dates, testimonials or partner logos. |
+| `home.operators.stepsLabel` | From interest to a first booking | Home section copy. Plain language, benefit first. No invented numbers, dates, testimonials or partner logos. |
+| `home.operators.steps.register.title` | Register interest | Home section copy. Plain language, benefit first. No invented numbers, dates, testimonials or partner logos. |
+| `home.operators.steps.register.body` | Tell us about your vehicle and the routes you run. | Home section copy. Plain language, benefit first. No invented numbers, dates, testimonials or partner logos. |
+| `home.operators.steps.verify.title` | Complete checks | Home section copy. Plain language, benefit first. No invented numbers, dates, testimonials or partner logos. |
+| `home.operators.steps.verify.body` | We will confirm identity, documents and vehicle details before approval. | Home section copy. Plain language, benefit first. No invented numbers, dates, testimonials or partner logos. |
+| `home.operators.steps.start.title` | Start taking bookings | Home section copy. Plain language, benefit first. No invented numbers, dates, testimonials or partner logos. |
+| `home.operators.steps.start.body` | Accept work that fits your route when the platform opens. | Home section copy. Plain language, benefit first. No invented numbers, dates, testimonials or partner logos. |
+| `home.operators.dashboardLabel` | Decorative operator dashboard preview | Home section copy. Plain language, benefit first. No invented numbers, dates, testimonials or partner logos. |
+| `home.operators.dashboard.earnings` | Earnings | Home section copy. Plain language, benefit first. No invented numbers, dates, testimonials or partner logos. |
+| `home.operators.dashboard.bookings` | Bookings | Home section copy. Plain language, benefit first. No invented numbers, dates, testimonials or partner logos. |
+| `home.operators.dashboard.reviews` | Ratings | Home section copy. Plain language, benefit first. No invented numbers, dates, testimonials or partner logos. |
+| `home.operators.typesTitle` | Operator types we plan to support | Home section copy. Plain language, benefit first. No invented numbers, dates, testimonials or partner logos. |
+| `home.operators.types.drivers` | Bus, car and shuttle drivers | Home section copy. Plain language, benefit first. No invented numbers, dates, testimonials or partner logos. |
+| `home.operators.types.couriers` | Parcel and dispatch riders | Home section copy. Plain language, benefit first. No invented numbers, dates, testimonials or partner logos. |
+| `home.operators.types.haulage` | Truck and haulage owners | Home section copy. Plain language, benefit first. No invented numbers, dates, testimonials or partner logos. |
+| `home.operators.types.fleet` | Small fleet operators | Home section copy. Plain language, benefit first. No invented numbers, dates, testimonials or partner logos. |
+| `home.operators.planned` | Commission, payout timing and founding partner benefits still need owner confirmation. | Home section copy. Plain language, benefit first. No invented numbers, dates, testimonials or partner logos. |
+| `home.operators.primaryCta` | Pre-register as an operator | Home section copy. Plain language, benefit first. No invented numbers, dates, testimonials or partner logos. |
+| `home.operators.secondaryCta` | See how safety works | Home section copy. Plain language, benefit first. No invented numbers, dates, testimonials or partner logos. |
+| `home.business.title` | Moving your business should not be a side job. | Home section copy. Plain language, benefit first. No invented numbers, dates, testimonials or partner logos. |
+| `home.business.lead` | Pryvo for Business is planned to give teams one place to arrange transport and logistics. | Home section copy. Plain language, benefit first. No invented numbers, dates, testimonials or partner logos. |
+| `home.business.checklistLabel` | Business checklist | Home section copy. Plain language, benefit first. No invented numbers, dates, testimonials or partner logos. |
+| `home.business.checklist.one` | Arrange staff travel and business trips. | Home section copy. Plain language, benefit first. No invented numbers, dates, testimonials or partner logos. |
+| `home.business.checklist.two` | Send stock, parcels and larger cargo. | Home section copy. Plain language, benefit first. No invented numbers, dates, testimonials or partner logos. |
+| `home.business.checklist.three` | Keep every booking in one account. | Home section copy. Plain language, benefit first. No invented numbers, dates, testimonials or partner logos. |
+| `home.business.checklist.four` | Use clear prices before you confirm. | Home section copy. Plain language, benefit first. No invented numbers, dates, testimonials or partner logos. |
+| `home.business.planned` | Invoicing and dedicated account management are planned, with details still to be confirmed. | Home section copy. Plain language, benefit first. No invented numbers, dates, testimonials or partner logos. |
+| `home.business.primaryCta` | Talk to us | Home section copy. Plain language, benefit first. No invented numbers, dates, testimonials or partner logos. |
+| `home.business.secondaryCta` | See how it works | Home section copy. Plain language, benefit first. No invented numbers, dates, testimonials or partner logos. |
+| `home.languages.title` | Built for the languages people actually use. | Language and access copy. Confirm native language names, direction labels and the promise of right to left support. |
+| `home.languages.lead` | Pryvo is being designed in English, Hausa and Arabic from the start, not added later. | Language and access copy. Confirm native language names, direction labels and the promise of right to left support. |
+| `home.languages.samplesTitle` | Example home page headlines | Language and access copy. Confirm native language names, direction labels and the promise of right to left support. |
+| `home.languages.samples.en` | Move anything, anywhere in Nigeria. | Language and access copy. Confirm native language names, direction labels and the promise of right to left support. |
+| `home.languages.samples.ha` | Aika ko ɗaukar komai, a ko'ina a Najeriya. | Native Hausa headline sample. The verb 'aika' means send. Reviewers must choose the best verb for Move that covers both travelling and sending goods. |
+| `home.languages.samples.ar` | انقل أي شيء إلى أي مكان في نيجيريا. | Native Arabic headline sample. Confirm the imperative, the direction and the Nigeria wording. |
+| `home.languages.open` | Open this language | Language and access copy. Confirm native language names, direction labels and the promise of right to left support. |
+| `home.languages.directionLtr` | Left to right | Language and access copy. Confirm native language names, direction labels and the promise of right to left support. |
+| `home.languages.directionRtl` | Right to left | Language and access copy. Confirm native language names, direction labels and the promise of right to left support. |
+| `home.languages.commitments.plain.title` | Plain language first | Language and access copy. Confirm native language names, direction labels and the promise of right to left support. |
+| `home.languages.commitments.plain.body` | Short sentences and clear actions, even on a small screen. | Language and access copy. Confirm native language names, direction labels and the promise of right to left support. |
+| `home.languages.commitments.direction.title` | Right to left is a first class layout | Language and access copy. Confirm native language names, direction labels and the promise of right to left support. |
+| `home.languages.commitments.direction.body` | Arabic pages mirror the layout, not just the words. | Language and access copy. Confirm native language names, direction labels and the promise of right to left support. |
+| `home.languages.commitments.access.title` | Keyboard and screen reader support | Language and access copy. Confirm native language names, direction labels and the promise of right to left support. |
+| `home.languages.commitments.access.body` | Every control works without a mouse. | Language and access copy. Confirm native language names, direction labels and the promise of right to left support. |
+| `home.languages.reviewNote` | Hausa and Arabic copy is in draft until native speakers review it. | Language and access copy. Confirm native language names, direction labels and the promise of right to left support. |
+| `home.app.title` | The whole journey, in your hand. | Home section copy. Plain language, benefit first. No invented numbers, dates, testimonials or partner logos. |
+| `home.app.lead` | A customer app and an operator app are planned. Both are being designed for low end phones and slow networks. | Home section copy. Plain language, benefit first. No invented numbers, dates, testimonials or partner logos. |
+| `home.app.customerTitle` | For customers | Home section copy. Plain language, benefit first. No invented numbers, dates, testimonials or partner logos. |
+| `home.app.customerBody` | Book, pay and follow a trip or parcel from one place. | Home section copy. Plain language, benefit first. No invented numbers, dates, testimonials or partner logos. |
+| `home.app.operatorTitle` | For operators | Home section copy. Plain language, benefit first. No invented numbers, dates, testimonials or partner logos. |
+| `home.app.operatorBody` | See bookings, confirm trips and keep records in one place. | Home section copy. Plain language, benefit first. No invented numbers, dates, testimonials or partner logos. |
+| `home.app.customerPreview` | Decorative customer app phone outline | Home section copy. Plain language, benefit first. No invented numbers, dates, testimonials or partner logos. |
+| `home.app.operatorPreview` | Decorative operator app phone outline | Home section copy. Plain language, benefit first. No invented numbers, dates, testimonials or partner logos. |
+| `home.app.status` | The app is not available yet. No download links until it is ready. | Home section copy. Plain language, benefit first. No invented numbers, dates, testimonials or partner logos. |
+| `home.app.primaryCta` | Join the waitlist | Home section copy. Plain language, benefit first. No invented numbers, dates, testimonials or partner logos. |
+| `home.app.accentCta` | Pre-register as an operator | Home section copy. Plain language, benefit first. No invented numbers, dates, testimonials or partner logos. |
+| `home.faq.title` | Questions people ask before launch. | Pre-launch answer. Every fee, commission, payout, verification step, launch location, invoice feature and founding partner benefit needs owner approval. |
+| `home.faq.lead` | Straight answers about where Pryvo is today. | Pre-launch answer. Every fee, commission, payout, verification step, launch location, invoice feature and founding partner benefit needs owner approval. |
+| `home.faq.items.launch.question` | When will Pryvo launch? | Pre-launch answer. Every fee, commission, payout, verification step, launch location, invoice feature and founding partner benefit needs owner approval. |
+| `home.faq.items.launch.answer` | We have not set a public launch date. Join the waitlist and we will tell you when booking opens. | Pre-launch answer. Every fee, commission, payout, verification step, launch location, invoice feature and founding partner benefit needs owner approval. |
+| `home.faq.items.where.question` | Where will Pryvo operate first? | Pre-launch answer. Every fee, commission, payout, verification step, launch location, invoice feature and founding partner benefit needs owner approval. |
+| `home.faq.items.where.answer` | The first city and corridor have not been confirmed. We will publish them when the decision is final. | Pre-launch answer. Every fee, commission, payout, verification step, launch location, invoice feature and founding partner benefit needs owner approval. |
+| `home.faq.items.cost.question` | How much will a trip or delivery cost? | Pre-launch answer. Every fee, commission, payout, verification step, launch location, invoice feature and founding partner benefit needs owner approval. |
+| `home.faq.items.cost.answer` | Fares, fees and commission are not final. You will see the price before you confirm anything. | Pre-launch answer. Every fee, commission, payout, verification step, launch location, invoice feature and founding partner benefit needs owner approval. |
+| `home.faq.items.payments.question` | How will payments work? | Pre-launch answer. Every fee, commission, payout, verification step, launch location, invoice feature and founding partner benefit needs owner approval. |
+| `home.faq.items.payments.answer` | Payments are being planned. We will explain the available methods, receipts and refund rules before launch. | Pre-launch answer. Every fee, commission, payout, verification step, launch location, invoice feature and founding partner benefit needs owner approval. |
+| `home.faq.items.verification.question` | How are operators checked? | Pre-launch answer. Every fee, commission, payout, verification step, launch location, invoice feature and founding partner benefit needs owner approval. |
+| `home.faq.items.verification.answer` | We plan to check identity, documents and vehicle details before approval. The final steps still need owner confirmation. | Pre-launch answer. Every fee, commission, payout, verification step, launch location, invoice feature and founding partner benefit needs owner approval. |
+| `home.faq.items.tracking.question` | Can I track a trip or parcel? | Pre-launch answer. Every fee, commission, payout, verification step, launch location, invoice feature and founding partner benefit needs owner approval. |
+| `home.faq.items.tracking.answer` | Trip and parcel tracking is planned. Sharing a journey with someone you trust is also planned. | Pre-launch answer. Every fee, commission, payout, verification step, launch location, invoice feature and founding partner benefit needs owner approval. |
+| `home.faq.items.business.question` | Can my business get invoices? | Pre-launch answer. Every fee, commission, payout, verification step, launch location, invoice feature and founding partner benefit needs owner approval. |
+| `home.faq.items.business.answer` | Invoicing and dedicated account management are planned for business accounts. The details are not final. | Pre-launch answer. Every fee, commission, payout, verification step, launch location, invoice feature and founding partner benefit needs owner approval. |
+| `home.faq.items.join.question` | How do I join as an operator? | Pre-launch answer. Every fee, commission, payout, verification step, launch location, invoice feature and founding partner benefit needs owner approval. |
+| `home.faq.items.join.answer` | Use the operator pre-registration page to register interest. Commission, payout timing and founding partner benefits still need owner confirmation. | Pre-launch answer. Every fee, commission, payout, verification step, launch location, invoice feature and founding partner benefit needs owner approval. |
+| `home.cta.title` | Be ready for the first route. | Home section copy. Plain language, benefit first. No invented numbers, dates, testimonials or partner logos. |
+| `home.cta.lead` | Join the waitlist for launch updates, or pre-register as a founding operator. | Home section copy. Plain language, benefit first. No invented numbers, dates, testimonials or partner logos. |
+| `home.cta.primaryCta` | Join the waitlist | Home section copy. Plain language, benefit first. No invented numbers, dates, testimonials or partner logos. |
+| `home.cta.secondaryCta` | Become a founding partner | Home section copy. Plain language, benefit first. No invented numbers, dates, testimonials or partner logos. |
+| `home.cta.note` | Pryvo is preparing to launch. No booking or payment is live yet. | Home section copy. Plain language, benefit first. No invented numbers, dates, testimonials or partner logos. |
 | `film.title` | See Pryvo in motion. | Video player label or description. Keep controls short, clear and easy to translate. |
 | `film.lead` | A short look at how moving with Pryvo will feel. | Video player label or description. Keep controls short, clear and easy to translate. |
 | `film.transcriptTitle` | Video description | Video player label or description. Keep controls short, clear and easy to translate. |
@@ -183,6 +295,18 @@ Status: all English, Hausa and Arabic copy in this repository is a draft. Native
 | `footer.follow` | Follow Pryvo | Footer wording. Check legal and contact accuracy. |
 | `footer.rights` | All rights reserved. | Footer wording. Check legal and contact accuracy. |
 | `footer.builtFor` | Built for Nigeria. | Footer wording. Check legal and contact accuracy. |
+| `footer.onThisPage` | On this page | Footer wording. Check legal and contact accuracy. |
+| `footer.sections.about` | About Pryvo | Footer wording. Check legal and contact accuracy. |
+| `footer.sections.process` | How it works | Footer wording. Check legal and contact accuracy. |
+| `footer.sections.offer` | What we offer | Footer wording. Check legal and contact accuracy. |
+| `footer.sections.film` | Watch the film | Footer wording. Check legal and contact accuracy. |
+| `footer.sections.seats` | Empty seats | Footer wording. Check legal and contact accuracy. |
+| `footer.sections.operators` | For operators | Footer wording. Check legal and contact accuracy. |
+| `footer.sections.business` | For businesses | Footer wording. Check legal and contact accuracy. |
+| `footer.sections.languages` | Languages | Footer wording. Check legal and contact accuracy. |
+| `footer.sections.app` | The app | Footer wording. Check legal and contact accuracy. |
+| `footer.sections.faq` | Questions | Footer wording. Check legal and contact accuracy. |
+| `footer.sections.cta` | Get started | Footer wording. Check legal and contact accuracy. |
 | `pages.travel.title` | Travel | Page heading and lead. Must not imply the feature is live. |
 | `pages.travel.lead` | Daily commutes, inter-state journeys, group travel and corporate transport will live here. | Page heading and lead. Must not imply the feature is live. |
 | `pages.sendGoods.title` | Send goods | Page heading and lead. Must not imply the feature is live. |
