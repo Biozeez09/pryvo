@@ -2,13 +2,21 @@ import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 
 import { HomeAbout } from "@/components/home/about";
+import { HomeApp } from "@/components/home/app";
+import { HomeBusiness } from "@/components/home/business";
+import { HomeCta } from "@/components/home/cta";
+import { HomeFaq } from "@/components/home/faq";
 import { HomeFilm } from "@/components/home/film";
+import { HomeLanguages } from "@/components/home/languages";
 import { HomeOffer } from "@/components/home/offer";
+import { HomeOperators } from "@/components/home/operators";
 import { HomeProcess } from "@/components/home/process";
+import { HomeSeats } from "@/components/home/seats";
 import { HeroVideo } from "@/components/media/hero-video";
 import { Button } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
-import { heroLandscapeQuery, heroPortraitQuery, media } from "@/config/media";
+import { heroLandscapeQuery, heroPortraitQuery } from "@/config/hero-media-query";
+import { media } from "@/config/media";
 
 type HomePageProps = {
   params: Promise<{ locale: string }>;
@@ -75,6 +83,13 @@ export default async function HomePage({ params }: HomePageProps) {
       <HomeProcess />
       <HomeOffer />
       <HomeFilm />
+      <HomeSeats />
+      <HomeOperators />
+      <HomeBusiness />
+      <HomeLanguages />
+      <HomeApp />
+      <HomeFaq />
+      <HomeCta />
     </>
   );
 }

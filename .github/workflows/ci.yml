@@ -42,6 +42,9 @@ jobs:
       - name: Dashes
         run: npm run check:dashes
 
+      - name: Claims register
+        run: npm run check:claims
+
       - name: Contrast
         run: npm run check:contrast
 

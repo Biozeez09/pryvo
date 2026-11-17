@@ -68,10 +68,14 @@ Images:
 
 Video:
 
-- Desktop: 1920x1080, 12 seconds maximum, 24fps, no audio track, MP4 H.264 and WebM VP9, under 6MB each.
-- Portrait: 540x960, 12 seconds maximum, 24fps, no audio track, MP4 and WebM, under 1MB each.
-- The clip should loop cleanly and should not contain fast flashes.
-- Remove the audio stream completely. Do not rely on `muted` alone.
+- Hero desktop: 1920x1080, 12 seconds maximum, 24fps, no audio track, MP4 H.264 and WebM VP9, under 6MB each.
+- Hero portrait: 540x960, 12 seconds maximum, 24fps, no audio track, MP4 and WebM, under 1MB each.
+- Advert 1080: 1920x1080, MP4 H.264 with AAC 96kbps and WebM VP9 with Opus 80kbps, under 6MB each.
+- Advert 720: 1280x720, same codecs, under 3.5MB each.
+- Advert 540: 960x540, same codecs, under 2.2MB each. Do not upscale a smaller source into a tier.
+- Advert poster: 1920x1080, WebP, under 300KB.
+- The hero clip should loop cleanly and should not contain fast flashes.
+- Remove the hero audio stream completely. Do not rely on `muted` alone. Keep advert audio because the film has a soundtrack.
 
 The script never upscales. A 1080p source produces a 1920x1080 desktop pair and a 540x960 portrait pair. A smaller source keeps its own resolution. Replace the source with larger footage if the final hero needs more detail. After replacing the source, run `npm run media:optimize`; the script writes the real dimensions and byte sizes to `src/config/media.generated.json`, and `src/config/media.ts` reads them. Do not duplicate the dimensions by hand.
 

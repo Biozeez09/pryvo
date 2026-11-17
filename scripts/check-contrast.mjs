@@ -108,12 +108,15 @@ const light = {
   footerMuted: "#a9b6c9",
   footerHeading: "#10b981",
   heroNavy: "#0b1f3a",
+  onDark: "#ffffff",
+  onDarkMuted: mix("#ffffff", "#0b1f3a", 0.7),
   outlineHoverBg: mix("#2563eb", "#ffffff", 0.08),
 };
 
 add("light page", "Body text on background", light.text, light.bg);
 add("light page", "Muted text on background", light.muted, light.bg);
 add("light page", "Body text on alt background", light.text, light.bgAlt);
+add("light page", "Muted text on alt background", light.muted, light.bgAlt);
 add("light page", "Body text on surface", light.text, light.surface);
 add("light page", "Muted text on surface", light.muted, light.surface);
 add("light page", "Body text on raised", light.text, light.raised);
@@ -125,6 +128,11 @@ add("light page", "Error text on background", light.danger, light.bg);
 add("light page", "Focus ring on background", light.focus, light.bg, largeOrUi);
 add("light page", "Focus ring on alt background", light.focus, light.bgAlt, largeOrUi);
 add("light page", "Focus ring on surface", light.focus, light.surface, largeOrUi);
+add("light page", "Outline border on alt background", light.text, light.bgAlt, largeOrUi);
+add("light page", "Outline border on surface", light.text, light.surface, largeOrUi);
+add("light cta", "CTA heading", light.onDark, light.heroNavy, largeOrUi);
+add("light cta", "CTA body", light.onDark, light.heroNavy);
+add("light cta", "CTA note", light.onDarkMuted, light.heroNavy);
 
 add("buttons", "Primary label", light.onPrimary, light.primary);
 add("buttons", "Primary hover label", light.onPrimary, light.primaryHover);
@@ -180,12 +188,15 @@ const dark = {
   danger: "#f87171",
   footerBg: "#050f1f",
   headerBg: "#0b1f3a",
+  onDark: "#ffffff",
+  onDarkMuted: mix("#ffffff", "#0b1f3a", 0.7),
   outlineHoverBg: mix("#60a5fa", "#071427", 0.12),
 };
 
 add("dark page", "Body text on background", dark.text, dark.bg);
 add("dark page", "Muted text on background", dark.muted, dark.bg);
 add("dark page", "Body text on alt background", dark.text, dark.bgAlt);
+add("dark page", "Muted text on alt background", dark.muted, dark.bgAlt);
 add("dark page", "Body text on surface", dark.text, dark.surface);
 add("dark page", "Muted text on surface", dark.muted, dark.surface);
 add("dark page", "Body text on raised", dark.text, dark.raised);
@@ -197,6 +208,11 @@ add("dark page", "Success text on background", dark.success, dark.bg);
 add("dark page", "Error text on background", dark.danger, dark.bg);
 add("dark page", "Focus ring on background", dark.focus, dark.bg, largeOrUi);
 add("dark page", "Focus ring on surface", dark.focus, dark.surface, largeOrUi);
+add("dark page", "Outline border on alt background", dark.text, dark.bgAlt, largeOrUi);
+add("dark page", "Outline border on surface", dark.text, dark.surface, largeOrUi);
+add("dark cta", "CTA heading", dark.onDark, dark.headerBg, largeOrUi);
+add("dark cta", "CTA body", dark.onDark, dark.headerBg);
+add("dark cta", "CTA note", dark.onDarkMuted, dark.headerBg);
 
 add("dark buttons", "Primary label", dark.onPrimary, dark.primary);
 add("dark buttons", "Primary hover label", dark.onPrimary, dark.primaryHover);

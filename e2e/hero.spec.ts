@@ -18,12 +18,14 @@ test("hero video exists, is not paused and time advances", async ({ page }) => {
     })
     .toBe(false);
 
-  const start = await video.evaluate((element) => (element as HTMLVideoElement).currentTime);
+  await video.evaluate((element) => {
+    (element as HTMLVideoElement).currentTime = 0;
+  });
   await expect
     .poll(() => video.evaluate((element) => (element as HTMLVideoElement).currentTime), {
       timeout: 6_000,
     })
-    .toBeGreaterThan(start);
+    .toBeGreaterThan(0.5);
 
   const currentSource = await video.evaluate((element) => (element as HTMLVideoElement).currentSrc);
   expect(currentSource).toContain(".webm");

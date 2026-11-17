@@ -29,7 +29,7 @@ async function openHome(page: Page, theme: "light" | "dark") {
 }
 
 async function scrollPastHero(page: Page) {
-  await page.evaluate(() => window.scrollTo(0, 900));
+  await page.locator("#about").scrollIntoViewIfNeeded();
   await expect(page.locator(".site-header")).toHaveAttribute("data-scrolled", "true");
   await expect(page.locator(".site-header")).toHaveAttribute("data-over-hero", "false");
 }
@@ -228,5 +228,84 @@ test.describe("button variant states", () => {
     await inverseOutline.hover();
     await expectCss(inverseOutline, "border-top-color", colors.accent);
     await expectCss(inverseOutline, "background-color", "rgba(255, 255, 255, 0.1)");
+  });
+});
+
+test.describe("FAQ disclosure", () => {
+  test("mouse opens and closes each answer", async ({ page }) => {
+    await openHome(page, "light");
+
+    const faq = page.locator("#faq");
+    await faq.scrollIntoViewIfNeeded();
+
+    const first = faq.getByRole("button", { name: "When will Pryvo launch?" });
+    const second = faq.getByRole("button", { name: "Where will Pryvo operate first?" });
+    const firstPanelId = await first.getAttribute("aria-controls");
+
+    expect(firstPanelId).toBeTruthy();
+    await expect(first).toHaveAttribute("aria-expanded", "false");
+    await expect(page.locator(`#${firstPanelId}`)).toHaveAttribute("aria-hidden", "true");
+
+    await first.click();
+    await expect(first).toHaveAttribute("aria-expanded", "true");
+    await expect(page.locator(`#${firstPanelId}`)).toHaveAttribute("aria-hidden", "false");
+    await expect(page.locator(`#${firstPanelId}`)).toContainText("We have not set a public launch date");
+
+    await first.click();
+    await expect(first).toHaveAttribute("aria-expanded", "false");
+    await expect(page.locator(`#${firstPanelId}`)).toHaveAttribute("aria-hidden", "true");
+
+    await second.click();
+    await expect(second).toHaveAttribute("aria-expanded", "true");
+    await expect(first).toHaveAttribute("aria-expanded", "false");
+  });
+
+  test("keyboard focus, Enter, Space and arrow keys work", async ({ page }) => {
+    await openHome(page, "light");
+
+    const faq = page.locator("#faq");
+    await faq.scrollIntoViewIfNeeded();
+
+    const questions = faq.getByRole("button");
+    const first = questions.first();
+    const second = questions.nth(1);
+    const last = questions.last();
+
+    await first.focus();
+    await expect(first).toBeFocused();
+    await page.keyboard.press("Enter");
+    await expect(first).toHaveAttribute("aria-expanded", "true");
+
+    await page.keyboard.press("ArrowDown");
+    await expect(second).toBeFocused();
+    await page.keyboard.press("Space");
+    await expect(second).toHaveAttribute("aria-expanded", "true");
+
+    await page.keyboard.press("End");
+    await expect(last).toBeFocused();
+    await page.keyboard.press("Home");
+    await expect(first).toBeFocused();
+  });
+
+  test("hover and focus make the question surface visible", async ({ page }) => {
+    await openHome(page, "light");
+
+    const first = page.locator("#faq").getByRole("button").first();
+    await first.scrollIntoViewIfNeeded();
+
+    const defaultBackground = await first.evaluate(
+      (element) => getComputedStyle(element).backgroundColor,
+    );
+
+    await first.hover();
+    await expect
+      .poll(() => first.evaluate((element) => getComputedStyle(element).backgroundColor))
+      .not.toBe(defaultBackground);
+
+    await page.mouse.move(0, 0);
+    await first.focus();
+    await expect
+      .poll(() => first.evaluate((element) => getComputedStyle(element).backgroundColor))
+      .not.toBe(defaultBackground);
   });
 });

@@ -4,12 +4,13 @@ import { getTranslations } from "next-intl/server";
 import { LanguageSwitcher } from "@/components/layout/language-switcher";
 import { ThemeToggle } from "@/components/layout/theme-toggle";
 import { media } from "@/config/media";
-import { footerGroups } from "@/config/nav";
+import { footerGroups, homeSectionLinks } from "@/config/nav";
 import { hasValue, siteConfig } from "@/config/site";
 import { Link } from "@/i18n/navigation";
 
 export async function Footer() {
   const t = await getTranslations("footer");
+  const tSections = await getTranslations("footer.sections");
   const tNav = await getTranslations("nav");
   const tCommon = await getTranslations("common");
   const year = new Date().getFullYear();
@@ -56,6 +57,25 @@ export async function Footer() {
             >
               {tCommon("joinWaitlist")}
             </Link>
+
+            <nav aria-labelledby="footer-on-this-page" className="mt-6">
+              <h2 id="footer-on-this-page" className="footer-heading type-h3">
+                {t("onThisPage")}
+              </h2>
+              <ul className="mt-2 grid grid-cols-2 gap-x-4">
+                {homeSectionLinks.map((section) => (
+                  <li key={section.key}>
+                    <Link
+                      href={`/#${section.id}`}
+                      prefetch={false}
+                      className="footer-link inline-flex min-h-11 items-center text-sm"
+                    >
+                      {tSections(section.key)}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
 
             {contactItems.length > 0 ? (
               <div className="mt-6">

@@ -807,6 +807,15 @@ html[lang="ar"] {
     stroke: rgb(37 99 235 / 0.06);
   }
 
+  #cta .route-path {
+    stroke: rgb(255 255 255 / 0.3);
+  }
+
+  #cta .route-node {
+    border-color: rgb(255 255 255 / 0.55);
+    background-color: var(--pryvo-brand);
+  }
+
   .section-glow-blue,
   .section-glow-emerald {
     position: relative;

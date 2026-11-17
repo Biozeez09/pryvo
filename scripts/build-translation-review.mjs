@@ -37,6 +37,14 @@ function focusFor(key) {
     return "Alternative text. Native review needed for 'bidiyon baya' in the Hausa draft.";
   if (key.startsWith("media."))
     return "Alternative text. Describe only what is visible. Do not add an unconfirmed place or person type.";
+  if (key === "home.languages.samples.ha")
+    return "Native Hausa headline sample. The verb 'aika' means send. Reviewers must choose the best verb for Move that covers both travelling and sending goods.";
+  if (key === "home.languages.samples.ar")
+    return "Native Arabic headline sample. Confirm the imperative, the direction and the Nigeria wording.";
+  if (key.startsWith("home.languages."))
+    return "Language and access copy. Confirm native language names, direction labels and the promise of right to left support.";
+  if (key.startsWith("home.faq."))
+    return "Pre-launch answer. Every fee, commission, payout, verification step, launch location, invoice feature and founding partner benefit needs owner approval.";
   if (key.startsWith("home."))
     return "Home section copy. Plain language, benefit first. No invented numbers, dates, testimonials or partner logos.";
   if (key.startsWith("film."))
@@ -81,6 +89,14 @@ const lines = [
   "- Home commitments: `home.process` and `home.offer` describe what is being built. Confirm each commitment against the product before launch.",
   "- Roadmap: `home.offer.roadmap` must stay free of dates, statistics and invented numbers.",
   "- Hero accent words: the English title highlights \"Move\" and \"Nigeria\". The Hausa draft highlights \"aika\" and \"Najeriya\". The Arabic draft highlights \"انقل\" and \"نيجيريا\". Native reviewers must confirm that these are the words that carry the same emphasis and that highlighting them reads naturally.",
+  "- Hausa Move verb: `aika` means send. Reviewers must choose the best Hausa verb for Move that covers both travelling and sending goods. The same decision applies to `home.languages.samples.ha` and the hero.",
+  "- Section 6 seats: the English, Hausa and Arabic drafts describe booking, payment and trip sharing that are not live. They must stay consistent with the planned product.",
+  "- Section 7 operators: the dashboard is a decorative preview. The copy must not imply that earnings, bookings or ratings are live. Commission, payout timing and founding partner benefits need owner approval.",
+  "- Section 8 business: invoicing and dedicated account management are planned only. The Arabic and Hausa drafts must not use wording that suggests these features exist.",
+  "- Section 9 languages: the English, Hausa and Arabic sample headlines are drafts. Native reviewers must check all three samples and the direction labels. The Arabic sample uses the Arabic script inside a left to right page, and the Arabic card itself must render right to left.",
+  "- Section 10 app: the phone outlines are decorative. No copy may imply that an app can be downloaded or that a store listing exists.",
+  "- Section 11 FAQ: all eight answers are pre-launch statements. The launch date, first city, fares, commission, payment methods, verification steps, invoicing and founding partner benefits are not confirmed. The owner and a native reviewer must check every answer.",
+  "- Section 12 call to action: no launch date or booking promise may be added.",
   "",
   `## Every key (${rows.length} keys)`,
   "",

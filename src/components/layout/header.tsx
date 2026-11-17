@@ -10,7 +10,7 @@ import { CloseButton } from "@/components/layout/close-button";
 import { LanguageSwitcher } from "@/components/layout/language-switcher";
 import { ThemeToggle } from "@/components/layout/theme-toggle";
 import { Button } from "@/components/ui/button";
-import { media } from "@/config/media";
+import { brandMedia } from "@/config/brand-media";
 import { primaryNav } from "@/config/nav";
 import { Link, usePathname } from "@/i18n/navigation";
 import { cn } from "@/lib/cn";
@@ -25,10 +25,10 @@ function HeaderLogo({ overHero, inSheet = false }: HeaderLogoProps) {
   return (
     <>
       <Image
-        src={media.logos.headerWhite.src}
+        src={brandMedia.logos.headerWhite.src}
         alt="Pryvo Logistics"
-        width={media.logos.headerWhite.width}
-        height={media.logos.headerWhite.height}
+        width={brandMedia.logos.headerWhite.width}
+        height={brandMedia.logos.headerWhite.height}
         className={cn(
           "block h-8 w-auto",
           inSheet ? "hidden dark:block" : overHero ? "block" : "hidden dark:block",
@@ -36,10 +36,10 @@ function HeaderLogo({ overHero, inSheet = false }: HeaderLogoProps) {
         unoptimized
       />
       <Image
-        src={media.logos.headerNavy.src}
+        src={brandMedia.logos.headerNavy.src}
         alt="Pryvo Logistics"
-        width={media.logos.headerNavy.width}
-        height={media.logos.headerNavy.height}
+        width={brandMedia.logos.headerNavy.width}
+        height={brandMedia.logos.headerNavy.height}
         className={cn(
           "block h-8 w-auto",
           inSheet ? "block dark:hidden" : overHero ? "hidden" : "block dark:hidden",

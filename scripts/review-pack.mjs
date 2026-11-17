@@ -243,6 +243,47 @@ function copyPath(relativePath) {
   fs.copyFileSync(source, destination);
 }
 
+function writeChangedFiles() {
+  const files = new Set();
+  const commands = [
+    ["diff", "--name-only", "HEAD"],
+    ["ls-files", "--others", "--exclude-standard"],
+  ];
+
+  for (const args of commands) {
+    const result = spawnSync("git", args, { cwd: root, encoding: "utf8" });
+    if (result.status !== 0) {
+      continue;
+    }
+    for (const file of result.stdout.split(/\r?\n/)) {
+      const trimmed = file.trim();
+      if (!trimmed) {
+        continue;
+      }
+      if (
+        trimmed === "review" ||
+        trimmed.startsWith("review/") ||
+        trimmed === "media-source" ||
+        trimmed.startsWith("media-source/") ||
+        (path.basename(trimmed).startsWith(".env") && path.basename(trimmed) !== ".env.example")
+      ) {
+        continue;
+      }
+      files.add(trimmed);
+    }
+  }
+
+  const body = [
+    "Changed files relative to HEAD at the time this package was built.",
+    "Excluded: review/, media-source/ and local environment files.",
+    "",
+    ...[...files].sort(),
+    "",
+  ].join("\n");
+
+  fs.writeFileSync(path.join(reviewDir, "changed-files.txt"), body, "utf8");
+}
+
 function copyKeyFiles() {
   const items = [
     "package.json",
@@ -291,11 +332,21 @@ function copyKeyFiles() {
     "README.md",
     "SECURITY.md",
     "DEPLOYMENT.md",
+    "CONTRIBUTING.md",
+    "PRODUCT_VISION.md",
+    "ROADMAP.md",
+    ".gitattributes",
+    ".github/CODEOWNERS",
+    ".github/dependabot.yml",
+    ".github/pull_request_template.md",
+    ".github/ISSUE_TEMPLATE",
     "docs/LICENSES.md",
     "docs/LOCKED_RULES.md",
     "docs/MEDIA_GUIDE.md",
     "docs/MEDIA_TODO.md",
     "docs/TRANSLATION_REVIEW.md",
+    "docs/CLAIMS_REGISTER.md",
+    "docs/decisions",
     "docs/hero-contrast.json",
     "docs/logo-previews.html",
     "docs/typography-check.html",
@@ -507,6 +558,8 @@ function writeBundleSummary(buildPassed) {
     "public/videos/advert-1080.webm",
     "public/videos/advert-720.mp4",
     "public/videos/advert-720.webm",
+    "public/videos/advert-540.mp4",
+    "public/videos/advert-540.webm",
     "public/images/advert-poster.webp",
   ]) {
     const absolute = path.join(root, mediaFile);
@@ -587,10 +640,45 @@ function createStaticServer(directory) {
     }
 
     const extension = path.extname(absolute).toLowerCase();
-    response.writeHead(200, {
+    const fileSize = fs.statSync(absolute).size;
+    const headers = {
       "Content-Type": mozillaMimeTypes[extension] ?? "application/octet-stream",
       "Cache-Control": "no-store",
-    });
+      "Accept-Ranges": "bytes",
+    };
+    const rangeHeader = request.headers.range;
+
+    if (rangeHeader) {
+      const match = /^bytes=(\d*)-(\d*)$/.exec(rangeHeader);
+
+      if (match) {
+        let start = match[1] ? Number(match[1]) : 0;
+        let end = match[2] ? Number(match[2]) : fileSize - 1;
+
+        if (!match[1] && match[2]) {
+          const suffix = Number(match[2]);
+          start = Math.max(0, fileSize - suffix);
+          end = fileSize - 1;
+        }
+
+        if (Number.isFinite(start) && Number.isFinite(end) && start <= end && start < fileSize) {
+          end = Math.min(end, fileSize - 1);
+          response.writeHead(206, {
+            ...headers,
+            "Content-Range": `bytes ${start}-${end}/${fileSize}`,
+            "Content-Length": end - start + 1,
+          });
+          fs.createReadStream(absolute, { start, end }).pipe(response);
+          return;
+        }
+
+        response.writeHead(416, { ...headers, "Content-Range": `bytes */${fileSize}` });
+        response.end();
+        return;
+      }
+    }
+
+    response.writeHead(200, { ...headers, "Content-Length": fileSize });
     fs.createReadStream(absolute).pipe(response);
   });
 
@@ -1034,6 +1122,8 @@ async function main() {
 
   log("Writing file tree");
   fs.writeFileSync(path.join(reviewDir, "file-tree.txt"), buildTree(), "utf8");
+  log("Writing changed files");
+  writeChangedFiles();
 
   const results = [];
   results.push(runCheck("lint", ["run", "lint"]));

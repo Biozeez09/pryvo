@@ -25,7 +25,12 @@ const config = {
     portraitVideo: 1 * 1024 * 1024,
     desktopPoster: 200 * 1024,
     portraitPoster: 150 * 1024,
-    advertVideo: 15 * 1024 * 1024,
+    advertVideo: {
+      full: 6 * 1024 * 1024,
+      medium: 3.5 * 1024 * 1024,
+      small: Math.round(2.2 * 1024 * 1024),
+    },
+    advertPoster: 300 * 1024,
   },
   overlay: {
     color: "#0B1F3A",
@@ -802,26 +807,38 @@ function runAdvert() {
 
   const sizes = {
     full: fitWithin(probe.width, probe.height, 1920, 1080),
-    small: fitWithin(probe.width, probe.height, config.tablet.width, config.tablet.height),
+    medium: fitWithin(probe.width, probe.height, 1280, 720),
+    small: fitWithin(probe.width, probe.height, 960, 540),
   };
 
   const outputs = {
     fullMp4: path.join(videoDir, "advert-1080.mp4"),
     fullWebm: path.join(videoDir, "advert-1080.webm"),
-    smallMp4: path.join(videoDir, "advert-720.mp4"),
-    smallWebm: path.join(videoDir, "advert-720.webm"),
+    mediumMp4: path.join(videoDir, "advert-720.mp4"),
+    mediumWebm: path.join(videoDir, "advert-720.webm"),
+    smallMp4: path.join(videoDir, "advert-540.mp4"),
+    smallWebm: path.join(videoDir, "advert-540.webm"),
     poster: path.join(imageDir, "advert-poster.webp"),
   };
+
+  const audioKbps = audio.present ? 96 : 0;
+
+  function bitrateForTarget(bytes) {
+    const totalKbps = (bytes * 8) / duration / 1000;
+    return Math.max(220, Math.floor(totalKbps * 0.86 - audioKbps));
+  }
 
   log("");
   log(`Source:   ${path.relative(root, sourcePath)}`);
   log(`Input:    ${probe.width}x${probe.height}, ${duration.toFixed(2)} seconds, ${probe.frameRate} fps`);
   log(`Audio:    ${audio.present ? audio.codec : "none"}`);
-  log(`Full:     ${sizes.full.width}x${sizes.full.height}`);
-  log(`Small:    ${sizes.small.width}x${sizes.small.height}`);
+  log(
+    `Tiers:    1080p ${sizes.full.width}x${sizes.full.height}, 720p ${sizes.medium.width}x${sizes.medium.height}, 540p ${sizes.small.width}x${sizes.small.height}`,
+  );
   log("");
 
-  function advertArgs({ input, output, width, height, codec }) {
+  function advertArgs({ input, output, width, height, codec, targetBytes }) {
+    const videoKbps = bitrateForTarget(targetBytes);
     const args = [
       "-hide_banner",
       "-loglevel",
@@ -846,11 +863,11 @@ function runAdvert() {
         "-preset",
         "slow",
         "-crf",
-        "22",
+        "23",
         "-maxrate",
-        "5000k",
+        `${videoKbps}k`,
         "-bufsize",
-        "10000k",
+        `${videoKbps * 2}k`,
         "-profile:v",
         "high",
         "-movflags",
@@ -858,20 +875,20 @@ function runAdvert() {
       );
 
       if (audio.present) {
-        args.push("-c:a", "aac", "-b:a", "128k");
+        args.push("-c:a", "aac", "-b:a", "96k");
       }
     } else {
       args.push(
         "-c:v",
         "libvpx-vp9",
         "-crf",
-        "32",
+        "34",
         "-b:v",
-        "4000k",
+        `${videoKbps}k`,
         "-maxrate",
-        "4000k",
+        `${videoKbps}k`,
         "-bufsize",
-        "8000k",
+        `${videoKbps * 2}k`,
         "-row-mt",
         "1",
         "-deadline",
@@ -881,7 +898,7 @@ function runAdvert() {
       );
 
       if (audio.present) {
-        args.push("-c:a", "libopus", "-b:a", "96k");
+        args.push("-c:a", "libopus", "-b:a", "80k");
       }
     }
 
@@ -889,22 +906,52 @@ function runAdvert() {
     return args;
   }
 
-  runFfmpeg(
-    advertArgs({ input: sourcePath, output: outputs.fullMp4, ...sizes.full, codec: "libx264" }),
-    "advert 1080 MP4",
-  );
-  runFfmpeg(
-    advertArgs({ input: sourcePath, output: outputs.fullWebm, ...sizes.full, codec: "libvpx-vp9" }),
-    "advert 1080 WebM",
-  );
-  runFfmpeg(
-    advertArgs({ input: sourcePath, output: outputs.smallMp4, ...sizes.small, codec: "libx264" }),
-    "advert 720 MP4",
-  );
-  runFfmpeg(
-    advertArgs({ input: sourcePath, output: outputs.smallWebm, ...sizes.small, codec: "libvpx-vp9" }),
-    "advert 720 WebM",
-  );
+  const tiers = [
+    {
+      label: "1080",
+      size: sizes.full,
+      mp4: outputs.fullMp4,
+      webm: outputs.fullWebm,
+      target: config.targets.advertVideo.full,
+    },
+    {
+      label: "720",
+      size: sizes.medium,
+      mp4: outputs.mediumMp4,
+      webm: outputs.mediumWebm,
+      target: config.targets.advertVideo.medium,
+    },
+    {
+      label: "540",
+      size: sizes.small,
+      mp4: outputs.smallMp4,
+      webm: outputs.smallWebm,
+      target: config.targets.advertVideo.small,
+    },
+  ];
+
+  for (const tier of tiers) {
+    runFfmpeg(
+      advertArgs({
+        input: sourcePath,
+        output: tier.mp4,
+        ...tier.size,
+        codec: "libx264",
+        targetBytes: tier.target,
+      }),
+      `advert ${tier.label} MP4`,
+    );
+    runFfmpeg(
+      advertArgs({
+        input: sourcePath,
+        output: tier.webm,
+        ...tier.size,
+        codec: "libvpx-vp9",
+        targetBytes: tier.target,
+      }),
+      `advert ${tier.label} WebM`,
+    );
+  }
 
   runFfmpeg(
     encodePoster({
@@ -943,17 +990,34 @@ function runAdvert() {
           bytes: fileSize(outputs.fullWebm),
         },
       },
+      medium: {
+        width: sizes.medium.width,
+        height: sizes.medium.height,
+        mp4: {
+          src: "/videos/advert-720.mp4",
+          bytes: fileSize(outputs.mediumMp4),
+        },
+        webm: {
+          src: "/videos/advert-720.webm",
+          bytes: fileSize(outputs.mediumWebm),
+        },
+      },
       small: {
         width: sizes.small.width,
         height: sizes.small.height,
         mp4: {
-          src: "/videos/advert-720.mp4",
+          src: "/videos/advert-540.mp4",
           bytes: fileSize(outputs.smallMp4),
         },
         webm: {
-          src: "/videos/advert-720.webm",
+          src: "/videos/advert-540.webm",
           bytes: fileSize(outputs.smallWebm),
         },
+      },
+      targetsBytes: {
+        full: config.targets.advertVideo.full,
+        medium: config.targets.advertVideo.medium,
+        small: config.targets.advertVideo.small,
       },
       poster: {
         src: "/images/advert-poster.webp",
@@ -972,21 +1036,25 @@ function runAdvert() {
   log("Advert output summary");
   log("");
 
-  for (const [label, file, width, height] of [
-    ["1080 MP4", outputs.fullMp4, sizes.full.width, sizes.full.height],
-    ["1080 WebM", outputs.fullWebm, sizes.full.width, sizes.full.height],
-    ["720 MP4", outputs.smallMp4, sizes.small.width, sizes.small.height],
-    ["720 WebM", outputs.smallWebm, sizes.small.width, sizes.small.height],
-    ["Poster", outputs.poster, sizes.full.width, sizes.full.height],
-  ]) {
-    const size = fileSize(file);
-    if (size > config.targets.advertVideo) {
-      overLimit = true;
+  for (const tier of tiers) {
+    for (const [file, format] of [
+      [tier.mp4, "MP4"],
+      [tier.webm, "WebM"],
+    ]) {
+      const size = fileSize(file);
+      const over = size > tier.target;
+      overLimit = overLimit || over;
+      log(
+        `${`${tier.label} ${format}`.padEnd(12)} ${`${tier.size.width}x${tier.size.height}`.padEnd(11)} ${formatBytes(size).padStart(9)}  target ${formatBytes(tier.target).padStart(9)}  ${over ? "over target" : "ok"}`,
+      );
     }
-    log(
-      `${label.padEnd(12)} ${`${width}x${height}`.padEnd(11)} ${formatBytes(size).padStart(9)}`,
-    );
   }
+
+  const posterSize = fileSize(outputs.poster);
+  overLimit = overLimit || posterSize > config.targets.advertPoster;
+  log(
+    `${"Poster".padEnd(12)} ${`${sizes.full.width}x${sizes.full.height}`.padEnd(11)} ${formatBytes(posterSize).padStart(9)}  target ${formatBytes(config.targets.advertPoster).padStart(9)}`,
+  );
 
   log("");
   log(`Duration: ${duration.toFixed(2)} seconds`);
@@ -996,7 +1064,7 @@ function runAdvert() {
   log("The original file in media-source is unchanged.");
 
   if (overLimit) {
-    warn("Advert files are above 15 MB. Review the bitrate cap before upload.");
+    warn("One or more advert files are above the 6 MB, 3.5 MB or 2.2 MB tier target.");
   }
 }
 
