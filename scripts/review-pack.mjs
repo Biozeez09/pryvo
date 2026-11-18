@@ -1180,7 +1180,7 @@ async function main() {
   results.push(runCheck("scan-secrets", ["run", "scan:secrets"]));
   const buildResult = runCheck("build", ["run", "build"]);
   results.push(buildResult);
-  results.push(runCheck("npm-audit", ["audit", "--audit-level=high", "--no-color"]));
+  results.push(runCheck("npm-audit", ["run", "check:audit"]));
 
   const buildPassed = buildResult.status === 0 && fs.existsSync(outDir);
   writeBundleSummary(buildPassed);

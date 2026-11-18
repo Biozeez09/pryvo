@@ -28,6 +28,7 @@
     "check:rules": "node scripts/check-rules.mjs",
     "check:contrast": "node scripts/check-contrast.mjs",
     "check:claims": "node scripts/check-claims.mjs",
+    "check:audit": "node scripts/check-audit.mjs",
     "check:brand-overrides": "node scripts/check-brand-overrides.mjs",
     "scan:secrets": "node scripts/scan-secrets.mjs",
     "analyze:bundle": "node scripts/analyze-bundle.mjs",
