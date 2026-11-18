@@ -30,12 +30,16 @@ function flatten(value, prefix = "", output = []) {
   return output;
 }
 
-const homeKeys = flatten(messages.home, "home");
-const missing = homeKeys.filter((key) => !register.includes(`\`${key}\``));
+const corePages = ["operators", "travel", "sendGoods", "businesses"];
+const checkedKeys = [
+  ...flatten(messages.home, "home"),
+  ...corePages.flatMap((page) => flatten(messages.pages[page], `pages.${page}`)),
+];
+const missing = checkedKeys.filter((key) => !register.includes(`\`${key}\``));
 
 if (missing.length > 0) {
   fail(
-    `missing home claims in docs/CLAIMS_REGISTER.md:\n${missing
+    `missing claims in docs/CLAIMS_REGISTER.md:\n${missing
       .map((key) => `  ${key}`)
       .join("\n")}\nRun npm run docs:claims-register.`,
   );
@@ -52,6 +56,15 @@ const ownerDecisionKeys = [
   "home.operators.steps.verify.body",
   "home.about.clearPrices.body",
   "home.process.steps.verify.body",
+  "home.faq.items.fee.answer",
+  "pages.operators.partners.firstHundred",
+  "pages.operators.earn.plannedNote",
+  "pages.operators.join.finalNote",
+  "pages.operators.join.statuses.note",
+  "pages.travel.pay.walletBody",
+  "pages.sendGoods.bulk.body",
+  "pages.businesses.account.note",
+  "pages.businesses.records.note",
 ];
 
 for (const key of ownerDecisionKeys) {
@@ -69,6 +82,14 @@ const requiredStatuses = [
   ["home.faq.items.business.answer", "Needs owner decision"],
   ["home.business.planned", "Planned"],
   ["home.operators.planned", "Needs owner decision"],
+  ["home.faq.items.fee.answer", "Needs owner decision"],
+  ["pages.operators.partners.firstHundred", "Needs owner decision"],
+  ["pages.operators.earn.plannedNote", "Needs owner decision"],
+  ["pages.operators.join.statuses.note", "Needs owner decision"],
+  ["pages.travel.pay.walletBody", "Needs owner decision"],
+  ["pages.sendGoods.bulk.body", "Needs owner decision"],
+  ["pages.businesses.account.note", "Needs owner decision"],
+  ["pages.businesses.records.note", "Needs owner decision"],
 ];
 
 for (const [key, expected] of requiredStatuses) {
@@ -78,4 +99,6 @@ for (const [key, expected] of requiredStatuses) {
   }
 }
 
-console.log(`check:claims passed: ${homeKeys.length} home claims are registered.`);
+console.log(
+  `check:claims passed: ${checkedKeys.length} claims are registered across home and four core pages.`,
+);

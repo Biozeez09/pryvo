@@ -67,10 +67,10 @@
     "homeOperators": "Wurin hoton sashen masu sufuri",
     "homeBusinesses": "Wurin hoton sashen kasuwanci",
     "homeSafety": "Wurin hoton sashen tsaro",
-    "travelHero": "Wurin hoton shafin tafiya",
-    "goodsHero": "Wurin hoton shafin aika kaya",
-    "operatorsHero": "Wurin hoton shafin masu sufuri",
-    "businessesHero": "Wurin hoton shafin kasuwanci",
+    "travelHero": "Fanet ɗin navy mai lanƙwasaccen layin hanya, a wurin da za a saka hoton tafiya.",
+    "goodsHero": "Fanet ɗin navy mai lanƙwasaccen layin hanya, a wurin da za a saka hoton kaya.",
+    "operatorsHero": "Fanet ɗin navy mai lanƙwasaccen layin hanya, a wurin da za a saka hoton mai sufuri.",
+    "businessesHero": "Fanet ɗin navy mai lanƙwasaccen layin hanya, a wurin da za a saka hoton kasuwanci.",
     "safetyHero": "Wurin hoton shafin tsaro",
     "aboutHero": "Wurin hoton shafin game da mu",
     "ogDefault": "Katin rabawa na Pryvo Logistics"
@@ -255,10 +255,13 @@
       },
       "typesTitle": "Nau'ikan masu jigila da muke shirin tallafawa",
       "types": {
-        "drivers": "Direbobin bas, mota da jirgin tafiya",
-        "couriers": "Masu aika kaya da babura",
-        "haulage": "Masu manyan motoci da jigilar kaya",
-        "fleet": "Masu ƙananan ayari"
+        "busOperators": "Masu bas",
+        "shuttleVans": "Kamfanonin shuttle da van",
+        "keke": "Masu keke da ƙungiyoyinsu",
+        "taxi": "Masu taksi da ƙungiyoyinsu",
+        "dispatch": "Masu isar da kaya ta babur",
+        "truckOwners": "Masu manyan motoci",
+        "smallLogistics": "Ƙananan kamfanonin jigila"
       },
       "planned": "Kuɗin hukumar, lokacin biya da amfanin abokin tarayya na farko suna buƙatar tabbatarwa daga mai shi.",
       "primaryCta": "Yi rijista a matsayin mai jigila",
@@ -328,7 +331,7 @@
           "answer": "Ba mu sanya ranar ƙaddamarwa ta jama'a ba. Shiga jerin jira kuma za mu gaya maka idan rijista ta buɗe."
         },
         "where": {
-          "question": "A ina Pryvo zai fara aiki?",
+          "question": "A ina ne Pryvo zai fara ƙaddamarwa?",
           "answer": "Ba a tabbatar da birni na farko da hanyar farko ba. Za mu wallafa su idan shawarar ta ƙare."
         },
         "cost": {
@@ -340,7 +343,7 @@
           "answer": "Ana shirin biyan kuɗi. Za mu bayyana hanyoyin da ake da su, rasit da ka'idojin mayarwa kafin ƙaddamarwa."
         },
         "verification": {
-          "question": "Yaya ake bincika masu jigila?",
+          "question": "Yaya ake tabbatar da masu sufuri?",
           "answer": "Muna shirin bincika suna, takardu da bayanan mota kafin amincewa. Matakan ƙarshe suna buƙatar tabbatarwa daga mai shi."
         },
         "tracking": {
@@ -354,6 +357,22 @@
         "join": {
           "question": "Yaya zan shiga a matsayin mai jigila?",
           "answer": "Yi amfani da shafin rijista na farko don nuna sha'awa. Kuɗin hukumar, lokacin biya da amfanin abokin tarayya na farko suna buƙatar tabbatarwa daga mai shi."
+        },
+        "what": {
+          "question": "Menene Pryvo?",
+          "answer": "Ana gina Pryvo a matsayin amintaccen gada ta dijital tsakanin mutanen da ke son motsa wani abu da kuma ƙwararrun masu sufuri da za su iya yin hakan. Ba mu da kamfanin sufuri."
+        },
+        "live": {
+          "question": "An ƙaddamar da Pryvo yet?",
+          "answer": "A'a. Pryvo yana shirin ƙaddamarwa. Har yanzu babu yin rajista, bin diddigin tafiya ko biya. Shiga jerin jira don sabuntawa."
+        },
+        "languages": {
+          "question": "Wadanne harshe ake tallafawa?",
+          "answer": "Ana gina shafin da Turanci, Hausa da Larabci. Shafukan Larabci suna amfani da tsari na dama zuwa hagu. Har yanzu ana duba rubutun Hausa da Larabci."
+        },
+        "fee": {
+          "question": "Akwai kuɗi ga masu sufuri?",
+          "answer": "Har yanzu ba a tabbatar da kuɗin shiga da tsarin kwamiti ba. Mai kamfanin zai yanke shawara kafin ƙaddamarwa. Yi rajista kuma za mu sanar da sharuɗɗan ƙarshe."
         }
       }
     },
@@ -416,20 +435,390 @@
   },
   "pages": {
     "travel": {
-      "title": "Tafiya",
-      "lead": "Tafiye-tafiyen yau da kullum, tafiya tsakanin jihohi, tafiyar ƙungiya da sufurin kamfanoni za su kasance a nan."
+      "title": "Kowace tafiya, wuri ɗaya.",
+      "lead": "Tafiye-tafiyen yau da kullum, tafiye-tafiyen jiha zuwa jiha, tafiye-tafiyen ƙungiya da sufurin kamfanoni za a shirya su a wuri ɗaya. Har yanzu Pryvo baya aiki.",
+      "hero": {
+        "primaryCta": "Shiga jerin jira",
+        "secondaryCta": "Duba yadda yake aiki"
+      },
+      "journeys": {
+        "title": "Nau'ukan tafiya",
+        "lead": "Wuri ɗaya don tafiye-tafiyen da mutane suka fi yi.",
+        "types": {
+          "commute": {
+            "title": "Tafiya ta yau da kullum",
+            "body": "Shiri tafiya ta yau da kullum zuwa aiki ko makaranta."
+          },
+          "interstate": {
+            "title": "Tafiya tsakanin jihohi",
+            "body": "Kwatanta zaɓuɓɓuka don tafiya tsakanin jihohi."
+          },
+          "group": {
+            "title": "Tafiya ta ƙungiya",
+            "body": "Shirya kujeru ga iyali ko ƙungiya."
+          },
+          "corporate": {
+            "title": "Sufurin kamfanoni",
+            "body": "Shirya tafiye-tafiye masu maimaitawa ga ƙungiya."
+          }
+        },
+        "note": "An shirya waɗannan nau'ikan tafiya don ƙaddamarwa."
+      },
+      "compare": {
+        "title": "Kwatanta kafin ka yi rajista",
+        "lead": "Tsari mai sauƙi na kwatancen da muka shirya nuna. Babu farashi kafin ƙaddamarwa.",
+        "rows": {
+          "shared": "Tafiya ta haɗin gwiwa",
+          "bus": "Bas",
+          "taxi": "Taksi",
+          "shuttle": "Motar kamfani"
+        },
+        "caption": "Farashi zai bayyana a ƙaddamarwa. Wannan samfurin bai ƙunshi lambobi ba."
+      },
+      "confidence": {
+        "title": "Tafiya da kwarin gwiwa",
+        "lead": "Alƙawuran da aka shirya ga kowace tafiya.",
+        "items": {
+          "driver": "Direbobi da aka tabbatar",
+          "tracking": "Bin diddigin rayayye",
+          "emergency": "Maɓallin gaggawa",
+          "sharing": "Raba tafiya"
+        },
+        "link": "Ƙara karanta game da aminci"
+      },
+      "pay": {
+        "title": "Biya yadda ya dace da kai",
+        "lead": "Za a bayyana hanyoyin biya kafin ƙaddamarwa.",
+        "wallet": "Walat da lada",
+        "walletBody": "An shirya walat da lada na gaba.",
+        "note": "Babu walat ko lada da ke aiki yanzu."
+      },
+      "seats": {
+        "title": "Kujeru masu rahusa a tafiye-tafiyen da ake yi",
+        "lead": "Kujeru marasa ciki na iya taimaka wa matafiya su biya ƙasa kuma masu sufuri su samu ƙari.",
+        "body": "Duba yadda kujeru marasa ciki a tafiye-tafiyen da aka shirya za su iya aiki.",
+        "link": "Duba kujeru marasa ciki"
+      }
     },
     "sendGoods": {
-      "title": "Aika kaya",
-      "lead": "Aika kunshin kaya, kayan kasuwanci, kayan gida da manyan kaya za su kasance a nan."
+      "title": "Aika komai. Bi duk mataki.",
+      "lead": "Za a sami wuri ɗaya don shirya da bin kayan ƙanana, kayan kasuwanci, kayan gida da manyan kaya. Har yanzu Pryvo baya aiki.",
+      "hero": {
+        "primaryCta": "Shiga jerin jira",
+        "secondaryCta": "Jigila kaya da yawa"
+      },
+      "what": {
+        "title": "Abin da za ka iya aikawa",
+        "lead": "Girma daban-daban, hanyoyi daban-daban, hanya ɗaya bayyananniya ta nema.",
+        "items": {
+          "parcels": {
+            "title": "Ƙananan kaya",
+            "body": "Ƙananan fakiti da takardu."
+          },
+          "inventory": {
+            "title": "Kayan kasuwanci",
+            "body": "Kaya don shaguna da masu siyarwa ta yanar gizo."
+          },
+          "furniture": {
+            "title": "Kayan gida",
+            "body": "Manyan kayan gida da ofis."
+          },
+          "bulk": {
+            "title": "Manyan kaya",
+            "body": "Kayan da ke buƙatar babbar mota ko abin hawa mafi girma."
+          }
+        },
+        "note": "Har yanzu ana tabbatar da jerin kayan da za a karɓa."
+      },
+      "process": {
+        "title": "Yadda isar da kaya ke aiki",
+        "lead": "Matakai biyar da aka shirya daga nema zuwa biya.",
+        "steps": {
+          "request": {
+            "title": "Nema",
+            "body": "Bayyana abin da kake son aikawa da inda zai je."
+          },
+          "match": {
+            "title": "Daidaita",
+            "body": "Duba masu sufuri da ke da sarari a hanyar."
+          },
+          "pickup": {
+            "title": "Karɓar kaya",
+            "body": "Mika kayan a wurin da aka yarda."
+          },
+          "track": {
+            "title": "Bi diddigin",
+            "body": "Bi kayan yayin da yake tafiya."
+          },
+          "delivered": {
+            "title": "An isar kuma an biya",
+            "body": "Tabbatar da isar kaya da biya. Har yanzu ba a tabbatar da ƙa'idodin lokaci ba."
+          }
+        }
+      },
+      "routes": {
+        "title": "Motsawa a hanyoyin da ake bi",
+        "lead": "Akwai sarari maras ciki a kan hanya tuni.",
+        "body": "Manyan motoci da masu isar da kaya da ke da sarari za a iya daidaita su da kayan da ke tafiya wata hanya.",
+        "link": "Duba yadda masu sufuri ke samun kuɗi"
+      },
+      "sellers": {
+        "title": "Ga masu siyarwa ta yanar gizo da ƙananan kasuwanci",
+        "lead": "Taimakon da aka shirya ga mutanen da ke aika kaya akai-akai.",
+        "items": {
+          "orders": "Aika umarnin abokan ciniki",
+          "stock": "Matsar da kaya tsakanin wurare",
+          "records": "Tara bayanan isar da kaya wuri ɗaya"
+        },
+        "note": "An shirya waɗannan kayan aikin kuma ba su da aiki."
+      },
+      "bulk": {
+        "title": "Neman farashi don manyan kaya",
+        "lead": "Hanyar da aka shirya don neman manyan kaya.",
+        "body": "Bayyana kayan kuma duba tayi daga masu sufuri. Farashi da ƙa'idoji suna buƙatar tabbatarwar mai kamfanin.",
+        "badge": "An shirya"
+      }
     },
     "operators": {
-      "title": "Masu sufuri",
-      "lead": "Maida kujerun da ba kowa da sararin kaya da ba kowa zuwa ƙarin kuɗi. Yi rajista don Shirin Abokin Tarayya na Farko."
+      "title": "Samu ƙarin kuɗi daga kowace tafiya.",
+      "lead": "Ana gina Pryvo don taimaka wa ƙwararrun masu sufuri su cika kujeru marasa ciki, su jigila kaya, da samun aikin kasuwanci a hanyoyin da suke bi. Yi rajista don shiga rukunin farko.",
+      "hero": {
+        "primaryCta": "Yi rajista a matsayin mai sufuri",
+        "secondaryCta": "Yadda tabbatarwa ke aiki"
+      },
+      "who": {
+        "title": "Wanda zai iya shiga",
+        "lead": "Muna shirin yin aiki da mutane da kamfanonin da ke motsa Najeriya kowace rana.",
+        "types": {
+          "busOperators": "Masu bas",
+          "shuttleVans": "Kamfanonin shuttle da van",
+          "keke": "Masu keke da ƙungiyoyinsu",
+          "taxi": "Masu taksi da ƙungiyoyinsu",
+          "dispatch": "Masu isar da kaya ta babur",
+          "truckOwners": "Masu manyan motoci",
+          "smallLogistics": "Ƙananan kamfanonin jigila"
+        },
+        "note": "Wannan shine jerin da aka shirya. Za a tabbatar da rukunin masu sufuri na ƙarshe kafin ƙaddamarwa."
+      },
+      "earn": {
+        "title": "Yadda ake samun kuɗi",
+        "lead": "Hanya uku na samun ƙari daga tafiyar da ka riga ka shirya yi.",
+        "ways": {
+          "seats": {
+            "title": "Cika kujeru marasa ciki",
+            "body": "Bayar da kujeru marasa ciki a tafiye-tafiyen da ka riga ka yi. Matafiya za su gan su kafin yin rajista."
+          },
+          "cargo": {
+            "title": "Jigila ƙananan kaya da manyan kaya",
+            "body": "Yi amfani da sararin kaya marasa ciki a hanyarka don ƙananan kaya da kayayyaki."
+          },
+          "business": {
+            "title": "Samun ayyukan kasuwanci da kamfanoni",
+            "body": "Karɓi ayyuka daga ƙungiyoyin da ke buƙatar sufuri da jigila na yau da kullum."
+          }
+        },
+        "plannedNote": "An shirya waɗannan hanyoyin samun kuɗi. Har yanzu ba su aiki ba."
+      },
+      "partners": {
+        "title": "Shirin Abokan Hulɗa na Farko",
+        "lead": "Muna la'akari da ƙungiyar farko da za ta taimaka wajen tsara hanyoyin farko.",
+        "benefits": {
+          "commission": {
+            "title": "Rage kwamiti",
+            "body": "Ana la'akari da rage kuɗin dandamali ga abokan hulɗa na farko."
+          },
+          "early": {
+            "title": "Farko samun sabbin fasali",
+            "body": "Gwada sabbin kayan aikin masu sufuri kafin su kai ga kowa."
+          },
+          "promotion": {
+            "title": "Tallaci kyauta a cikin app",
+            "body": "Nuna hanyoyinka ga masu amfani na gaba ba tare da kuɗi ba."
+          },
+          "badge": {
+            "title": "Alamar Abokin Hulɗa da Aka Tabbatar",
+            "body": "Nuna alamar tabbatarwa a bayyane a bayaninka."
+          }
+        },
+        "firstHundred": "Muna la'akari da wuri ga masu sufuri 100 na farko da suka yi rajista.",
+        "plannedNote": "Duk fa'ida da wuraren 100 na farko suna buƙatar tabbatarwar mai kamfanin kafin a yi alkawari."
+      },
+      "join": {
+        "title": "Yadda shiga ke aiki",
+        "lead": "An shirya matakai tara. Za mu tabbatar da jerin buƙatun na ƙarshe kafin ƙaddamarwa.",
+        "steps": {
+          "profile": {
+            "title": "Bayanan mutum",
+            "body": "Faɗa mana wanda ka ke da kuma yadda za a tuntube ka."
+          },
+          "driver": {
+            "title": "Tabbatar da direba",
+            "body": "Lasisin tuki, shaida, hoton kai tare da gwajin rayuwa da bincike na baya."
+          },
+          "vehicle": {
+            "title": "Bayanan abin hawa",
+            "body": "Ƙara abin hawan da za ka yi amfani da shi da hanyoyin da ka ke bi."
+          },
+          "documents": {
+            "title": "Takaddun abin hawa",
+            "body": "Rajistar abin hawa, lasisin abin hawa, takardar cancanta ta hanya, inshora, izinin tasi da sauran izinin da ya dace."
+          },
+          "inspection": {
+            "title": "Duban abin hawa",
+            "body": "Bincika cewa abin hawan yana da aminci kuma ya dace da aikin."
+          },
+          "payment": {
+            "title": "Bayanan biya",
+            "body": "Ƙara bayanan da ake buƙata don biyan masu sufuri. Har yanzu ba a tabbatar da lokaci ba."
+          },
+          "safety": {
+            "title": "Horon aminci da mutumin tuntuɓar gaggawa",
+            "body": "Yi ɗan gajeren horo kuma ƙara mutumin da za a tuntuɓa a lokacin gaggawa."
+          },
+          "agreement": {
+            "title": "Yarjejeniya da yarda",
+            "body": "Karanta kuma ka yarda da sharuɗɗan. Har yanzu ana jiran duba na shari'a."
+          },
+          "review": {
+            "title": "Duban ƙarshe na gudanarwa",
+            "body": "Ƙungiyarmu tana duba komai kafin amincewa."
+          }
+        },
+        "ready": {
+          "title": "Abin da ya kamata a shirya",
+          "items": {
+            "identity": "Takardar shaidar mutum mai inganci",
+            "licence": "Lasisin tuki mai inganci",
+            "vehicleDocs": "Rajistar abin hawanka da izininka",
+            "phone": "Waya da zai iya ɗaukar hoton kai a sarari",
+            "bank": "Bayanan biyan ku"
+          }
+        },
+        "finalNote": "Za a tabbatar da jerin buƙatun na ƙarshe kafin ƙaddamarwa.",
+        "statuses": {
+          "title": "Kalmomin matsayin da za ka gani",
+          "lead": "Kowane matsayi zai sami alama da rubutu, ba launi kaɗai ba.",
+          "verified": {
+            "title": "An tabbatar",
+            "body": "Duk binciken da ake buƙata an kammala shi kuma an amince da shi."
+          },
+          "pending": {
+            "title": "Yana jiran",
+            "body": "Har yanzu ana duba ɗaya daga cikin binciken."
+          },
+          "expiring": {
+            "title": "Yana ƙarewa",
+            "body": "Takarda za ta ƙare nan ba da daɗewa ba kuma tana buƙatar sabuntawa."
+          },
+          "expired": {
+            "title": "Ya ƙare",
+            "body": "Takarda ba ta da inganci kuma."
+          },
+          "rejected": {
+            "title": "An ƙi",
+            "body": "Bincike bai wuce ba kuma yana buƙatar kulawa."
+          },
+          "note": "Direba mai lasisin da ya ƙare ko wanda ba a tabbatar ba zai iya shiga aiki ba."
+        }
+      },
+      "dashboard": {
+        "title": "Dashboards na mai sufuri",
+        "lead": "Wuri da aka shirya don tara aikin yau da kullum. Samfurin da ke ƙasa yana nuna tsari ne kawai, babu lambobi ko bayanai na gaske.",
+        "labels": {
+          "earnings": "Bin diddigin kuɗin shiga",
+          "routes": "Aikin hanyoyi",
+          "bookings": "Tarihin rajistoci",
+          "reviews": "Ra'ayin fasinjoji",
+          "fuel": "Bayanan kuɗin mai"
+        },
+        "previewLabel": "Samfurin ado na dashboard na mai sufuri",
+        "plannedNote": "An shirya dashboard ɗin. Babu lambobi a cikin wannan samfurin."
+      },
+      "faq": {
+        "title": "Tambayoyin masu sufuri",
+        "lead": "Amsoshi masu sauƙi ga direbobi da masu sufuri kafin ƙaddamarwa.",
+        "items": {
+          "free": {
+            "question": "Shin shiga kyauta ne?",
+            "answer": "Har yanzu ba a tabbatar da kuɗin shiga ba. Mai kamfanin zai yanke shawara kafin ƙaddamarwa. Yi rajista kuma za mu sanar da sharuɗɗan ƙarshe."
+          },
+          "paid": {
+            "question": "Yaya za a biya ni?",
+            "answer": "Har yanzu ana yanke shawara game da lokaci da hanyar biya. Za mu sanar da su kafin kowa ya fara aiki."
+          },
+          "documents": {
+            "question": "Wadanne takardu ake buƙata?",
+            "answer": "Jerin da aka shirya ya haɗa da shaida, lasisin tuki, rajistar abin hawa, lasisin abin hawa, takardar cancanta ta hanya, inshora da izinin da ya dace. Za a tabbatar da jerin na ƙarshe kafin ƙaddamarwa."
+          },
+          "duration": {
+            "question": "Yaya tsawon lokacin tabbatarwa?",
+            "answer": "Ba za mu iya alƙawarin lokaci ba tukuna. Za mu bayyana matakai da lokacin da ake tsammani kafin ƙaddamarwa."
+          },
+          "list": {
+            "question": "Zan iya jera kujeru da sararin kaya?",
+            "answer": "E, an shirya hakan. Za ka iya bayar da kujeru da sararin kaya marasa ciki a hanyoyin da ka riga ka bi lokacin da dandamalin ya buɗe."
+          }
+        }
+      }
     },
     "businesses": {
-      "title": "Kasuwanci",
-      "lead": "Sufurin ma'aikata, taimakon jigilar kaya da jigilar kaya mai yawa ga ƙungiyoyi da kasuwanni."
+      "title": "Motsa kasuwancinka da kwarin gwiwa.",
+      "lead": "Ana shirin Pryvo for Business don kawo sufurin ma'aikata, jigilar kaya da bayanai a cikin asusu ɗaya. Yi magana da mu game da abin da ƙungiyarka ke buƙata.",
+      "hero": {
+        "primaryCta": "Yi magana da mu",
+        "secondaryCta": "Yadda yake aiki"
+      },
+      "sectors": {
+        "title": "Wanda yake da shi",
+        "lead": "Muna shirin tallafawa ƙungiyoyi a waɗannan sassan. Ba mu yin ikirarin abokan ciniki a nan.",
+        "items": {
+          "schools": "Makarantu",
+          "banks": "Bankuna",
+          "factories": "Masana'antu",
+          "hotels": "Otura",
+          "oilGas": "Kamfanonin mai da iskar gas",
+          "onlineSellers": "Masu siyarwa ta yanar gizo",
+          "smallBusinesses": "Ƙananan kasuwanci"
+        }
+      },
+      "transport": {
+        "title": "Sufurin kamfanoni da hanyoyi masu maimaitawa",
+        "lead": "Shirya tafiye-tafiye masu maimaitawa maimakon shirya kowanne daban.",
+        "items": {
+          "staff": "Tafiye-tafiyen ma'aikata",
+          "shuttle": "Hanyoyin motar jigila masu maimaitawa",
+          "events": "Tafiye-tafiyen kasuwanci da taruki"
+        },
+        "note": "An shirya waɗannan ayyukan."
+      },
+      "logistics": {
+        "title": "Taimakon jigila",
+        "lead": "Jigila kaya da takardu tare da mutane.",
+        "items": {
+          "parcels": "Isar da ƙananan kaya",
+          "stock": "Motsar kaya",
+          "cargo": "Manyan kaya"
+        }
+      },
+      "account": {
+        "title": "Asusu ɗaya ga ƙungiyarka",
+        "lead": "Kayan aikin da aka shirya don sauƙaƙa sarrafa tafiye-tafiyen kasuwanci.",
+        "items": {
+          "budget": "Kasafin jigila da aka shirya tukuna",
+          "invoicing": "Bayar da kwafin kuɗi",
+          "management": "Sarrafa asusu"
+        },
+        "note": "Bayar da kwafin kuɗi, kasafin kuɗi da sarrafa asusu an shirya su kuma suna buƙatar tabbatarwar mai kamfanin."
+      },
+      "records": {
+        "title": "Aminci da bayanai",
+        "lead": "Bayanan da aka shirya ga kowace motsi.",
+        "items": {
+          "receipts": "Tikitin dijital",
+          "trips": "Bayanan tafiya"
+        },
+        "note": "Tsarin bayanai da tsawon ajiyar su suna buƙatar duba mai kamfanin da na shari'a."
+      }
     },
     "howItWorks": {
       "title": "Yadda yake aiki",

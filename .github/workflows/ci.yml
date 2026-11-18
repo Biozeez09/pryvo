@@ -8,6 +8,10 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   checks:
     runs-on: ubuntu-latest
@@ -53,3 +57,39 @@ jobs:
 
       - name: Audit
         run: npm audit --audit-level=high
+
+  browser-checks:
+    name: Browser suites
+    needs: checks
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build static export
+        run: npm run build
+
+      # Only Chromium is needed. Install it here, not in the checks job.
+      - name: Install Playwright Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Accessibility smoke
+        run: npm run test:a11y-smoke
+
+      - name: Hero behaviour
+        run: npm run test:hero
+
+      - name: Interaction behaviour
+        run: npm run test:interaction
+
+      - name: Core page behaviour
+        run: npm run test:core-pages

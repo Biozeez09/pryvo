@@ -1,0 +1,120 @@
+import { expect, test, type Page } from "@playwright/test";
+
+test.setTimeout(120_000);
+
+const locales = ["en", "ha", "ar"] as const;
+const corePages = ["operators", "travel", "send-goods", "businesses"] as const;
+
+async function openPage(page: Page, locale: string, corePage: string) {
+  await page.goto(`/${locale}/${corePage}/`, { waitUntil: "load" });
+  await page.evaluate(() => document.fonts.ready);
+}
+
+test("each core page has one h1, a unique title and a unique description", async ({ page }) => {
+  const titles = new Set<string>();
+  const descriptions = new Set<string>();
+
+  for (const locale of locales) {
+    for (const corePage of corePages) {
+      await openPage(page, locale, corePage);
+
+      await expect(page.locator("h1")).toHaveCount(1);
+      const title = (await page.title()).trim();
+      const description = await page
+        .locator('meta[name="description"]')
+        .first()
+        .getAttribute("content");
+
+      expect(title.length, `${locale}/${corePage} needs a title`).toBeGreaterThan(0);
+      expect(description?.length ?? 0, `${locale}/${corePage} needs a description`).toBeGreaterThan(
+        0,
+      );
+      titles.add(`${locale}:${title}`);
+      descriptions.add(`${locale}:${description}`);
+    }
+  }
+
+  expect(titles.size).toBe(locales.length * corePages.length);
+  expect(descriptions.size).toBe(locales.length * corePages.length);
+});
+
+test("breadcrumb links return to the home page in every locale", async ({ page }) => {
+  for (const locale of locales) {
+    await openPage(page, locale, "operators");
+
+    const breadcrumb = page.locator("nav").filter({ has: page.locator("ol") }).first();
+    await expect(breadcrumb).toBeVisible();
+    const home = breadcrumb.getByRole("link").first();
+    await expect(home).toHaveAttribute("href", `/${locale}/`);
+    await home.click();
+    await expect(page).toHaveURL(new RegExp(`/${locale}/$`));
+  }
+});
+
+test("in page anchors and internal links resolve without 404s", async ({ page, request }) => {
+  const checked = new Set<string>();
+
+  for (const locale of locales) {
+    for (const corePage of corePages) {
+      await openPage(page, locale, corePage);
+
+      const anchors = await page.locator('a[href^="#"]').evaluateAll((nodes) =>
+        nodes.map((node) => node.getAttribute("href") ?? ""),
+      );
+      for (const anchor of anchors) {
+        if (anchor.length < 2) continue;
+        const id = anchor.slice(1);
+        await expect(
+          page.locator(`[id="${id}"]`),
+          `${locale}/${corePage} anchor ${anchor} must exist`,
+        ).toHaveCount(1);
+      }
+
+      const links = await page.locator('a[href^="/"]').evaluateAll((nodes) =>
+        nodes.map((node) => node.getAttribute("href") ?? ""),
+      );
+      for (const link of links) {
+        const clean = link.split("#")[0] || "/";
+        if (checked.has(clean)) continue;
+        checked.add(clean);
+        const response = await request.get(clean);
+        expect(response.status(), `${clean} must not 404`).toBe(200);
+      }
+    }
+  }
+});
+
+test("operator FAQ opens with mouse and keyboard", async ({ page }) => {
+  await openPage(page, "en", "operators");
+
+  const button = page.getByRole("button", { name: "Is it free to join?" });
+  await expect(button).toHaveAttribute("aria-expanded", "false");
+  await button.click();
+  await expect(button).toHaveAttribute("aria-expanded", "true");
+  await button.click();
+  await expect(button).toHaveAttribute("aria-expanded", "false");
+
+  await button.focus();
+  await page.keyboard.press("Enter");
+  await expect(button).toHaveAttribute("aria-expanded", "true");
+  await page.keyboard.press("Space");
+  await expect(button).toHaveAttribute("aria-expanded", "false");
+});
+
+test("prelaunch build emits noindex and blocks indexing in robots and sitemap", async ({
+  page,
+  request,
+}) => {
+  for (const locale of locales) {
+    for (const corePage of corePages) {
+      await openPage(page, locale, corePage);
+      const robots = await page.locator('meta[name="robots"]').first().getAttribute("content");
+      expect(robots, `${locale}/${corePage} must be noindex`).toContain("noindex");
+    }
+  }
+
+  const robotsTxt = await (await request.get("/robots.txt")).text();
+  expect(robotsTxt).toContain("Disallow: /");
+  const sitemap = await (await request.get("/sitemap.xml")).text();
+  expect(sitemap.trim()).not.toContain("<url>");
+});

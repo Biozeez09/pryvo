@@ -27,6 +27,7 @@
 - [ ] Claude Code security review passed or owner reviewed the failure
 - [ ] gitleaks secret scan passed
 - [ ] `npm audit --audit-level=high`
+- [ ] No paid tool or service added, or it is recorded in TOOLING_COSTS.md with my approval
 
 ## Locked rules
 

@@ -6,8 +6,11 @@ import { describe, expect, it } from "vitest";
 const root = process.cwd();
 const messages = JSON.parse(readFileSync(path.join(root, "messages", "en.json"), "utf8")) as {
   home: Record<string, unknown>;
+  pages: Record<string, Record<string, unknown>>;
 };
 const register = readFileSync(path.join(root, "docs", "CLAIMS_REGISTER.md"), "utf8");
+
+const corePages = ["operators", "travel", "sendGoods", "businesses"];
 
 function flatten(value: Record<string, unknown>, prefix = "", output: string[] = []) {
   for (const [key, item] of Object.entries(value)) {
@@ -21,10 +24,21 @@ function flatten(value: Record<string, unknown>, prefix = "", output: string[] =
   return output;
 }
 
-describe("home claims register", () => {
+function rowFor(key: string): string | undefined {
+  return register.split("\n").find((line) => line.includes(`\`${key}\``));
+}
+
+describe("public claims register", () => {
   it("registers every public home claim", () => {
-    const homeKeys = flatten(messages.home, "home");
-    const missing = homeKeys.filter((key) => !register.includes(`\`${key}\``));
+    const missing = flatten(messages.home, "home").filter((key) => !register.includes(`\`${key}\``));
+
+    expect(missing).toEqual([]);
+  });
+
+  it("registers every claim on the four core pages", () => {
+    const missing = corePages
+      .flatMap((page) => flatten(messages.pages[page] ?? {}, `pages.${page}`))
+      .filter((key) => !register.includes(`\`${key}\``));
 
     expect(missing).toEqual([]);
   });
@@ -37,14 +51,21 @@ describe("home claims register", () => {
       "home.faq.items.verification.answer",
       "home.faq.items.business.answer",
       "home.faq.items.join.answer",
+      "home.faq.items.fee.answer",
       "home.operators.planned",
       "home.operators.steps.verify.body",
+      "pages.operators.partners.firstHundred",
+      "pages.operators.earn.plannedNote",
+      "pages.operators.join.finalNote",
+      "pages.operators.join.statuses.note",
+      "pages.travel.pay.walletBody",
+      "pages.sendGoods.bulk.body",
+      "pages.businesses.account.note",
+      "pages.businesses.records.note",
     ];
 
     for (const key of required) {
-      const row = register
-        .split("\n")
-        .find((line) => line.includes(`\`${key}\``));
+      const row = rowFor(key);
 
       expect(row, `${key} must be in the claims register`).toBeDefined();
       expect(

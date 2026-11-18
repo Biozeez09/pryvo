@@ -7,9 +7,13 @@ import { Section } from "@/components/ui/section";
 import { SectionHeading } from "@/components/ui/section-heading";
 
 const faqKeys = [
+  "what",
+  "live",
+  "languages",
   "launch",
   "where",
   "cost",
+  "fee",
   "payments",
   "verification",
   "tracking",

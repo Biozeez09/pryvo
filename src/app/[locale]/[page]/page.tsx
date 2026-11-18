@@ -2,10 +2,15 @@ import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 
+import { BusinessesPage } from "@/components/pages/businesses-page";
+import { OperatorsPage } from "@/components/pages/operators-page";
 import { PlaceholderPage } from "@/components/pages/placeholder-page";
+import { SendGoodsPage } from "@/components/pages/send-goods-page";
+import { TravelPage } from "@/components/pages/travel-page";
 import { isLocale, openGraphLocales } from "@/config/locales";
 import { contentPages } from "@/config/nav";
 import { routing } from "@/i18n/routing";
+import { indexingRobots } from "@/lib/indexing";
 import { canonicalPath, languageAlternates } from "@/lib/metadata";
 
 type ContentPageProps = {
@@ -55,10 +60,7 @@ export async function generateMetadata({ params }: ContentPageProps): Promise<Me
       title,
       description,
     },
-    robots: {
-      index: false,
-      follow: true,
-    },
+    robots: indexingRobots,
   };
 }
 
@@ -77,5 +79,16 @@ export default async function ContentPage({ params }: ContentPageProps) {
 
   setRequestLocale(locale);
 
-  return <PlaceholderPage titleKey={entry.key} />;
+  switch (page) {
+    case "operators":
+      return <OperatorsPage />;
+    case "travel":
+      return <TravelPage />;
+    case "send-goods":
+      return <SendGoodsPage />;
+    case "businesses":
+      return <BusinessesPage />;
+    default:
+      return <PlaceholderPage titleKey={entry.key} />;
+  }
 }

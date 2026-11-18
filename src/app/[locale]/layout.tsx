@@ -15,6 +15,7 @@ import { isLocale, localeDirections, openGraphLocales } from "@/config/locales";
 import { media } from "@/config/media";
 import { hasValue, siteConfig } from "@/config/site";
 import { routing } from "@/i18n/routing";
+import { indexingRobots } from "@/lib/indexing";
 import { languageAlternates, safeJsonLd } from "@/lib/metadata";
 
 type LocaleLayoutProps = {
@@ -80,10 +81,7 @@ export async function generateMetadata({ params }: LocaleLayoutProps): Promise<M
       title,
       description,
     },
-    robots: {
-      index: true,
-      follow: true,
-    },
+    robots: indexingRobots,
     manifest: "/site.webmanifest",
     icons: {
       icon: [
