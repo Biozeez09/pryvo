@@ -178,9 +178,13 @@ export default async function LocaleLayout({ children, params }: LocaleLayoutPro
             <Footer />
           </NextIntlClientProvider>
         </ThemeProvider>
+        {/* safeJsonLd escapes "<" so this JSON cannot close the script tag. */}
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: safeJsonLd(organization) }}
+          dangerouslySetInnerHTML={{
+            // nosemgrep: typescript.react.security.audit.react-dangerouslysetinnerhtml.react-dangerouslysetinnerhtml
+            __html: safeJsonLd(organization),
+          }}
         />
         <noscript>
           <style>{`.reveal{opacity:1 !important;transform:none !important;}`}</style>
