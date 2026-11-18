@@ -238,8 +238,8 @@ test.describe("FAQ disclosure", () => {
     const faq = page.locator("#faq");
     await faq.scrollIntoViewIfNeeded();
 
-    const first = faq.getByRole("button", { name: "When will Pryvo launch?" });
-    const second = faq.getByRole("button", { name: "Where will Pryvo operate first?" });
+    const first = faq.getByRole("button", { name: "What is Pryvo?" });
+    const second = faq.getByRole("button", { name: "Is Pryvo live yet?" });
     const firstPanelId = await first.getAttribute("aria-controls");
 
     expect(firstPanelId).toBeTruthy();
@@ -249,7 +249,7 @@ test.describe("FAQ disclosure", () => {
     await first.click();
     await expect(first).toHaveAttribute("aria-expanded", "true");
     await expect(page.locator(`#${firstPanelId}`)).toHaveAttribute("aria-hidden", "false");
-    await expect(page.locator(`#${firstPanelId}`)).toContainText("We have not set a public launch date");
+    await expect(page.locator(`#${firstPanelId}`)).toContainText("trusted digital bridge");
 
     await first.click();
     await expect(first).toHaveAttribute("aria-expanded", "false");

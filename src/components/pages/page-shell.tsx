@@ -2,18 +2,25 @@ import { ArrowRight, ChevronRight } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import type { ReactNode } from "react";
 
-import { Button } from "@/components/ui/button";
+import { Button, type ButtonVariant } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
 import { RouteLine, RouteNode } from "@/components/ui/route";
 import { Link } from "@/i18n/navigation";
+
+export type PageHeroAction = {
+  label: string;
+  href: string;
+  variant: ButtonVariant;
+};
 
 type PageShellProps = {
   title: string;
   intro: string;
   children: ReactNode;
+  heroActions?: readonly PageHeroAction[];
 };
 
-export async function PageShell({ title, intro, children }: PageShellProps) {
+export async function PageShell({ title, intro, children, heroActions }: PageShellProps) {
   const t = await getTranslations("pageShell");
   const tCommon = await getTranslations("common");
 
@@ -48,6 +55,16 @@ export async function PageShell({ title, intro, children }: PageShellProps) {
             {title}
           </h1>
           <p className="type-lead text-on-dark/85 measure mt-4">{intro}</p>
+
+          {heroActions ? (
+            <div className="mt-7 flex flex-col gap-3 sm:flex-row">
+              {heroActions.map((action) => (
+                <Button key={action.href} href={action.href} variant={action.variant} size="lg">
+                  {action.label}
+                </Button>
+              ))}
+            </div>
+          ) : null}
 
           <div
             aria-hidden="true"

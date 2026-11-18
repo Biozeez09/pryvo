@@ -27,7 +27,14 @@ function describeViolations(violations: AxeViolation[]) {
     .join("\n\n");
 }
 
-async function preparePage(page: Page, locale: string, theme: string, width: number, height: number) {
+async function preparePage(
+  page: Page,
+  locale: string,
+  theme: string,
+  width: number,
+  height: number,
+  path = "/",
+) {
   await page.addInitScript(
     ({ nextTheme, nextLocale }) => {
       try {
@@ -42,7 +49,7 @@ async function preparePage(page: Page, locale: string, theme: string, width: num
 
   await page.setViewportSize({ width, height });
   await page.emulateMedia({ colorScheme: theme as "light" | "dark", reducedMotion: "reduce" });
-  await page.goto(`/${locale}/`, { waitUntil: "load" });
+  await page.goto(`/${locale}${path}`, { waitUntil: "load" });
   await page.waitForFunction(
     (expected) => document.documentElement.classList.contains(expected),
     theme,
@@ -113,6 +120,34 @@ for (const locale of locales) {
             : "";
 
         expect(results.violations, message).toEqual([]);
+      });
+    }
+  }
+}
+
+const corePages = ["operators", "travel", "send-goods", "businesses"] as const;
+
+for (const locale of locales) {
+  for (const theme of themes) {
+    for (const viewport of viewports) {
+      test(`stage 3a core pages pass axe WCAG AA: ${locale}, ${theme}, ${viewport.name}`, async ({
+        page,
+      }) => {
+        for (const corePage of corePages) {
+          await preparePage(page, locale, theme, viewport.width, viewport.height, `/${corePage}/`);
+          await expect(page.locator("h1")).toHaveCount(1);
+
+          const results = await new AxeBuilder({ page })
+            .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
+            .analyze();
+
+          const message =
+            results.violations.length > 0
+              ? `Accessibility violations for ${corePage} ${locale} ${theme} ${viewport.name}:\n\n${describeViolations(results.violations)}`
+              : "";
+
+          expect(results.violations, message).toEqual([]);
+        }
       });
     }
   }

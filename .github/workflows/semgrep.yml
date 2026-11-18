@@ -1,0 +1,49 @@
+name: Semgrep
+
+on:
+  pull_request:
+  push:
+    branches: ["main"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: semgrep-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  scan:
+    name: Free Semgrep OSS rulesets
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+
+      - name: Validate registry ruleset names
+        run: |
+          set -euo pipefail
+          for ruleset in security-audit owasp-top-ten javascript typescript react nextjs; do
+            docker run --rm \
+              -v "${{ github.workspace }}:/src" \
+              -w /src \
+              semgrep/semgrep:1.145.0 \
+              semgrep --validate --config "p/${ruleset}"
+          done
+
+      - name: Scan repository
+        run: |
+          set -euo pipefail
+          docker run --rm \
+            -v "${{ github.workspace }}:/src" \
+            -w /src \
+            semgrep/semgrep:1.145.0 \
+            semgrep scan \
+            --metrics=off \
+            --error \
+            --config p/security-audit \
+            --config p/owasp-top-ten \
+            --config p/javascript \
+            --config p/typescript \
+            --config p/react \
+            --config p/nextjs

@@ -6,9 +6,10 @@ The site is a static Next.js export. It is designed for Apache shared hosting wi
 
 1. Set `NEXT_PUBLIC_SITE_URL` to the live URL, including the scheme and without a trailing slash. Example: `https://www.pryvo.com`.
 2. Set `NEXT_PUBLIC_USE_MOCK_API=true` until the backend is ready.
-3. Confirm the domain DNS points to the hosting account.
-4. Confirm AutoSSL or the purchased SSL certificate is active.
-5. Confirm the Apache modules `mod_rewrite`, `mod_headers`, `mod_deflate`, `mod_mime` and, where available, `mod_brotli` are enabled.
+3. Keep `NEXT_PUBLIC_ALLOW_INDEXING=false` for every pre-launch build. It defaults to false when unset. With false, every page emits `noindex`, `robots.txt` disallows all paths and `sitemap.xml` is empty. Set it to `true` only at public launch, after the owner approves the copy, legal review and final media.
+4. Confirm the domain DNS points to the hosting account.
+5. Confirm AutoSSL or the purchased SSL certificate is active.
+6. Confirm the Apache modules `mod_rewrite`, `mod_headers`, `mod_deflate`, `mod_mime` and, where available, `mod_brotli` are enabled.
 
 ## 2. Build
 

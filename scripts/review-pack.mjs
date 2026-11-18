@@ -296,6 +296,8 @@ function copyKeyFiles() {
     "playwright.a11y.config.ts",
     "playwright.hero.config.ts",
     "playwright.interaction.config.ts",
+    "playwright.core.config.ts",
+    "lighthouserc.json",
     "e2e",
     "vitest.config.mts",
     ".prettierrc.json",
@@ -346,6 +348,11 @@ function copyKeyFiles() {
     "docs/MEDIA_TODO.md",
     "docs/TRANSLATION_REVIEW.md",
     "docs/CLAIMS_REGISTER.md",
+    "docs/TOOLING_COSTS.md",
+    "docs/OWNER_DECISIONS.md",
+    "docs/MODERN_JS_REPORT.md",
+    "docs/LIGHTHOUSE_REPORT.md",
+    "docs/reviews",
     "docs/decisions",
     "docs/hero-contrast.json",
     "docs/logo-previews.html",
@@ -717,6 +724,7 @@ async function captureScreenshots(server, stage) {
     beforeShot,
     fullPage = false,
     skipFinal = false,
+    path = "/",
   }) {
     const context = await browser.newContext({
       viewport: { width, height },
@@ -739,7 +747,7 @@ async function captureScreenshots(server, stage) {
     );
 
     const page = await context.newPage();
-    await page.goto(`${baseUrl}/${locale}/`, { waitUntil: "load" });
+    await page.goto(`${baseUrl}/${locale}${path}`, { waitUntil: "load" });
     await page.evaluate(() => document.fonts.ready);
     await page.waitForTimeout(300);
 
@@ -776,6 +784,41 @@ async function captureScreenshots(server, stage) {
           fullPage: true,
         });
       }
+    }
+  }
+
+  if (stage >= 3) {
+    const corePageSlugs = ["operators", "travel", "send-goods", "businesses"];
+    for (const locale of ["en", "ar"]) {
+      for (const theme of themes) {
+        for (const preset of presets) {
+          for (const corePage of corePageSlugs) {
+            log(`Screenshot ${corePage} ${locale} ${theme} ${preset.label} full page`);
+            await capture({
+              locale,
+              theme,
+              width: preset.width,
+              height: preset.height,
+              path: `/${corePage}/`,
+              name: `${corePage}-${locale}-${theme}-${preset.label}-full`,
+              fullPage: true,
+            });
+          }
+        }
+      }
+    }
+
+    for (const corePage of corePageSlugs) {
+      log(`Screenshot ${corePage} ha light desktop full page`);
+      await capture({
+        locale: "ha",
+        theme: "light",
+        width: 1440,
+        height: 900,
+        path: `/${corePage}/`,
+        name: `${corePage}-ha-light-desktop-full`,
+        fullPage: true,
+      });
     }
   }
 
@@ -1133,9 +1176,11 @@ async function main() {
   results.push(runCheck("check-dashes", ["run", "check:dashes"]));
   results.push(runCheck("check-rules", ["run", "check:rules"]));
   results.push(runCheck("check-contrast", ["run", "check:contrast"]));
+  results.push(runCheck("check-claims", ["run", "check:claims"]));
+  results.push(runCheck("scan-secrets", ["run", "scan:secrets"]));
   const buildResult = runCheck("build", ["run", "build"]);
   results.push(buildResult);
-  results.push(runCheck("npm-audit", ["audit", "--audit-level=high", "--no-color"]));
+  results.push(runCheck("npm-audit", ["run", "check:audit"]));
 
   const buildPassed = buildResult.status === 0 && fs.existsSync(outDir);
   writeBundleSummary(buildPassed);
@@ -1179,6 +1224,11 @@ async function main() {
     );
     results.push(
       await runCheckAsync("interaction", ["run", "test:interaction"], {
+        PLAYWRIGHT_BASE_URL: `http://127.0.0.1:${port}`,
+      }),
+    );
+    results.push(
+      await runCheckAsync("core-pages", ["run", "test:core-pages"], {
         PLAYWRIGHT_BASE_URL: `http://127.0.0.1:${port}`,
       }),
     );

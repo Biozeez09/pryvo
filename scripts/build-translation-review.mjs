@@ -52,6 +52,8 @@ function focusFor(key) {
   if (key.startsWith("pageShell."))
     return "Inner page shell copy. Must not imply the feature is live.";
   if (key.startsWith("footer.")) return "Footer wording. Check legal and contact accuracy.";
+  if (/^pages\.(operators|travel|sendGoods|businesses)\./.test(key))
+    return "Stage 3A core page copy. Native review needed. Keep Planned and Needs owner decision wording. No prices, dates, partner names, testimonials or live claims.";
   if (key.startsWith("pages.")) return "Page heading and lead. Must not imply the feature is live.";
   if (key.startsWith("notFound.")) return "Error and recovery wording. Keep it calm and plain.";
   if (key.startsWith("placeholder.")) return "Pre-launch notice. Must not promise a launch date.";
@@ -95,8 +97,14 @@ const lines = [
   "- Section 8 business: invoicing and dedicated account management are planned only. The Arabic and Hausa drafts must not use wording that suggests these features exist.",
   "- Section 9 languages: the English, Hausa and Arabic sample headlines are drafts. Native reviewers must check all three samples and the direction labels. The Arabic sample uses the Arabic script inside a left to right page, and the Arabic card itself must render right to left.",
   "- Section 10 app: the phone outlines are decorative. No copy may imply that an app can be downloaded or that a store listing exists.",
-  "- Section 11 FAQ: all eight answers are pre-launch statements. The launch date, first city, fares, commission, payment methods, verification steps, invoicing and founding partner benefits are not confirmed. The owner and a native reviewer must check every answer.",
+  "- Section 11 FAQ: all twelve answers are pre-launch statements. The launch date, first city, fares, commission, payment methods, verification steps, invoicing, languages and founding partner benefits are not confirmed. The owner and a native reviewer must check every answer.",
   "- Section 12 call to action: no launch date or booking promise may be added.",
+  "- Stage 3A operator types: `home.operators.types.*` and `pages.operators.who.types.*` now use the approved list: bus operators, shuttle and van companies, keke riders and associations, taxi drivers and unions, dispatch riders, truck owners and small logistics businesses. Check the Hausa and Arabic terms with a native reviewer.",
+  "- Stage 3A verification: the nine steps, document list and five status labels in `pages.operators.join.*` are drafts. The owner must confirm them and legal must review the agreement and consent wording.",
+  "- Stage 3A founding partners: reduced commission, early access, free promotion, Verified Partner badge and first 100 places are Needs owner decision. Do not promote them as benefits until confirmed.",
+  "- Stage 3A comparison skeleton: `pages.travel.compare.*` has labelled bars and no prices or numbers. Native reviewers must confirm the caption says prices appear at launch.",
+  "- Stage 3A media slots: `pages.*` image slots use translated alt text that describes only the visible placeholder surface. Native reviewers must recheck alt text if real photos replace the gradients.",
+  "- Stage 3A Arabic layout: route timelines, comparison bars and status lists must mirror in RTL. Logical properties and the `rtl-flip` helper are used, but a native reviewer must check the rendered result.",
   "",
   `## Every key (${rows.length} keys)`,
   "",

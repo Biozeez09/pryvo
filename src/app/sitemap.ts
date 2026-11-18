@@ -3,10 +3,15 @@ import type { MetadataRoute } from "next";
 import { locales } from "@/config/locales";
 import { sitemapRoutes } from "@/config/nav";
 import { siteConfig } from "@/config/site";
+import { allowIndexing } from "@/lib/indexing";
 
 export const dynamic = "force-static";
 
 export default function sitemap(): MetadataRoute.Sitemap {
+  if (!allowIndexing) {
+    return [];
+  }
+
   const buildDate = new Date();
 
   return sitemapRoutes.flatMap((route) => {

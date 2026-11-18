@@ -1,7 +1,11 @@
 name: Security review
 
+# This workflow needs paid API credits and the repository secret CLAUDE_API_KEY.
+# Under docs/decisions/0007-rule-11-deferred.md it is manual only until the
+# owner approves the spend. Free scanners run on every pull request instead.
+
 on:
-  pull_request:
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -12,14 +16,13 @@ jobs:
     name: Claude Code security review
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout pull request head
-        uses: actions/checkout@v4
+      - name: Checkout repository
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
-          ref: ${{ github.event.pull_request.head.sha || github.sha }}
           fetch-depth: 2
 
       - name: Run security review
-        uses: anthropics/claude-code-security-review@main
+        uses: anthropics/claude-code-security-review@0c6a49f1fa56a1d472575da86a94dbc1edb78eda # main on 2026-11-18
         with:
           comment-pr: true
           claude-api-key: ${{ secrets.CLAUDE_API_KEY }}

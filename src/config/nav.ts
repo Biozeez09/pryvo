@@ -76,6 +76,6 @@ export const footerGroups: readonly { titleKey: string; links: readonly NavItem[
   },
 ] as const;
 
-// Stage 1 ships the home page only, and every inner page is a noindex stub.
-// Add a route here once its real page is ready to be indexed in Stage 3.
-export const sitemapRoutes = [""] as const;
+// The sitemap is emitted only when NEXT_PUBLIC_ALLOW_INDEXING is true.
+// Keep this list in step with the public routes that exist at launch.
+export const sitemapRoutes: readonly string[] = ["", ...contentPages.map((page) => page.slug)];

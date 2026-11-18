@@ -15,6 +15,7 @@ import { isLocale, localeDirections, openGraphLocales } from "@/config/locales";
 import { media } from "@/config/media";
 import { hasValue, siteConfig } from "@/config/site";
 import { routing } from "@/i18n/routing";
+import { indexingRobots } from "@/lib/indexing";
 import { languageAlternates, safeJsonLd } from "@/lib/metadata";
 
 type LocaleLayoutProps = {
@@ -80,10 +81,7 @@ export async function generateMetadata({ params }: LocaleLayoutProps): Promise<M
       title,
       description,
     },
-    robots: {
-      index: true,
-      follow: true,
-    },
+    robots: indexingRobots,
     manifest: "/site.webmanifest",
     icons: {
       icon: [
@@ -180,9 +178,13 @@ export default async function LocaleLayout({ children, params }: LocaleLayoutPro
             <Footer />
           </NextIntlClientProvider>
         </ThemeProvider>
+        {/* safeJsonLd escapes "<" so this JSON cannot close the script tag. */}
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: safeJsonLd(organization) }}
+          dangerouslySetInnerHTML={{
+            // nosemgrep: typescript.react.security.audit.react-dangerouslysetinnerhtml.react-dangerouslysetinnerhtml
+            __html: safeJsonLd(organization),
+          }}
         />
         <noscript>
           <style>{`.reveal{opacity:1 !important;transform:none !important;}`}</style>

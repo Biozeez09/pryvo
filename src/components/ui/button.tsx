@@ -4,7 +4,13 @@ import type { ComponentPropsWithoutRef, ReactNode } from "react";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/cn";
 
-type ButtonVariant = "primary" | "accent" | "outline" | "text" | "inverse" | "inverseOutline";
+export type ButtonVariant =
+  | "primary"
+  | "accent"
+  | "outline"
+  | "text"
+  | "inverse"
+  | "inverseOutline";
 
 type ButtonSize = "md" | "lg";
 

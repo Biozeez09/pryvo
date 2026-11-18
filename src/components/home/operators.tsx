@@ -10,7 +10,15 @@ import { Section } from "@/components/ui/section";
 import { SectionHeading } from "@/components/ui/section-heading";
 
 const benefitIcons = [Wallet, CheckCheck, LayoutDashboard] as const;
-const operatorTypes = ["drivers", "couriers", "haulage", "fleet"] as const;
+const operatorTypes = [
+  "busOperators",
+  "shuttleVans",
+  "keke",
+  "taxi",
+  "dispatch",
+  "truckOwners",
+  "smallLogistics",
+] as const;
 const stepKeys = ["register", "verify", "start"] as const;
 
 export async function HomeOperators() {

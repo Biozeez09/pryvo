@@ -1,8 +1,8 @@
 # Claims register
 
-This register lists every public claim in the hero, home sections and film. It is generated from `messages/en.json` by `npm run docs:claims-register`.
+This register lists every public claim in the hero, home sections, film and the four Stage 3A core pages. It is generated from `messages/en.json` by `npm run docs:claims-register`.
 
-`npm run check:claims` and `src/lib/home-claims.test.ts` fail when a home claim is missing. When copy changes, update the message catalogue, regenerate this file and review the status.
+`npm run check:claims` and `src/lib/home-claims.test.ts` fail when a registered claim is missing. When copy changes, update the message catalogue, regenerate this file, then run `npm run docs:owner-decisions` and `npm run docs:translation-review`.
 
 ## Status meanings
 
@@ -11,7 +11,7 @@ This register lists every public claim in the hero, home sections and film. It i
 - Needs owner decision: a fee, commission, payout, verification step, launch location, invoice feature or founding partner benefit that the owner has not confirmed.
 - Draft translation: the English source is registered, but the Hausa or Arabic copy still needs native review.
 
-## Stage 2B owner decisions
+## Owner decision topics
 
 - Launch city, corridor and sequence.
 - Fare, fee, commission and payout model.
@@ -22,14 +22,16 @@ This register lists every public claim in the hero, home sections and film. It i
 - Hero and advert media licence, source URL, contributor and model release.
 - Legal review of privacy, terms and marketplace obligations.
 
+The grouped worksheet with empty decision and date columns is `docs/OWNER_DECISIONS.md`.
+
 ## Summary
 
-- Published: 37
-- Planned: 124
-- Needs owner decision: 23
+- Published: 61
+- Planned: 290
+- Needs owner decision: 72
 - Draft translation: 3
 
-Generated on 2026-11-16.
+Generated on 2026-11-17.
 
 | Key | English copy | Status | Note |
 | --- | --- | --- | --- |
@@ -138,10 +140,13 @@ Generated on 2026-11-16.
 | `home.operators.dashboard.bookings` | Bookings | Planned | Describes a product feature that is not live yet. |
 | `home.operators.dashboard.reviews` | Ratings | Planned | Describes a product feature that is not live yet. |
 | `home.operators.typesTitle` | Operator types we plan to support | Planned | Describes a product feature that is not live yet. |
-| `home.operators.types.drivers` | Bus, car and shuttle drivers | Planned | Describes a product feature that is not live yet. |
-| `home.operators.types.couriers` | Parcel and dispatch riders | Planned | Describes a product feature that is not live yet. |
-| `home.operators.types.haulage` | Truck and haulage owners | Planned | Describes a product feature that is not live yet. |
-| `home.operators.types.fleet` | Small fleet operators | Planned | Describes a product feature that is not live yet. |
+| `home.operators.types.busOperators` | Bus operators | Planned | Describes a product feature that is not live yet. |
+| `home.operators.types.shuttleVans` | Shuttle and van companies | Planned | Describes a product feature that is not live yet. |
+| `home.operators.types.keke` | Keke riders and associations | Planned | Describes a product feature that is not live yet. |
+| `home.operators.types.taxi` | Taxi drivers and unions | Planned | Describes a product feature that is not live yet. |
+| `home.operators.types.dispatch` | Dispatch riders | Planned | Describes a product feature that is not live yet. |
+| `home.operators.types.truckOwners` | Truck owners | Planned | Describes a product feature that is not live yet. |
+| `home.operators.types.smallLogistics` | Small logistics businesses | Planned | Describes a product feature that is not live yet. |
 | `home.operators.planned` | Commission, payout timing and founding partner benefits still need owner confirmation. | Needs owner decision | Commission, payout timing and founding partner benefits need owner approval. |
 | `home.operators.primaryCta` | Pre-register as an operator | Planned | Describes a product feature that is not live yet. |
 | `home.operators.secondaryCta` | See how safety works | Planned | Describes a product feature that is not live yet. |
@@ -186,13 +191,13 @@ Generated on 2026-11-16.
 | `home.faq.lead` | Straight answers about where Pryvo is today. | Published | Visible on the pre-launch site today. |
 | `home.faq.items.launch.question` | When will Pryvo launch? | Published | Visible on the pre-launch site today. |
 | `home.faq.items.launch.answer` | We have not set a public launch date. Join the waitlist and we will tell you when booking opens. | Published | Visible on the pre-launch site today. |
-| `home.faq.items.where.question` | Where will Pryvo operate first? | Needs owner decision | First city and corridor are not confirmed. |
+| `home.faq.items.where.question` | Where will Pryvo launch first? | Needs owner decision | First city and corridor are not confirmed. |
 | `home.faq.items.where.answer` | The first city and corridor have not been confirmed. We will publish them when the decision is final. | Needs owner decision | First city and corridor are not confirmed. |
 | `home.faq.items.cost.question` | How much will a trip or delivery cost? | Needs owner decision | Fares, fees and commission are not final. |
 | `home.faq.items.cost.answer` | Fares, fees and commission are not final. You will see the price before you confirm anything. | Needs owner decision | Fares, fees and commission are not final. |
 | `home.faq.items.payments.question` | How will payments work? | Needs owner decision | Payment methods, receipts and refunds are not final. |
 | `home.faq.items.payments.answer` | Payments are being planned. We will explain the available methods, receipts and refund rules before launch. | Needs owner decision | Payment methods, receipts and refunds are not final. |
-| `home.faq.items.verification.question` | How are operators checked? | Needs owner decision | Verification evidence and steps need owner approval. |
+| `home.faq.items.verification.question` | How are operators verified? | Needs owner decision | Verification evidence and steps need owner approval. |
 | `home.faq.items.verification.answer` | We plan to check identity, documents and vehicle details before approval. The final steps still need owner confirmation. | Needs owner decision | Verification evidence and steps need owner approval. |
 | `home.faq.items.tracking.question` | Can I track a trip or parcel? | Planned | Describes a product feature that is not live yet. |
 | `home.faq.items.tracking.answer` | Trip and parcel tracking is planned. Sharing a journey with someone you trust is also planned. | Planned | Describes a product feature that is not live yet. |
@@ -200,6 +205,14 @@ Generated on 2026-11-16.
 | `home.faq.items.business.answer` | Invoicing and dedicated account management are planned for business accounts. The details are not final. | Needs owner decision | Invoicing and account management scope need owner approval. |
 | `home.faq.items.join.question` | How do I join as an operator? | Needs owner decision | Commission, payout timing and founding partner benefits need owner approval. |
 | `home.faq.items.join.answer` | Use the operator pre-registration page to register interest. Commission, payout timing and founding partner benefits still need owner confirmation. | Needs owner decision | Commission, payout timing and founding partner benefits need owner approval. |
+| `home.faq.items.what.question` | What is Pryvo? | Published | Visible on the pre-launch site today. |
+| `home.faq.items.what.answer` | Pryvo is being built as a trusted digital bridge between people who need to move something and the verified operators who can move it. We are not a transport company. | Published | Visible on the pre-launch site today. |
+| `home.faq.items.live.question` | Is Pryvo live yet? | Published | Visible on the pre-launch site today. |
+| `home.faq.items.live.answer` | No. Pryvo is preparing to launch. Booking, tracking and payments are not live. Join the waitlist for updates. | Published | Visible on the pre-launch site today. |
+| `home.faq.items.languages.question` | Which languages are supported? | Published | Visible on the pre-launch site today. |
+| `home.faq.items.languages.answer` | The website is being built in English, Hausa and Arabic. Arabic pages use a right to left layout. Hausa and Arabic copy is still in draft review. | Published | Visible on the pre-launch site today. |
+| `home.faq.items.fee.question` | Is there a fee for operators? | Needs owner decision | Fee and commission model need owner approval. |
+| `home.faq.items.fee.answer` | The joining fee and commission model are not confirmed. The owner must decide them before launch. Pre-register and we will share the final terms. | Needs owner decision | Fee and commission model need owner approval. |
 | `home.cta.title` | Be ready for the first route. | Published | Visible on the pre-launch site today. |
 | `home.cta.lead` | Join the waitlist for launch updates, or pre-register as a founding operator. | Published | Visible on the pre-launch site today. |
 | `home.cta.primaryCta` | Join the waitlist | Published | Visible on the pre-launch site today. |
@@ -220,3 +233,231 @@ Generated on 2026-11-16.
 | `film.transcriptShow` | Read the transcript | Published | Visible on the pre-launch site today. |
 | `film.transcriptHide` | Hide the transcript | Published | Visible on the pre-launch site today. |
 | `film.error` | The video could not play. Please try again. | Published | Visible on the pre-launch site today. |
+| `pages.travel.title` | Every journey, one place. | Planned | Describes a product feature that is not live yet. |
+| `pages.travel.lead` | Daily commutes, inter state travel, group trips and corporate transport will be planned in one place. Pryvo is not live yet. | Planned | Describes a product feature that is not live yet. |
+| `pages.travel.hero.primaryCta` | Join the waitlist | Planned | Describes a product feature that is not live yet. |
+| `pages.travel.hero.secondaryCta` | See how it works | Planned | Describes a product feature that is not live yet. |
+| `pages.travel.journeys.title` | Journey types | Planned | Describes a product feature that is not live yet. |
+| `pages.travel.journeys.lead` | One place for the trips people make most. | Planned | Describes a product feature that is not live yet. |
+| `pages.travel.journeys.types.commute.title` | Daily commute | Planned | Describes a product feature that is not live yet. |
+| `pages.travel.journeys.types.commute.body` | Plan a regular trip to work or school. | Planned | Describes a product feature that is not live yet. |
+| `pages.travel.journeys.types.interstate.title` | Inter state travel | Planned | Describes a product feature that is not live yet. |
+| `pages.travel.journeys.types.interstate.body` | Compare options for a journey between states. | Planned | Describes a product feature that is not live yet. |
+| `pages.travel.journeys.types.group.title` | Group travel | Planned | Describes a product feature that is not live yet. |
+| `pages.travel.journeys.types.group.body` | Arrange seats for a family or a group. | Planned | Describes a product feature that is not live yet. |
+| `pages.travel.journeys.types.corporate.title` | Corporate transport | Planned | Describes a product feature that is not live yet. |
+| `pages.travel.journeys.types.corporate.body` | Organise repeat travel for a team. | Planned | Describes a product feature that is not live yet. |
+| `pages.travel.journeys.note` | These journey types are planned for launch. | Planned | Describes a product feature that is not live yet. |
+| `pages.travel.compare.title` | Compare before you book | Planned | Describes a product feature that is not live yet. |
+| `pages.travel.compare.lead` | A simple skeleton of the comparison we plan to show. No prices are available before launch. | Planned | Describes a product feature that is not live yet. |
+| `pages.travel.compare.rows.shared` | Shared ride | Planned | Describes a product feature that is not live yet. |
+| `pages.travel.compare.rows.bus` | Bus | Planned | Describes a product feature that is not live yet. |
+| `pages.travel.compare.rows.taxi` | Taxi | Planned | Describes a product feature that is not live yet. |
+| `pages.travel.compare.rows.shuttle` | Corporate shuttle | Planned | Describes a product feature that is not live yet. |
+| `pages.travel.compare.caption` | Prices will appear at launch. This preview uses no numbers. | Planned | Describes a product feature that is not live yet. |
+| `pages.travel.confidence.title` | Travel with confidence | Planned | Describes a product feature that is not live yet. |
+| `pages.travel.confidence.lead` | Planned commitments for every journey. | Planned | Describes a product feature that is not live yet. |
+| `pages.travel.confidence.items.driver` | Verified drivers | Planned | Describes a product feature that is not live yet. |
+| `pages.travel.confidence.items.tracking` | Live tracking | Planned | Describes a product feature that is not live yet. |
+| `pages.travel.confidence.items.emergency` | Emergency button | Planned | Describes a product feature that is not live yet. |
+| `pages.travel.confidence.items.sharing` | Trip sharing | Planned | Describes a product feature that is not live yet. |
+| `pages.travel.confidence.link` | Read more about safety | Planned | Describes a product feature that is not live yet. |
+| `pages.travel.pay.title` | Pay your way | Needs owner decision | Wallet, rewards and payment options need owner approval. |
+| `pages.travel.pay.lead` | Payment options will be explained before launch. | Needs owner decision | Wallet, rewards and payment options need owner approval. |
+| `pages.travel.pay.wallet` | Wallet and rewards | Needs owner decision | Wallet, rewards and payment options need owner approval. |
+| `pages.travel.pay.walletBody` | A wallet and rewards are planned for later. | Needs owner decision | Wallet, rewards and payment options need owner approval. |
+| `pages.travel.pay.note` | No wallet or rewards are live today. | Needs owner decision | Wallet, rewards and payment options need owner approval. |
+| `pages.travel.seats.title` | Cheaper seats on trips already happening | Planned | Describes a product feature that is not live yet. |
+| `pages.travel.seats.lead` | Empty seats can help travellers pay less and operators earn more. | Planned | Describes a product feature that is not live yet. |
+| `pages.travel.seats.body` | See how spare seats on planned journeys could work. | Planned | Describes a product feature that is not live yet. |
+| `pages.travel.seats.link` | Explore empty seats | Planned | Describes a product feature that is not live yet. |
+| `pages.sendGoods.title` | Send anything. Track every step. | Planned | Describes a product feature that is not live yet. |
+| `pages.sendGoods.lead` | Parcels, business stock, furniture and bulk cargo will have one place to be arranged and followed. Pryvo is not live yet. | Planned | Describes a product feature that is not live yet. |
+| `pages.sendGoods.hero.primaryCta` | Join the waitlist | Planned | Describes a product feature that is not live yet. |
+| `pages.sendGoods.hero.secondaryCta` | Ship in bulk | Planned | Describes a product feature that is not live yet. |
+| `pages.sendGoods.what.title` | What you can send | Planned | Describes a product feature that is not live yet. |
+| `pages.sendGoods.what.lead` | Different sizes, different routes, one clear way to ask. | Planned | Describes a product feature that is not live yet. |
+| `pages.sendGoods.what.items.parcels.title` | Parcels | Planned | Describes a product feature that is not live yet. |
+| `pages.sendGoods.what.items.parcels.body` | Small packages and documents. | Planned | Describes a product feature that is not live yet. |
+| `pages.sendGoods.what.items.inventory.title` | Business inventory | Planned | Describes a product feature that is not live yet. |
+| `pages.sendGoods.what.items.inventory.body` | Stock for shops and online sellers. | Planned | Describes a product feature that is not live yet. |
+| `pages.sendGoods.what.items.furniture.title` | Furniture | Planned | Describes a product feature that is not live yet. |
+| `pages.sendGoods.what.items.furniture.body` | Larger household and office items. | Planned | Describes a product feature that is not live yet. |
+| `pages.sendGoods.what.items.bulk.title` | Bulk cargo | Planned | Describes a product feature that is not live yet. |
+| `pages.sendGoods.what.items.bulk.body` | Goods that need a truck or a larger vehicle. | Planned | Describes a product feature that is not live yet. |
+| `pages.sendGoods.what.note` | The accepted item list is still being confirmed. | Needs owner decision | Owner must confirm before launch. |
+| `pages.sendGoods.process.title` | How a delivery works | Planned | Describes a product feature that is not live yet. |
+| `pages.sendGoods.process.lead` | Five planned steps from request to payment. | Planned | Describes a product feature that is not live yet. |
+| `pages.sendGoods.process.steps.request.title` | Request | Planned | Describes a product feature that is not live yet. |
+| `pages.sendGoods.process.steps.request.body` | Describe what you want to send and where it needs to go. | Planned | Describes a product feature that is not live yet. |
+| `pages.sendGoods.process.steps.match.title` | Match | Planned | Describes a product feature that is not live yet. |
+| `pages.sendGoods.process.steps.match.body` | See operators with space along the route. | Planned | Describes a product feature that is not live yet. |
+| `pages.sendGoods.process.steps.pickup.title` | Pickup | Planned | Describes a product feature that is not live yet. |
+| `pages.sendGoods.process.steps.pickup.body` | Hand over the item at the agreed place. | Planned | Describes a product feature that is not live yet. |
+| `pages.sendGoods.process.steps.track.title` | Track | Planned | Describes a product feature that is not live yet. |
+| `pages.sendGoods.process.steps.track.body` | Follow the delivery as it moves. | Planned | Describes a product feature that is not live yet. |
+| `pages.sendGoods.process.steps.delivered.title` | Delivered and paid | Planned | Describes a product feature that is not live yet. |
+| `pages.sendGoods.process.steps.delivered.body` | Confirm delivery and settle payment. Timing rules are not final. | Needs owner decision | Bulk pricing, payment and timing rules need owner approval. |
+| `pages.sendGoods.routes.title` | Moving along routes already running | Planned | Describes a product feature that is not live yet. |
+| `pages.sendGoods.routes.lead` | Spare space is already on the road. | Planned | Describes a product feature that is not live yet. |
+| `pages.sendGoods.routes.body` | Trucks and riders with free capacity can be matched with parcels moving the same way. | Planned | Describes a product feature that is not live yet. |
+| `pages.sendGoods.routes.link` | See how operators earn | Planned | Describes a product feature that is not live yet. |
+| `pages.sendGoods.sellers.title` | For online sellers and small businesses | Planned | Describes a product feature that is not live yet. |
+| `pages.sendGoods.sellers.lead` | Planned support for people who send goods often. | Planned | Describes a product feature that is not live yet. |
+| `pages.sendGoods.sellers.items.orders` | Send customer orders | Planned | Describes a product feature that is not live yet. |
+| `pages.sendGoods.sellers.items.stock` | Move stock between locations | Planned | Describes a product feature that is not live yet. |
+| `pages.sendGoods.sellers.items.records` | Keep delivery records together | Planned | Describes a product feature that is not live yet. |
+| `pages.sendGoods.sellers.note` | These tools are planned and are not live. | Planned | Describes a product feature that is not live yet. |
+| `pages.sendGoods.bulk.title` | Bulk cargo bidding | Needs owner decision | Bulk pricing, payment and timing rules need owner approval. |
+| `pages.sendGoods.bulk.lead` | A planned way to ask for larger loads. | Needs owner decision | Bulk pricing, payment and timing rules need owner approval. |
+| `pages.sendGoods.bulk.body` | Describe the load and review offers from operators. Pricing and rules need owner confirmation. | Needs owner decision | Bulk pricing, payment and timing rules need owner approval. |
+| `pages.sendGoods.bulk.badge` | Planned | Needs owner decision | Bulk pricing, payment and timing rules need owner approval. |
+| `pages.operators.title` | Earn more from every trip. | Planned | Describes a product feature that is not live yet. |
+| `pages.operators.lead` | Pryvo is being built to help verified operators fill empty seats, carry goods and find business work on routes they already run. Pre-register to join the first group. | Planned | Describes a product feature that is not live yet. |
+| `pages.operators.hero.primaryCta` | Pre-register as an operator | Planned | Describes a product feature that is not live yet. |
+| `pages.operators.hero.secondaryCta` | How verification works | Planned | Describes a product feature that is not live yet. |
+| `pages.operators.who.title` | Who can join | Planned | Describes a product feature that is not live yet. |
+| `pages.operators.who.lead` | We plan to work with the people and companies that already move Nigeria every day. | Planned | Describes a product feature that is not live yet. |
+| `pages.operators.who.types.busOperators` | Bus operators | Planned | Describes a product feature that is not live yet. |
+| `pages.operators.who.types.shuttleVans` | Shuttle and van companies | Planned | Describes a product feature that is not live yet. |
+| `pages.operators.who.types.keke` | Keke riders and associations | Planned | Describes a product feature that is not live yet. |
+| `pages.operators.who.types.taxi` | Taxi drivers and unions | Planned | Describes a product feature that is not live yet. |
+| `pages.operators.who.types.dispatch` | Dispatch riders | Planned | Describes a product feature that is not live yet. |
+| `pages.operators.who.types.truckOwners` | Truck owners | Planned | Describes a product feature that is not live yet. |
+| `pages.operators.who.types.smallLogistics` | Small logistics businesses | Planned | Describes a product feature that is not live yet. |
+| `pages.operators.who.note` | This is the planned list. The final operator categories will be confirmed before launch. | Needs owner decision | Owner must confirm before launch. |
+| `pages.operators.earn.title` | How you earn | Planned | Describes a product feature that is not live yet. |
+| `pages.operators.earn.lead` | Three ways to make more from a journey you already plan to make. | Planned | Describes a product feature that is not live yet. |
+| `pages.operators.earn.ways.seats.title` | Fill empty seats | Planned | Describes a product feature that is not live yet. |
+| `pages.operators.earn.ways.seats.body` | Offer open seats on trips you already make. Travellers can see them before booking. | Planned | Describes a product feature that is not live yet. |
+| `pages.operators.earn.ways.cargo.title` | Carry parcels and cargo | Planned | Describes a product feature that is not live yet. |
+| `pages.operators.earn.ways.cargo.body` | Use spare cargo space along your route for parcels and goods. | Planned | Describes a product feature that is not live yet. |
+| `pages.operators.earn.ways.business.title` | Get business and corporate jobs | Planned | Describes a product feature that is not live yet. |
+| `pages.operators.earn.ways.business.body` | Receive work from teams that need regular transport and logistics. | Planned | Describes a product feature that is not live yet. |
+| `pages.operators.earn.plannedNote` | These earning options are planned. They are not live yet. | Needs owner decision | Owner must confirm before launch. |
+| `pages.operators.partners.title` | Founding Partner Programme | Needs owner decision | Founding Partner benefits and first 100 places need owner approval. |
+| `pages.operators.partners.lead` | We are considering a founding group to help shape the first routes. | Needs owner decision | Founding Partner benefits and first 100 places need owner approval. |
+| `pages.operators.partners.benefits.commission.title` | Reduced commission | Needs owner decision | Fee and commission model need owner approval. |
+| `pages.operators.partners.benefits.commission.body` | A lower platform fee is being considered for founding partners. | Needs owner decision | Fee and commission model need owner approval. |
+| `pages.operators.partners.benefits.early.title` | Early access to features | Needs owner decision | Founding Partner benefits and first 100 places need owner approval. |
+| `pages.operators.partners.benefits.early.body` | Try new operator tools before they reach everyone else. | Needs owner decision | Founding Partner benefits and first 100 places need owner approval. |
+| `pages.operators.partners.benefits.promotion.title` | Free promotion in the app | Needs owner decision | Founding Partner benefits and first 100 places need owner approval. |
+| `pages.operators.partners.benefits.promotion.body` | Highlight your routes to future customers at no cost. | Needs owner decision | Founding Partner benefits and first 100 places need owner approval. |
+| `pages.operators.partners.benefits.badge.title` | Verified Partner badge | Needs owner decision | Founding Partner benefits and first 100 places need owner approval. |
+| `pages.operators.partners.benefits.badge.body` | Show a clear verification mark on your profile. | Needs owner decision | Founding Partner benefits and first 100 places need owner approval. |
+| `pages.operators.partners.firstHundred` | We are considering a place for the first 100 operators who register. | Needs owner decision | Founding Partner benefits and first 100 places need owner approval. |
+| `pages.operators.partners.plannedNote` | Every benefit and the first 100 places need owner confirmation before they are promised. | Needs owner decision | Founding Partner benefits and first 100 places need owner approval. |
+| `pages.operators.join.title` | How joining works | Planned | Describes a product feature that is not live yet. |
+| `pages.operators.join.lead` | Nine steps are planned. We will confirm the final requirements list before launch. | Planned | Describes a product feature that is not live yet. |
+| `pages.operators.join.steps.profile.title` | Personal profile | Planned | Describes a product feature that is not live yet. |
+| `pages.operators.join.steps.profile.body` | Tell us who you are and how to reach you. | Planned | Describes a product feature that is not live yet. |
+| `pages.operators.join.steps.driver.title` | Driver verification | Needs owner decision | Owner must confirm before launch. |
+| `pages.operators.join.steps.driver.body` | Licence, identity, selfie with liveness check and a background check. | Needs owner decision | Owner must confirm before launch. |
+| `pages.operators.join.steps.vehicle.title` | Vehicle details | Planned | Describes a product feature that is not live yet. |
+| `pages.operators.join.steps.vehicle.body` | Add the vehicle you plan to use and the routes you run. | Planned | Describes a product feature that is not live yet. |
+| `pages.operators.join.steps.documents.title` | Vehicle documents | Needs owner decision | Owner must confirm before launch. |
+| `pages.operators.join.steps.documents.body` | Registration, vehicle licence, roadworthiness, insurance, hackney permit and other applicable permits. | Needs owner decision | Owner must confirm before launch. |
+| `pages.operators.join.steps.inspection.title` | Vehicle inspection | Planned | Describes a product feature that is not live yet. |
+| `pages.operators.join.steps.inspection.body` | Check that the vehicle is safe and suitable for the work. | Planned | Describes a product feature that is not live yet. |
+| `pages.operators.join.steps.payment.title` | Payment details | Needs owner decision | Owner must confirm before launch. |
+| `pages.operators.join.steps.payment.body` | Add the details needed to pay operators. Timing is not yet confirmed. | Needs owner decision | Owner must confirm before launch. |
+| `pages.operators.join.steps.safety.title` | Safety training and emergency contact | Planned | Describes a product feature that is not live yet. |
+| `pages.operators.join.steps.safety.body` | Complete short training and add a person to contact in an emergency. | Planned | Describes a product feature that is not live yet. |
+| `pages.operators.join.steps.agreement.title` | Agreement and consent | Needs owner decision | Owner must confirm before launch. |
+| `pages.operators.join.steps.agreement.body` | Read and accept the terms. Legal review is still pending. | Needs owner decision | Owner must confirm before launch. |
+| `pages.operators.join.steps.review.title` | Final admin review | Needs owner decision | Owner must confirm before launch. |
+| `pages.operators.join.steps.review.body` | Our team reviews everything before approval. | Needs owner decision | Owner must confirm before launch. |
+| `pages.operators.join.ready.title` | What to have ready | Planned | Describes a product feature that is not live yet. |
+| `pages.operators.join.ready.items.identity` | A valid identity document | Planned | Describes a product feature that is not live yet. |
+| `pages.operators.join.ready.items.licence` | A valid driver licence | Planned | Describes a product feature that is not live yet. |
+| `pages.operators.join.ready.items.vehicleDocs` | Your vehicle registration and permits | Planned | Describes a product feature that is not live yet. |
+| `pages.operators.join.ready.items.phone` | A phone that can take a clear selfie | Planned | Describes a product feature that is not live yet. |
+| `pages.operators.join.ready.items.bank` | Your payment details | Planned | Describes a product feature that is not live yet. |
+| `pages.operators.join.finalNote` | The final requirements list is confirmed before launch. | Needs owner decision | Owner must confirm before launch. |
+| `pages.operators.join.statuses.title` | Status words you will see | Planned | Describes a product feature that is not live yet. |
+| `pages.operators.join.statuses.lead` | Each status will have an icon and a text label, never colour alone. | Planned | Describes a product feature that is not live yet. |
+| `pages.operators.join.statuses.verified.title` | Verified | Planned | Describes a product feature that is not live yet. |
+| `pages.operators.join.statuses.verified.body` | All required checks are complete and approved. | Planned | Describes a product feature that is not live yet. |
+| `pages.operators.join.statuses.pending.title` | Pending | Planned | Describes a product feature that is not live yet. |
+| `pages.operators.join.statuses.pending.body` | A check is still being reviewed. | Planned | Describes a product feature that is not live yet. |
+| `pages.operators.join.statuses.expiring.title` | Expiring | Planned | Describes a product feature that is not live yet. |
+| `pages.operators.join.statuses.expiring.body` | A document will expire soon and needs renewal. | Planned | Describes a product feature that is not live yet. |
+| `pages.operators.join.statuses.expired.title` | Expired | Planned | Describes a product feature that is not live yet. |
+| `pages.operators.join.statuses.expired.body` | A document is no longer valid. | Planned | Describes a product feature that is not live yet. |
+| `pages.operators.join.statuses.rejected.title` | Rejected | Planned | Describes a product feature that is not live yet. |
+| `pages.operators.join.statuses.rejected.body` | A check did not pass and needs attention. | Planned | Describes a product feature that is not live yet. |
+| `pages.operators.join.statuses.note` | A driver with an expired or unverified licence cannot go online. | Needs owner decision | Owner must confirm before launch. |
+| `pages.operators.dashboard.title` | Your operator dashboard | Planned | Describes a product feature that is not live yet. |
+| `pages.operators.dashboard.lead` | A planned place to keep the daily work together. The preview below shows layout only, with no numbers or real data. | Planned | Describes a product feature that is not live yet. |
+| `pages.operators.dashboard.labels.earnings` | Earnings tracking | Planned | Describes a product feature that is not live yet. |
+| `pages.operators.dashboard.labels.routes` | Route performance | Planned | Describes a product feature that is not live yet. |
+| `pages.operators.dashboard.labels.bookings` | Booking history | Planned | Describes a product feature that is not live yet. |
+| `pages.operators.dashboard.labels.reviews` | Passenger reviews | Planned | Describes a product feature that is not live yet. |
+| `pages.operators.dashboard.labels.fuel` | Fuel expense records | Planned | Describes a product feature that is not live yet. |
+| `pages.operators.dashboard.previewLabel` | Decorative operator dashboard preview | Planned | Describes a product feature that is not live yet. |
+| `pages.operators.dashboard.plannedNote` | The dashboard is planned. No figures are shown in this preview. | Planned | Describes a product feature that is not live yet. |
+| `pages.operators.faq.title` | Operator questions | Planned | Describes a product feature that is not live yet. |
+| `pages.operators.faq.lead` | Plain answers for drivers and operators before launch. | Planned | Describes a product feature that is not live yet. |
+| `pages.operators.faq.items.free.question` | Is it free to join? | Planned | Describes a product feature that is not live yet. |
+| `pages.operators.faq.items.free.answer` | We have not confirmed a joining fee. The owner must decide the fee model before launch. Pre-register and we will share the final terms. | Needs owner decision | Pricing, payout timing and verification duration need owner approval. |
+| `pages.operators.faq.items.paid.question` | How do I get paid? | Planned | Describes a product feature that is not live yet. |
+| `pages.operators.faq.items.paid.answer` | Payout timing and methods are still being decided. We will publish them before anyone goes online. | Needs owner decision | Pricing, payout timing and verification duration need owner approval. |
+| `pages.operators.faq.items.documents.question` | What documents do I need? | Planned | Describes a product feature that is not live yet. |
+| `pages.operators.faq.items.documents.answer` | The planned list includes identity, driver licence, vehicle registration, vehicle licence, roadworthiness, insurance and applicable permits. The final list is confirmed before launch. | Planned | Describes a product feature that is not live yet. |
+| `pages.operators.faq.items.duration.question` | How long does verification take? | Planned | Describes a product feature that is not live yet. |
+| `pages.operators.faq.items.duration.answer` | We cannot promise a time yet. We will explain the steps and expected timing before launch. | Needs owner decision | Pricing, payout timing and verification duration need owner approval. |
+| `pages.operators.faq.items.list.question` | Can I list seats and cargo space? | Planned | Describes a product feature that is not live yet. |
+| `pages.operators.faq.items.list.answer` | Yes, that is planned. You will be able to offer seats and spare cargo space on routes you already run when the platform opens. | Planned | Describes a product feature that is not live yet. |
+| `pages.businesses.title` | Move your business with confidence. | Planned | Describes a product feature that is not live yet. |
+| `pages.businesses.lead` | Pryvo for Business is planned to bring staff transport, goods movement and records into one account. Talk to us about what your team needs. | Planned | Describes a product feature that is not live yet. |
+| `pages.businesses.hero.primaryCta` | Talk to us | Planned | Describes a product feature that is not live yet. |
+| `pages.businesses.hero.secondaryCta` | How it works | Planned | Describes a product feature that is not live yet. |
+| `pages.businesses.sectors.title` | Who it is for | Planned | Describes a product feature that is not live yet. |
+| `pages.businesses.sectors.lead` | We plan to support teams across these sectors. No client claims are made here. | Planned | Describes a product feature that is not live yet. |
+| `pages.businesses.sectors.items.schools` | Schools | Planned | Describes a product feature that is not live yet. |
+| `pages.businesses.sectors.items.banks` | Banks | Planned | Describes a product feature that is not live yet. |
+| `pages.businesses.sectors.items.factories` | Factories | Planned | Describes a product feature that is not live yet. |
+| `pages.businesses.sectors.items.hotels` | Hotels | Planned | Describes a product feature that is not live yet. |
+| `pages.businesses.sectors.items.oilGas` | Oil and gas companies | Planned | Describes a product feature that is not live yet. |
+| `pages.businesses.sectors.items.onlineSellers` | Online sellers | Planned | Describes a product feature that is not live yet. |
+| `pages.businesses.sectors.items.smallBusinesses` | Small businesses | Planned | Describes a product feature that is not live yet. |
+| `pages.businesses.transport.title` | Corporate transport and recurring routes | Planned | Describes a product feature that is not live yet. |
+| `pages.businesses.transport.lead` | Plan repeat journeys instead of arranging each one again. | Planned | Describes a product feature that is not live yet. |
+| `pages.businesses.transport.items.staff` | Staff travel | Planned | Describes a product feature that is not live yet. |
+| `pages.businesses.transport.items.shuttle` | Recurring shuttle routes | Planned | Describes a product feature that is not live yet. |
+| `pages.businesses.transport.items.events` | Business trips and events | Planned | Describes a product feature that is not live yet. |
+| `pages.businesses.transport.note` | These services are planned. | Planned | Describes a product feature that is not live yet. |
+| `pages.businesses.logistics.title` | Logistics support | Planned | Describes a product feature that is not live yet. |
+| `pages.businesses.logistics.lead` | Move goods and documents alongside people. | Planned | Describes a product feature that is not live yet. |
+| `pages.businesses.logistics.items.parcels` | Parcel delivery | Planned | Describes a product feature that is not live yet. |
+| `pages.businesses.logistics.items.stock` | Stock movement | Planned | Describes a product feature that is not live yet. |
+| `pages.businesses.logistics.items.cargo` | Bulk cargo | Planned | Describes a product feature that is not live yet. |
+| `pages.businesses.account.title` | One account for your team | Needs owner decision | Invoicing, budgets, account management and record retention need owner and legal approval. |
+| `pages.businesses.account.lead` | Planned tools to make business travel easier to manage. | Needs owner decision | Invoicing, budgets, account management and record retention need owner and legal approval. |
+| `pages.businesses.account.items.budget` | Preloaded logistics budgets | Needs owner decision | Invoicing, budgets, account management and record retention need owner and legal approval. |
+| `pages.businesses.account.items.invoicing` | Invoicing | Needs owner decision | Invoicing, budgets, account management and record retention need owner and legal approval. |
+| `pages.businesses.account.items.management` | Account management | Needs owner decision | Invoicing, budgets, account management and record retention need owner and legal approval. |
+| `pages.businesses.account.note` | Invoicing, budgets and account management are planned and need owner confirmation. | Needs owner decision | Invoicing, budgets, account management and record retention need owner and legal approval. |
+| `pages.businesses.records.title` | Trust and records | Planned | Describes a product feature that is not live yet. |
+| `pages.businesses.records.lead` | Planned records for every move. | Planned | Describes a product feature that is not live yet. |
+| `pages.businesses.records.items.receipts` | Digital receipts | Planned | Describes a product feature that is not live yet. |
+| `pages.businesses.records.items.trips` | Trip records | Planned | Describes a product feature that is not live yet. |
+| `pages.businesses.records.note` | Record formats and retention need owner and legal review. | Needs owner decision | Invoicing, budgets, account management and record retention need owner and legal approval. |
+| `pages.howItWorks.title` | How it works | Published | Visible on the pre-launch site today. |
+| `pages.howItWorks.lead` | Choose what you want to move, compare options, pay safely and track the journey. | Published | Visible on the pre-launch site today. |
+| `pages.safety.title` | Safety and trust | Published | Visible on the pre-launch site today. |
+| `pages.safety.lead` | Verified operators, tracked journeys, trip sharing and digital receipts. | Published | Visible on the pre-launch site today. |
+| `pages.about.title` | About | Published | Visible on the pre-launch site today. |
+| `pages.about.lead` | Pryvo is a trusted digital bridge between people who need to move something and verified operators who can move it. | Published | Visible on the pre-launch site today. |
+| `pages.faq.title` | FAQ | Published | Visible on the pre-launch site today. |
+| `pages.faq.lead` | Answers to common questions before launch. | Published | Visible on the pre-launch site today. |
+| `pages.contact.title` | Contact | Published | Visible on the pre-launch site today. |
+| `pages.contact.lead` | Have a question? Send us a message and we will reply as soon as we can. | Published | Visible on the pre-launch site today. |
+| `pages.operatorRegistration.title` | Operator pre-registration | Published | Visible on the pre-launch site today. |
+| `pages.operatorRegistration.lead` | Register your interest in the Founding Partner Programme. | Published | Visible on the pre-launch site today. |
+| `pages.waitlist.title` | Waitlist | Published | Visible on the pre-launch site today. |
+| `pages.waitlist.lead` | Join the waitlist and we will tell you when booking opens. | Published | Visible on the pre-launch site today. |
+| `pages.privacy.title` | Privacy | Published | Visible on the pre-launch site today. |
+| `pages.privacy.lead` | Our privacy notice is being prepared and will be reviewed by a lawyer before launch. | Published | Visible on the pre-launch site today. |
+| `pages.terms.title` | Terms | Published | Visible on the pre-launch site today. |
+| `pages.terms.lead` | Our terms of use are being prepared and will be reviewed by a lawyer before launch. | Published | Visible on the pre-launch site today. |

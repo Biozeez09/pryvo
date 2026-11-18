@@ -37,8 +37,13 @@ function warn(message) {
   console.warn(`brand:optimize ${message}`);
 }
 
-function hasCommand(command) {
-  const result = spawnSync(command, ["-version"], { stdio: "ignore" });
+function hasFfmpeg() {
+  const result = spawnSync("ffmpeg", ["-version"], { stdio: "ignore" });
+  return !result.error && result.status === 0;
+}
+
+function hasFfprobe() {
+  const result = spawnSync("ffprobe", ["-version"], { stdio: "ignore" });
   return !result.error && result.status === 0;
 }
 
@@ -219,12 +224,12 @@ function buildIco(entries) {
   return Buffer.concat([header, directory, ...entries.map((entry) => entry.data)]);
 }
 
-if (!hasCommand("ffmpeg")) {
+if (!hasFfmpeg()) {
   printInstallHelp();
   fail("ffmpeg is missing.");
 }
 
-if (!hasCommand("ffprobe")) {
+if (!hasFfprobe()) {
   printInstallHelp();
   fail("ffprobe is missing. It is normally installed together with ffmpeg.");
 }
