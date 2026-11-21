@@ -131,7 +131,7 @@ export function LanguageSwitcher({
                   }}
                   prefetch={false}
                   className={cn(
-                    "rounded-control font-body flex min-h-11 items-center justify-between gap-3 px-3 py-2 text-sm",
+                    "rounded-control font-body flex min-h-11 items-center justify-between gap-3 whitespace-nowrap px-3 py-2 text-sm",
                     selected ? "text-link bg-raised" : "text-text hover:bg-raised",
                   )}
                 >

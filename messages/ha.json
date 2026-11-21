@@ -73,7 +73,9 @@
     "businessesHero": "Fanet ɗin navy mai lanƙwasaccen layin hanya, a wurin da za a saka hoton kasuwanci.",
     "safetyHero": "Wurin hoton shafin tsaro",
     "aboutHero": "Wurin hoton shafin game da mu",
-    "ogDefault": "Katin rabawa na Pryvo Logistics"
+    "ogDefault": "Katin rabawa na Pryvo Logistics",
+    "homeAppCustomer": "Wurin hoton manhajar abokan ciniki",
+    "homeAppOperator": "Wurin hoton manhajar masu jigila"
   },
   "home": {
     "about": {
@@ -292,7 +294,37 @@
       "operatorPreview": "Misalin wayar mai jigila",
       "status": "Aikace-aikacen bai samu ba tukuna. Babu hanyar saukewa har sai ya shirya.",
       "primaryCta": "Shiga jerin jira",
-      "accentCta": "Yi rijista a matsayin mai jigila"
+      "accentCta": "Yi rijista a matsayin mai jigila",
+      "viewToggleLabel": "Zaɓi misali",
+      "sampleLabel": "Misali",
+      "sampleCorridor": "Lagos zuwa Ibadan",
+      "verifiedOperator": "Mai jigila da aka tabbatar",
+      "tripStepsLabel": "Matakan duba tafiya",
+      "customerQuickLabel": "Zaɓi abin da ake ƙaura",
+      "quickPeople": "Mutungane",
+      "quickGoods": "Kaya",
+      "quickServices": "Ayyuka",
+      "routeHint": "Bayanan hanya suna nan a allon",
+      "operatorVerifiedPartner": "Abokin tarayya da aka tabbatar",
+      "capacitySeats": "Kujerun da ba kowa",
+      "capacityCargo": "Sarin kaya",
+      "capacityNote": "Misali na iya aiki, babu wani wuri da ake da shi yanzu",
+      "stepsTitle": "Yadda ake tsara manhajar",
+      "mediaSlotNote": "Wurin hoto. Za a saka hoton da aka yarda da shi daga baya.",
+      "steps": {
+        "offline": {
+          "title": "Bayanan tafiya suna tare da kai",
+          "body": "Karanta bayanan da aka adana lokacin da sadarwa ta katse."
+        },
+        "share": {
+          "title": "Raba tafiyar",
+          "body": "Aika hanyarka ga mutumin da ka amince da shi."
+        },
+        "lowData": {
+          "title": "An tsara shi don ƙarancin bayanai",
+          "body": "Allo bayyananne da ƙananan zazzagewa don hanyoyin sadarwa masu jinkiri."
+        }
+      }
     },
     "faq": {
       "title": "Tambayoyin da mutane suke yi kafin ƙaddamarwa.",
@@ -346,6 +378,20 @@
           "question": "Akwai kuɗi ga masu sufuri?",
           "answer": "Har yanzu ba a tabbatar da kuɗin shiga da tsarin kwamiti ba. Mai kamfanin zai yanke shawara kafin ƙaddamarwa. Yi rajista kuma za mu sanar da sharuɗɗan ƙarshe."
         }
+      },
+      "categoryLabel": "Tace tambayoyi",
+      "categories": {
+        "all": "Duk",
+        "general": "Gama gari da ƙaddamarwa",
+        "travellers": "Matafiya da kaya",
+        "operators": "Masu jigila da kasuwanci"
+      },
+      "trust": {
+        "title": "Amsoshi bayyanannu kafin ka yanke shawara",
+        "body": "Pryvo yana shirin ƙaddamarwa. Waɗannan amsoshi sun bayyana abin da ake tsarawa, abin da baya aiki da kuma abin da har yanzu yake buƙatar shawara.",
+        "safety": "Karanta tsaro da amana",
+        "contact": "Tuntuɓi ƙungiyar",
+        "routeNote": "Babu rajista, biya ko bin diddigi da ke aiki yanzu."
       }
     },
     "cta": {

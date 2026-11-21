@@ -26,8 +26,8 @@ The grouped worksheet with empty decision and date columns is `docs/OWNER_DECISI
 
 ## Summary
 
-- Published: 48
-- Planned: 290
+- Published: 58
+- Planned: 312
 - Needs owner decision: 72
 - Draft translation: 0
 
@@ -171,6 +171,28 @@ Generated on 2026-11-21.
 | `home.app.status` | The app is not available yet. No download links until it is ready. | Planned | Describes a product feature that is not live yet. |
 | `home.app.primaryCta` | Join the waitlist | Planned | Describes a product feature that is not live yet. |
 | `home.app.accentCta` | Pre-register as an operator | Planned | Describes a product feature that is not live yet. |
+| `home.app.viewToggleLabel` | Choose a preview | Planned | Describes a product feature that is not live yet. |
+| `home.app.sampleLabel` | Sample preview | Planned | Describes a product feature that is not live yet. |
+| `home.app.sampleCorridor` | Lagos to Ibadan | Planned | Describes a product feature that is not live yet. |
+| `home.app.verifiedOperator` | Verified Operator | Planned | Describes a product feature that is not live yet. |
+| `home.app.tripStepsLabel` | Trip check-in | Planned | Describes a product feature that is not live yet. |
+| `home.app.customerQuickLabel` | Choose what you are moving | Planned | Describes a product feature that is not live yet. |
+| `home.app.quickPeople` | People | Planned | Describes a product feature that is not live yet. |
+| `home.app.quickGoods` | Goods | Planned | Describes a product feature that is not live yet. |
+| `home.app.quickServices` | Services | Planned | Describes a product feature that is not live yet. |
+| `home.app.routeHint` | Route details stay on screen | Planned | Describes a product feature that is not live yet. |
+| `home.app.operatorVerifiedPartner` | Verified Partner | Planned | Describes a product feature that is not live yet. |
+| `home.app.capacitySeats` | Empty seats | Planned | Describes a product feature that is not live yet. |
+| `home.app.capacityCargo` | Spare cargo | Planned | Describes a product feature that is not live yet. |
+| `home.app.capacityNote` | Capacity preview, no live availability | Planned | Describes a product feature that is not live yet. |
+| `home.app.stepsTitle` | How the app is being designed | Planned | Describes a product feature that is not live yet. |
+| `home.app.mediaSlotNote` | Photo slot. Licensed photography to be added. | Planned | Describes a product feature that is not live yet. |
+| `home.app.steps.offline.title` | Trip details stay with you | Planned | Describes a product feature that is not live yet. |
+| `home.app.steps.offline.body` | Read saved trip details when the network drops. | Planned | Describes a product feature that is not live yet. |
+| `home.app.steps.share.title` | Share the journey | Planned | Describes a product feature that is not live yet. |
+| `home.app.steps.share.body` | Send your route to someone you trust. | Planned | Describes a product feature that is not live yet. |
+| `home.app.steps.lowData.title` | Built for low data | Planned | Describes a product feature that is not live yet. |
+| `home.app.steps.lowData.body` | Clear screens and small downloads for slow networks. | Planned | Describes a product feature that is not live yet. |
 | `home.faq.title` | Questions people ask before launch. | Published | Visible on the pre-launch site today. |
 | `home.faq.lead` | Straight answers about where Pryvo is today. | Published | Visible on the pre-launch site today. |
 | `home.faq.items.launch.question` | When will Pryvo launch? | Published | Visible on the pre-launch site today. |
@@ -197,6 +219,16 @@ Generated on 2026-11-21.
 | `home.faq.items.languages.answer` | The website is being built in English, Hausa and Arabic. Arabic pages use a right to left layout. Hausa and Arabic copy is still in draft review. | Published | Visible on the pre-launch site today. |
 | `home.faq.items.fee.question` | Is there a fee for operators? | Needs owner decision | Fee and commission model need owner approval. |
 | `home.faq.items.fee.answer` | The joining fee and commission model are not confirmed. The owner must decide them before launch. Pre-register and we will share the final terms. | Needs owner decision | Fee and commission model need owner approval. |
+| `home.faq.categoryLabel` | Filter questions | Published | Visible on the pre-launch site today. |
+| `home.faq.categories.all` | All | Published | Visible on the pre-launch site today. |
+| `home.faq.categories.general` | General and launch | Published | Visible on the pre-launch site today. |
+| `home.faq.categories.travellers` | Travellers and goods | Published | Visible on the pre-launch site today. |
+| `home.faq.categories.operators` | Operators and businesses | Published | Visible on the pre-launch site today. |
+| `home.faq.trust.title` | Clear answers before you commit | Published | Visible on the pre-launch site today. |
+| `home.faq.trust.body` | Pryvo is preparing to launch. These answers explain what is planned, what is not live and what still needs a decision. | Published | Visible on the pre-launch site today. |
+| `home.faq.trust.safety` | Read safety and trust | Published | Visible on the pre-launch site today. |
+| `home.faq.trust.contact` | Contact the team | Published | Visible on the pre-launch site today. |
+| `home.faq.trust.routeNote` | No booking, payment or tracking is live yet. | Published | Visible on the pre-launch site today. |
 | `home.cta.title` | Be ready for the first route. | Published | Visible on the pre-launch site today. |
 | `home.cta.lead` | Join the waitlist for launch updates, or pre-register as a founding operator. | Published | Visible on the pre-launch site today. |
 | `home.cta.primaryCta` | Join the waitlist | Published | Visible on the pre-launch site today. |

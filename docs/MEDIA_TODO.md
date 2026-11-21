@@ -71,6 +71,17 @@ The home about image must be a real licensed photo. A 4:5 crop is used in the sp
 | About page        | `/media/pages/pryvo-about.avif`      | 1600x1000, under 160KB | `media.aboutHero`      | Nigerian people city; Nigerian market; Nigeria street life                        |
 | Open Graph card   | `/media/og/pryvo-og.png`             | 1200x630, under 300KB  | `media.ogDefault`      | None, design a branded card                                                       |
 
+## Route app photography slots, added in Phase 1 polish
+
+Both slots are wired through `src/config/media.ts` and rendered as architectural frames in the App Coming Soon section. They stay `available: false` until real licensed photography is supplied. The frames show a brand gradient, a 4:5 aspect guide, a 12px dashed route connector and a short owner note. Do not replace them with AI images, unverified stock photos or screenshots that imply the app is live.
+
+| Slot                  | File                                    | Recommended size       | Aspect | Alt key                 | Subject brief                                                                                                                                                                              |
+| --------------------- | --------------------------------------- | ---------------------- | ------ | ----------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| App, customer preview | `/media/home/pryvo-app-customer.webp`   | 1200x1500, under 160KB | 4:5    | `media.homeAppCustomer` | Nigerian traveller using a low cost Android phone on an intercity corridor. Natural daylight, clear route context, no brand logos, no identifiable plates, no prices, ratings or dates.       |
+| App, operator preview | `/media/home/pryvo-app-operator.webp`   | 1200x1500, under 160KB | 4:5    | `media.homeAppOperator` | Nigerian operator checking a trip on a low cost Android phone at a vehicle park or loading bay. Show empty seats and spare cargo, no Pryvo clothing, logos, plates, prices, ratings or dates. |
+
+Keep the phone as the visual anchor in both frames. Leave clear space around the device for the dashed route overlay. Record the source URL, licence, contributor and model release in `docs/LICENSES.md` before setting either slot to `available: true`.
+
 ## Notes for the media owner
 
 - The hero now has a poster and an optimised video. It also keeps the brand gradient fallback for blocked, slow or reduced motion visits.

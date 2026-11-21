@@ -73,7 +73,9 @@
     "businessesHero": "A dark navy panel with a curved route line, used where a business photograph will go.",
     "safetyHero": "Placeholder for the safety page image",
     "aboutHero": "Placeholder for the about page image",
-    "ogDefault": "Pryvo Logistics share card"
+    "ogDefault": "Pryvo Logistics share card",
+    "homeAppCustomer": "Placeholder for the customer app photography slot",
+    "homeAppOperator": "Placeholder for the operator app photography slot"
   },
   "home": {
     "about": {
@@ -292,7 +294,37 @@
       "operatorPreview": "Decorative operator app phone outline",
       "status": "The app is not available yet. No download links until it is ready.",
       "primaryCta": "Join the waitlist",
-      "accentCta": "Pre-register as an operator"
+      "accentCta": "Pre-register as an operator",
+      "viewToggleLabel": "Choose a preview",
+      "sampleLabel": "Sample preview",
+      "sampleCorridor": "Lagos to Ibadan",
+      "verifiedOperator": "Verified Operator",
+      "tripStepsLabel": "Trip check-in",
+      "customerQuickLabel": "Choose what you are moving",
+      "quickPeople": "People",
+      "quickGoods": "Goods",
+      "quickServices": "Services",
+      "routeHint": "Route details stay on screen",
+      "operatorVerifiedPartner": "Verified Partner",
+      "capacitySeats": "Empty seats",
+      "capacityCargo": "Spare cargo",
+      "capacityNote": "Capacity preview, no live availability",
+      "stepsTitle": "How the app is being designed",
+      "mediaSlotNote": "Photo slot. Licensed photography to be added.",
+      "steps": {
+        "offline": {
+          "title": "Trip details stay with you",
+          "body": "Read saved trip details when the network drops."
+        },
+        "share": {
+          "title": "Share the journey",
+          "body": "Send your route to someone you trust."
+        },
+        "lowData": {
+          "title": "Built for low data",
+          "body": "Clear screens and small downloads for slow networks."
+        }
+      }
     },
     "faq": {
       "title": "Questions people ask before launch.",
@@ -346,6 +378,20 @@
           "question": "Is there a fee for operators?",
           "answer": "The joining fee and commission model are not confirmed. The owner must decide them before launch. Pre-register and we will share the final terms."
         }
+      },
+      "categoryLabel": "Filter questions",
+      "categories": {
+        "all": "All",
+        "general": "General and launch",
+        "travellers": "Travellers and goods",
+        "operators": "Operators and businesses"
+      },
+      "trust": {
+        "title": "Clear answers before you commit",
+        "body": "Pryvo is preparing to launch. These answers explain what is planned, what is not live and what still needs a decision.",
+        "safety": "Read safety and trust",
+        "contact": "Contact the team",
+        "routeNote": "No booking, payment or tracking is live yet."
       }
     },
     "cta": {

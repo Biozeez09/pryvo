@@ -1,71 +1,166 @@
-import { ArrowRight, Info } from "lucide-react";
+import {
+  Armchair,
+  ArrowRight,
+  BadgeCheck,
+  ClipboardCheck,
+  Gauge,
+  Info,
+  Package,
+  Share2,
+  ShieldCheck,
+  Users,
+  WifiOff,
+  Wrench,
+} from "lucide-react";
+import type { LucideIcon } from "lucide-react";
 import { getTranslations } from "next-intl/server";
+import type { ReactNode } from "react";
 
+import { AppShowcase } from "@/components/home/app-showcase";
+import { MediaSlot } from "@/components/media/media-slot";
 import { Button } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
+import { IconTile } from "@/components/ui/icon-tile";
 import { Reveal } from "@/components/ui/reveal";
 import { RouteLine, RouteNode } from "@/components/ui/route";
 import { Section } from "@/components/ui/section";
 import { SectionHeading } from "@/components/ui/section-heading";
+import { media } from "@/config/media";
 import { cn } from "@/lib/cn";
 
-type PhoneOutlineProps = {
+type DeviceFrameProps = {
   label: string;
-  title: string;
-  body: string;
-  operator?: boolean;
+  children: ReactNode;
+  className?: string;
 };
 
-function PhoneOutline({ label, title, body, operator = false }: PhoneOutlineProps) {
+function DeviceFrame({ label, children, className }: DeviceFrameProps) {
   return (
-    <div className="mx-auto w-full max-w-[270px]">
-      <div
-        role="img"
-        aria-label={label}
-        className="tile-card rounded-[2.4rem] p-2.5 shadow-[0_18px_40px_-24px_rgb(11_31_58/0.45)]"
-      >
-        <div
-          aria-hidden="true"
-          className="border-border bg-surface flex min-h-[390px] flex-col rounded-[1.95rem] border p-4"
-        >
-          <span className="bg-text/15 mx-auto h-1.5 w-16 rounded-full" />
-          <div className="mt-6 flex items-center justify-between">
-            <span className="bg-text/15 h-2.5 w-24 rounded-full" />
-            <span className="bg-accent/30 size-7 rounded-full" />
-          </div>
-          <div className="border-border bg-bg mt-4 rounded-2xl border p-3">
-            <span className="bg-text/10 block h-2 w-1/2 rounded-full" />
-            <span className="bg-text/20 mt-3 block h-2.5 w-3/4 rounded-full" />
-            <span className="bg-text/10 mt-2 block h-2 w-2/3 rounded-full" />
-          </div>
-          <div className="mt-3 space-y-2">
-            {[0, 1, 2].map((item) => (
-              <div key={item} className="border-border bg-bg flex items-center gap-2.5 rounded-xl border p-2.5">
-                <span className={cn("size-7 rounded-full", operator ? "bg-accent/25" : "bg-raised")} />
-                <span className="flex-1 space-y-1.5">
-                  <span className="bg-text/15 block h-2 w-2/3 rounded-full" />
-                  <span className="bg-text/10 block h-1.5 w-1/2 rounded-full" />
-                </span>
-              </div>
-            ))}
-          </div>
-          <div className="mt-auto pt-5">
-            <div className="flex items-center gap-2">
-              <RouteNode live={operator} />
-              <RouteLine className="flex-1" />
-            </div>
-            <span className="bg-accent/30 mt-4 block h-10 w-full rounded-full" />
-          </div>
+    <div
+      role="img"
+      aria-label={label}
+      className={cn(
+        "[--pryvo-route-line:rgba(255,255,255,0.38)] [--pryvo-route-node:#60A5FA] [--pryvo-route-node-ring:#0F2547] mx-auto w-full max-w-[320px] rounded-[28px] border border-white/15 bg-[#0F2547] p-2.5 shadow-[0_20px_44px_-28px_rgb(11_31_58/0.55)] dark:bg-[#15305A]",
+        className,
+      )}
+    >
+      <div className="flex min-h-[420px] flex-col rounded-[20px] border border-white/10 bg-[#0F2547] p-4 dark:bg-[#15305A]">
+        <div className="flex items-center justify-between">
+          <span aria-hidden="true" className="h-1.5 w-14 rounded-[3px] bg-white/25" />
+          <RouteNode live className="size-3" />
         </div>
+        {children}
       </div>
-      <h3 className="type-h3 text-text mt-6">{title}</h3>
-      <p className="type-body text-muted mt-2 text-sm">{body}</p>
     </div>
+  );
+}
+
+function QuickChoice({ icon: Icon, label }: { icon: LucideIcon; label: string }) {
+  return (
+    <span className="inline-flex min-h-10 shrink-0 items-center gap-2 whitespace-nowrap rounded-[10px] border border-white/15 bg-white/5 px-3 text-xs text-white/85">
+      <Icon size={16} strokeWidth={1.75} aria-hidden="true" />
+      {label}
+    </span>
   );
 }
 
 export async function HomeApp() {
   const t = await getTranslations("home.app");
+  const tMedia = await getTranslations("media");
+
+  const steps = [
+    { icon: WifiOff, title: t("steps.offline.title"), body: t("steps.offline.body") },
+    { icon: Share2, title: t("steps.share.title"), body: t("steps.share.body") },
+    { icon: Gauge, title: t("steps.lowData.title"), body: t("steps.lowData.body") },
+  ] as const;
+
+  const customerPanel = (
+    <div className="grid items-start gap-6 md:grid-cols-[minmax(0,320px)_minmax(0,1fr)] lg:gap-8">
+      <DeviceFrame label={t("customerPreview")}>
+        <p className="type-body mt-6 text-[11px] uppercase tracking-[0.12em] text-white/60">
+          {t("sampleLabel")}
+        </p>
+        <p className="type-h3 mt-1 text-white">{t("customerQuickLabel")}</p>
+        <div className="mt-4 flex flex-wrap gap-2">
+          <QuickChoice icon={Users} label={t("quickPeople")} />
+          <QuickChoice icon={Package} label={t("quickGoods")} />
+          <QuickChoice icon={Wrench} label={t("quickServices")} />
+        </div>
+
+        <div className="mt-5 rounded-[16px] border border-white/15 bg-[#15305A] p-4 dark:bg-[#1B3B6B]">
+          <div className="flex items-center gap-2">
+            <RouteNode />
+            <RouteLine className="flex-1" />
+            <RouteNode live className="size-3" />
+          </div>
+          <p className="type-h3 mt-4 text-white">{t("sampleCorridor")}</p>
+          <div className="mt-4 flex items-center gap-2 border-t border-white/10 pt-3">
+            <BadgeCheck size={16} strokeWidth={1.75} className="text-accent shrink-0" aria-hidden="true" />
+            <span className="type-body text-xs text-white/85">{t("verifiedOperator")}</span>
+          </div>
+        </div>
+
+        <div className="mt-auto pt-5">
+          <div className="flex items-center gap-2">
+            <RouteNode />
+            <RouteLine className="flex-1" />
+          </div>
+          <p className="type-body mt-2 text-xs text-white/70">{t("routeHint")}</p>
+        </div>
+      </DeviceFrame>
+
+      <MediaSlot
+        item={media.home.appCustomer}
+        alt={tMedia("homeAppCustomer")}
+        note={t("mediaSlotNote")}
+        className="mx-auto w-full max-w-[420px]"
+      />
+    </div>
+  );
+
+  const operatorPanel = (
+    <div className="grid items-start gap-6 md:grid-cols-[minmax(0,320px)_minmax(0,1fr)] lg:gap-8">
+      <DeviceFrame label={t("operatorPreview")}>
+        <div className="mt-6 flex items-center gap-2 rounded-[16px] border border-white/15 bg-[#15305A] px-3 py-2 dark:bg-[#1B3B6B]">
+          <ShieldCheck size={16} strokeWidth={1.75} className="text-accent shrink-0" aria-hidden="true" />
+          <span className="type-body text-xs text-white/85">{t("operatorVerifiedPartner")}</span>
+        </div>
+
+        <p className="type-h3 mt-5 text-white">{t("capacitySeats")}</p>
+        <div className="mt-2 flex items-center gap-2">
+          <Armchair size={16} strokeWidth={1.75} className="text-white/70 shrink-0" aria-hidden="true" />
+          <span aria-hidden="true" className="h-2 flex-1 rounded-[3px] border border-dashed border-white/25" />
+        </div>
+
+        <p className="type-h3 mt-4 text-white">{t("capacityCargo")}</p>
+        <div className="mt-2 flex items-center gap-2">
+          <Package size={16} strokeWidth={1.75} className="text-white/70 shrink-0" aria-hidden="true" />
+          <span aria-hidden="true" className="h-2 flex-1 rounded-[3px] border border-dashed border-white/25" />
+        </div>
+        <p className="type-body mt-3 text-xs text-white/70">{t("capacityNote")}</p>
+
+        <div className="mt-auto pt-5">
+          <p className="type-h3 text-white">{t("tripStepsLabel")}</p>
+          <div className="mt-3 flex items-center gap-2">
+            <RouteNode />
+            <RouteLine className="flex-1" />
+            <RouteNode live className="size-3" />
+          </div>
+          <div className="mt-3 flex items-center gap-2 rounded-[16px] border border-white/15 bg-[#15305A] px-3 py-2 dark:bg-[#1B3B6B]">
+            <ClipboardCheck size={16} strokeWidth={1.75} className="text-accent shrink-0" aria-hidden="true" />
+            <span className="type-body text-xs text-white/85">{t("tripStepsLabel")}</span>
+          </div>
+        </div>
+      </DeviceFrame>
+
+      <MediaSlot
+        item={media.home.appOperator}
+        alt={tMedia("homeAppOperator")}
+        note={t("mediaSlotNote")}
+        className="mx-auto w-full max-w-[420px]"
+      />
+    </div>
+  );
 
   return (
     <Section id="app" aria-labelledby="app-title" className="section-glow-blue overflow-hidden">
@@ -82,21 +177,35 @@ export async function HomeApp() {
           </Reveal>
         </div>
 
-        <div className="mt-12 grid items-start gap-10 md:grid-cols-2 md:gap-8">
-          <Reveal>
-            <PhoneOutline
-              label={t("customerPreview")}
-              title={t("customerTitle")}
-              body={t("customerBody")}
+        <div className="mt-12 grid gap-10 lg:grid-cols-12 lg:gap-12">
+          <Reveal className="lg:col-span-8">
+            <AppShowcase
+              label={t("viewToggleLabel")}
+              customersLabel={t("customerTitle")}
+              operatorsLabel={t("operatorTitle")}
+              customers={customerPanel}
+              operators={operatorPanel}
             />
           </Reveal>
-          <Reveal delayMs={80}>
-            <PhoneOutline
-              label={t("operatorPreview")}
-              title={t("operatorTitle")}
-              body={t("operatorBody")}
-              operator
-            />
+
+          <Reveal className="lg:col-span-4" delayMs={80}>
+            <h3 id="app-steps-title" className="type-h3 text-text">
+              {t("stepsTitle")}
+            </h3>
+            <ol aria-labelledby="app-steps-title" className="mt-5 space-y-4">
+              {steps.map((step, index) => (
+                <li key={step.title} className="tile-card flex gap-4 p-4">
+                  <IconTile icon={step.icon} />
+                  <div className="min-w-0">
+                    <p className="type-button text-link" aria-hidden="true">
+                      {String(index + 1).padStart(2, "0")}
+                    </p>
+                    <h4 className="type-h3 text-text mt-1">{step.title}</h4>
+                    <p className="type-body text-muted mt-1 text-sm">{step.body}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
           </Reveal>
         </div>
 

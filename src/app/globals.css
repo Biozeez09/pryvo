@@ -300,6 +300,8 @@ html[lang="ar"] {
   }
 
   .btn {
+    flex-shrink: 0;
+    white-space: nowrap;
     transition:
       background-color 180ms ease,
       border-color 180ms ease,
@@ -561,6 +563,7 @@ html[lang="ar"] {
   .nav-link {
     position: relative;
     color: var(--nav-default);
+    white-space: nowrap;
     transition: color 180ms ease;
   }
 
@@ -630,6 +633,7 @@ html[lang="ar"] {
   }
 
   .header-control {
+    white-space: nowrap;
     transition:
       background-color 180ms ease,
       border-color 180ms ease,
@@ -774,6 +778,16 @@ html[lang="ar"] {
     }
   }
 
+  @media (hover: hover) {
+    .faq-card:hover {
+      border-color: var(--pryvo-brand-secondary);
+    }
+
+    .dark .faq-card:hover {
+      border-color: var(--pryvo-link);
+    }
+  }
+
   .footer-heading {
     color: var(--pryvo-footer-heading);
   }
@@ -784,17 +798,18 @@ html[lang="ar"] {
     text-decoration-color: var(--pryvo-accent);
     text-decoration-thickness: 2px;
     text-underline-offset: 4px;
+    white-space: nowrap;
     transition: color 180ms ease;
   }
 
   .footer-link:focus-visible {
-    color: var(--pryvo-footer-text);
+    color: #ffffff;
     text-decoration-line: underline;
   }
 
   @media (hover: hover) {
     .footer-link:hover {
-      color: var(--pryvo-footer-text);
+      color: #ffffff;
       text-decoration-line: underline;
     }
   }

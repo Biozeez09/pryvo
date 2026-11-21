@@ -80,6 +80,37 @@ for (const locale of locales) {
   }
 }
 
+for (const locale of locales) {
+  for (const viewport of viewports) {
+    test(`CTA labels stay on one line and pages do not overflow: ${locale}, ${viewport.name}`, async ({
+      page,
+    }) => {
+      await preparePage(page, locale, "light", viewport.width, viewport.height);
+
+      const result = await page.evaluate(() => {
+        const selectors = [".btn", ".footer-link", ".nav-link", '[role="tab"]'];
+        const unwrapped = Array.from(document.querySelectorAll(selectors.join(",")))
+          .filter((element) => {
+            const style = window.getComputedStyle(element);
+            return style.display !== "none" && style.whiteSpace !== "nowrap";
+          })
+          .map(
+            (element) =>
+              `${element.tagName.toLowerCase()}[${element.getAttribute("class") ?? ""}]`,
+          );
+
+        return {
+          unwrapped,
+          overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+        };
+      });
+
+      expect(result.unwrapped, `Single line labels for ${locale} ${viewport.name}`).toEqual([]);
+      expect(result.overflow, `No horizontal overflow for ${locale} ${viewport.name}`).toBeLessThanOrEqual(1);
+    });
+  }
+}
+
 const stage2bSections = [
   "seats",
   "operators",
