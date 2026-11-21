@@ -84,7 +84,6 @@ const stage2bSections = [
   "seats",
   "operators",
   "business",
-  "languages",
   "app",
   "faq",
   "cta",

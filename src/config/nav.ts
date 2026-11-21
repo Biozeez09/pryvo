@@ -39,7 +39,6 @@ export const homeSectionLinks = [
   { key: "seats", id: "seats" },
   { key: "operators", id: "operators" },
   { key: "business", id: "business" },
-  { key: "languages", id: "languages" },
   { key: "app", id: "app" },
   { key: "faq", id: "faq" },
   { key: "cta", id: "cta" },

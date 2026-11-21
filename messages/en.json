@@ -281,34 +281,6 @@
       "primaryCta": "Talk to us",
       "secondaryCta": "See how it works"
     },
-    "languages": {
-      "title": "Built for the languages people actually use.",
-      "lead": "Pryvo is being designed in English, Hausa and Arabic from the start, not added later.",
-      "samplesTitle": "Example home page headlines",
-      "samples": {
-        "en": "Move anything, anywhere in Nigeria.",
-        "ha": "Aika ko ɗaukar komai, a ko'ina a Najeriya.",
-        "ar": "انقل أي شيء إلى أي مكان في نيجيريا."
-      },
-      "open": "Open this language",
-      "directionLtr": "Left to right",
-      "directionRtl": "Right to left",
-      "commitments": {
-        "plain": {
-          "title": "Plain language first",
-          "body": "Short sentences and clear actions, even on a small screen."
-        },
-        "direction": {
-          "title": "Right to left is a first class layout",
-          "body": "Arabic pages mirror the layout, not just the words."
-        },
-        "access": {
-          "title": "Keyboard and screen reader support",
-          "body": "Every control works without a mouse."
-        }
-      },
-      "reviewNote": "Hausa and Arabic copy is in draft until native speakers review it."
-    },
     "app": {
       "title": "The whole journey, in your hand.",
       "lead": "A customer app and an operator app are planned. Both are being designed for low end phones and slow networks.",
@@ -427,7 +399,6 @@
       "seats": "Empty seats",
       "operators": "For operators",
       "business": "For businesses",
-      "languages": "Languages",
       "app": "The app",
       "faq": "Questions",
       "cta": "Get started"

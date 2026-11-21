@@ -7,7 +7,6 @@ import { HomeBusiness } from "@/components/home/business";
 import { HomeCta } from "@/components/home/cta";
 import { HomeFaq } from "@/components/home/faq";
 import { HomeFilm } from "@/components/home/film";
-import { HomeLanguages } from "@/components/home/languages";
 import { HomeOffer } from "@/components/home/offer";
 import { HomeOperators } from "@/components/home/operators";
 import { HomeProcess } from "@/components/home/process";
@@ -86,7 +85,6 @@ export default async function HomePage({ params }: HomePageProps) {
       <HomeSeats />
       <HomeOperators />
       <HomeBusiness />
-      <HomeLanguages />
       <HomeApp />
       <HomeFaq />
       <HomeCta />

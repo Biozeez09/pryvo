@@ -26,12 +26,12 @@ The grouped worksheet with empty decision and date columns is `docs/OWNER_DECISI
 
 ## Summary
 
-- Published: 61
+- Published: 48
 - Planned: 290
 - Needs owner decision: 72
-- Draft translation: 3
+- Draft translation: 0
 
-Generated on 2026-11-17.
+Generated on 2026-11-21.
 
 | Key | English copy | Status | Note |
 | --- | --- | --- | --- |
@@ -160,22 +160,6 @@ Generated on 2026-11-17.
 | `home.business.planned` | Invoicing and dedicated account management are planned, with details still to be confirmed. | Planned | Describes a product feature that is not live yet. |
 | `home.business.primaryCta` | Talk to us | Planned | Describes a product feature that is not live yet. |
 | `home.business.secondaryCta` | See how it works | Planned | Describes a product feature that is not live yet. |
-| `home.languages.title` | Built for the languages people actually use. | Published | Visible on the pre-launch site today. |
-| `home.languages.lead` | Pryvo is being designed in English, Hausa and Arabic from the start, not added later. | Published | Visible on the pre-launch site today. |
-| `home.languages.samplesTitle` | Example home page headlines | Published | Visible on the pre-launch site today. |
-| `home.languages.samples.en` | Move anything, anywhere in Nigeria. | Draft translation | Native review is required before launch. |
-| `home.languages.samples.ha` | Aika ko ɗaukar komai, a ko'ina a Najeriya. | Draft translation | Native review is required before launch. |
-| `home.languages.samples.ar` | انقل أي شيء إلى أي مكان في نيجيريا. | Draft translation | Native review is required before launch. |
-| `home.languages.open` | Open this language | Published | Visible on the pre-launch site today. |
-| `home.languages.directionLtr` | Left to right | Published | Visible on the pre-launch site today. |
-| `home.languages.directionRtl` | Right to left | Published | Visible on the pre-launch site today. |
-| `home.languages.commitments.plain.title` | Plain language first | Published | Visible on the pre-launch site today. |
-| `home.languages.commitments.plain.body` | Short sentences and clear actions, even on a small screen. | Published | Visible on the pre-launch site today. |
-| `home.languages.commitments.direction.title` | Right to left is a first class layout | Published | Visible on the pre-launch site today. |
-| `home.languages.commitments.direction.body` | Arabic pages mirror the layout, not just the words. | Published | Visible on the pre-launch site today. |
-| `home.languages.commitments.access.title` | Keyboard and screen reader support | Published | Visible on the pre-launch site today. |
-| `home.languages.commitments.access.body` | Every control works without a mouse. | Published | Visible on the pre-launch site today. |
-| `home.languages.reviewNote` | Hausa and Arabic copy is in draft until native speakers review it. | Published | Visible on the pre-launch site today. |
 | `home.app.title` | The whole journey, in your hand. | Planned | Describes a product feature that is not live yet. |
 | `home.app.lead` | A customer app and an operator app are planned. Both are being designed for low end phones and slow networks. | Planned | Describes a product feature that is not live yet. |
 | `home.app.customerTitle` | For customers | Planned | Describes a product feature that is not live yet. |

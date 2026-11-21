@@ -281,34 +281,6 @@
       "primaryCta": "Yi magana da mu",
       "secondaryCta": "Duba yadda yake aiki"
     },
-    "languages": {
-      "title": "An gina shi don harsunan da mutane suke amfani da su.",
-      "lead": "Ana tsara Pryvo cikin Turanci, Hausa da Larabci tun daga farko, ba a ƙara su daga baya ba.",
-      "samplesTitle": "Misalan kanun shafin farko",
-      "samples": {
-        "en": "Move anything, anywhere in Nigeria.",
-        "ha": "Aika ko ɗaukar komai, a ko'ina a Najeriya.",
-        "ar": "انقل أي شيء إلى أي مكان في نيجيريا."
-      },
-      "open": "Buɗe a wannan harshe",
-      "directionLtr": "Hagu zuwa dama",
-      "directionRtl": "Dama zuwa hagu",
-      "commitments": {
-        "plain": {
-          "title": "Harshe mai sauƙi da farko",
-          "body": "Gajerun jumloli da ayyuka bayyananne, har a kan ƙaramin allo."
-        },
-        "direction": {
-          "title": "Dama zuwa hagu tsarin farko ne",
-          "body": "Shafukan Larabci suna juya tsarin, ba kalmomi kawai ba."
-        },
-        "access": {
-          "title": "Tallafin madannai da mai karanta allo",
-          "body": "Kowane iko yana aiki ba tare da linzamin kwamfuta ba."
-        }
-      },
-      "reviewNote": "Rubutun Hausa da Larabci daftari ne har sai masu harshe sun duba su."
-    },
     "app": {
       "title": "Duk tafiyar, a hannunka.",
       "lead": "Ana shirin aikace-aikacen abokin ciniki da na mai jigila. An tsara su don wayoyi masu sauƙi da cibiyoyin sadarwa masu jinkiri.",
@@ -427,7 +399,6 @@
       "seats": "Wuraren da suka fanko",
       "operators": "Ga masu jigila",
       "business": "Ga kasuwanci",
-      "languages": "Harsuna",
       "app": "Aikace-aikacen",
       "faq": "Tambayoyi",
       "cta": "Fara"
