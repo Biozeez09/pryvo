@@ -88,7 +88,7 @@ async function expectHoverColor(locator: Locator, expected: string) {
 test.describe("header hover states", () => {
   test.skip(({ isMobile }) => Boolean(isMobile), "Pointer hover runs on the desktop project.");
 
-  test("over hero: white link turns emerald with a route underline", async ({ page }) => {
+  test("over hero: white link turns emerald with a solid underline", async ({ page }) => {
     await openHome(page, "light");
     await expect(page.locator(".site-header")).toHaveAttribute("data-over-hero", "true");
 
@@ -107,6 +107,9 @@ test.describe("header hover states", () => {
     await expect
       .poll(() => link.evaluate((element) => getComputedStyle(element, "::after").transform))
       .toBe("matrix(1, 0, 0, 1, 0, 0)");
+    await expect
+      .poll(() => link.evaluate((element) => getComputedStyle(element, "::after").borderTopStyle))
+      .toBe("none");
   });
 
   test("scrolled light: navy link turns blue", async ({ page }) => {
@@ -136,7 +139,7 @@ test.describe("header hover states", () => {
     await expectHoverColor(link, colors.accent);
   });
 
-  test("current page keeps the hover color and route node", async ({ page }) => {
+  test("current page keeps the hover color and solid underline", async ({ page }) => {
     await openHome(page, "light");
     await page.goto("/en/travel/", { waitUntil: "load" });
 
@@ -147,8 +150,8 @@ test.describe("header hover states", () => {
       .poll(() => link.evaluate((element) => getComputedStyle(element, "::after").opacity))
       .toBe("1");
     await expect
-      .poll(() => link.evaluate((element) => getComputedStyle(element, "::before").opacity))
-      .toBe("1");
+      .poll(() => link.evaluate((element) => getComputedStyle(element, "::after").borderTopStyle))
+      .toBe("none");
   });
 });
 
