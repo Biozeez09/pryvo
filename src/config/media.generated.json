@@ -178,6 +178,34 @@
       "height": 552,
       "bytes": 72130,
       "format": "JPEG"
+    },
+    "sendGoodsBg1": {
+      "src": "/images/send-goods-bg1.jpg",
+      "width": 736,
+      "height": 736,
+      "bytes": 55114,
+      "format": "JPEG"
+    },
+    "sendGoodsBg2": {
+      "src": "/images/send-goods-bg2.jpg",
+      "width": 703,
+      "height": 736,
+      "bytes": 49680,
+      "format": "JPEG"
+    },
+    "sendGoodsBg3": {
+      "src": "/images/send-goods-bg3.jpg",
+      "width": 626,
+      "height": 415,
+      "bytes": 39190,
+      "format": "JPEG"
+    },
+    "movingAlong": {
+      "src": "/images/moving-along.jpg",
+      "width": 736,
+      "height": 736,
+      "bytes": 55831,
+      "format": "JPEG"
     }
   }
 }

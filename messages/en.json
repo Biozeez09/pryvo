@@ -79,7 +79,12 @@
     "travelPageBg2": "Passengers boarding a commercial shuttle van at a busy terminal.",
     "travelPageBg3": "City commuters walking near transit vehicles in Lagos.",
     "travelConfidence": "Smiling driver standing beside a clean commercial passenger vehicle.",
-    "cheaperSeats": "Passengers seated comfortably inside a shared interstate bus."
+    "cheaperSeats": "Passengers seated comfortably inside a shared interstate bus.",
+    "sendGoodsBg1": "Commercial parcels and cargo being prepared for road transport in Nigeria.",
+    "sendGoodsBg2": "Goods being loaded for delivery along a Nigerian road corridor.",
+    "sendGoodsBg3": "Parcel delivery work at a Nigerian transport stop.",
+    "movingAlong": "Goods moving along an existing road route in Nigeria.",
+    "sendGoodsFlow": "Route frame for the planned dispatch checkpoint preview."
   },
   "home": {
     "about": {
@@ -500,15 +505,18 @@
         "steps": {
           "request": {
             "title": "Request",
-            "body": "Describe what you want to send and where it needs to go."
+            "body": "Describe what you want to send and where it needs to go.",
+            "checkpoint": "Request details and route are recorded."
           },
           "match": {
             "title": "Match",
-            "body": "See operators with space along the route."
+            "body": "See operators with space along the route.",
+            "checkpoint": "Operators with space on the route are shown."
           },
           "pickup": {
             "title": "Pickup",
-            "body": "Hand over the item at the agreed place."
+            "body": "Hand over the item at the agreed place.",
+            "checkpoint": "Pickup point and handover details are confirmed."
           },
           "track": {
             "title": "Track",
@@ -516,8 +524,23 @@
           },
           "delivered": {
             "title": "Delivered and paid",
-            "body": "Confirm delivery and settle payment. Timing rules are not final."
+            "body": "Confirm delivery and settle payment. Timing rules are not final.",
+            "checkpoint": "Delivery confirmation closes the job record. Payment rules need owner approval."
           }
+        },
+        "summary": {
+          "title": "Dispatch checkpoint summary",
+          "lead": "Planned checkpoints show the record a parcel will have from pickup to receipt.",
+          "status": "Planned",
+          "states": {
+            "pickupConfirmed": "Pickup confirmed",
+            "inTransit": "In transit on corridor",
+            "handoffVerified": "Recipient handoff verified",
+            "receiptLogged": "Digital receipt logged"
+          },
+          "receiptBody": "A delivery record is planned after handoff. No receipt is issued before launch.",
+          "note": "No parcel, tracking code or price is shown. Every checkpoint is planned until the service launches.",
+          "mediaNote": "Licensed dispatch photography slot. The brand frame is shown until an owner approved image is supplied."
         }
       },
       "routes": {

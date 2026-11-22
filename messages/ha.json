@@ -79,7 +79,12 @@
     "travelPageBg2": "Fasinja suna shiga motar shuttle ta kasuwanci a tashar jama'a.",
     "travelPageBg3": "Mutanen birni suna tafiya kusa da motocin sufuri a Legas.",
     "travelConfidence": "Direba mai murmushi yana tsaye kusa da motar fasinja mai tsabta.",
-    "cheaperSeats": "Fasinja suna zaune cikin motar bas ta tsakanin jihohi."
+    "cheaperSeats": "Fasinja suna zaune cikin motar bas ta tsakanin jihohi.",
+    "sendGoodsBg1": "Kunshin kasuwanci da kaya ana shirya su don sufuri ta hanya a Najeriya.",
+    "sendGoodsBg2": "Ana lodin kaya don isarwa a kan hanyar Najeriya.",
+    "sendGoodsBg3": "Aikin isar da kunshi a tashar sufuri ta Najeriya.",
+    "movingAlong": "Kaya suna tafiya a kan hanyar da ake bi a Najeriya.",
+    "sendGoodsFlow": "Fanet ɗin hanya don duba matakan isar da kaya da aka shirya."
   },
   "home": {
     "about": {
@@ -500,15 +505,18 @@
         "steps": {
           "request": {
             "title": "Nema",
-            "body": "Bayyana abin da kake son aikawa da inda zai je."
+            "body": "Bayyana abin da kake son aikawa da inda zai je.",
+            "checkpoint": "An rubuta bayanan nema da hanyar da za a bi."
           },
           "match": {
             "title": "Daidaita",
-            "body": "Duba masu sufuri da ke da sarari a hanyar."
+            "body": "Duba masu sufuri da ke da sarari a hanyar.",
+            "checkpoint": "Ana nuna masu sufuri da ke da sarari a hanyar."
           },
           "pickup": {
             "title": "Karɓar kaya",
-            "body": "Mika kayan a wurin da aka yarda."
+            "body": "Mika kayan a wurin da aka yarda.",
+            "checkpoint": "An tabbatar da wurin karɓa da bayanan mika kaya."
           },
           "track": {
             "title": "Bi diddigin",
@@ -516,8 +524,23 @@
           },
           "delivered": {
             "title": "An isar kuma an biya",
-            "body": "Tabbatar da isar kaya da biya. Har yanzu ba a tabbatar da ƙa'idodin lokaci ba."
+            "body": "Tabbatar da isar kaya da biya. Har yanzu ba a tabbatar da ƙa'idodin lokaci ba.",
+            "checkpoint": "Tabbatar da isarwa yana rufe bayanan aikin. Ka'idojin biya suna buƙatar amincewar mai kamfanin."
           }
+        },
+        "summary": {
+          "title": "Taƙaitaccen bayanan matakan jigila",
+          "lead": "Matakan da aka shirya suna nuna bayanan da kayan za su samu daga karɓa har zuwa rasit.",
+          "status": "An shirya",
+          "states": {
+            "pickupConfirmed": "An tabbatar da karɓar kaya",
+            "inTransit": "Kaya suna kan hanya",
+            "handoffVerified": "An tabbatar da mika kaya ga mai karɓa",
+            "receiptLogged": "An rubuta rasit ɗin dijital"
+          },
+          "receiptBody": "An shirya bayanan isarwa bayan mika kaya. Ba a bayar da rasit kafin ƙaddamarwa ba.",
+          "note": "Ba a nuna kaya, lambar bin diddigi ko farashi ba. Duk matakan an shirya su har sai sabis ɗin ya fara aiki.",
+          "mediaNote": "Wurin hoton jigila mai lasisi. Ana nuna tsarin alama har sai an sami hoton da mai kamfanin ya amince da shi."
         }
       },
       "routes": {
