@@ -120,6 +120,7 @@ test("prelaunch build emits noindex and blocks indexing in robots and sitemap", 
 });
 
 test("Travel hero animates and honors reduced motion", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
   await openPage(page, "en", "travel");
 
   const slides = page.locator(".travel-hero-slide");
