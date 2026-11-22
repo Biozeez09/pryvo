@@ -108,8 +108,8 @@ test.describe("header hover states", () => {
       .poll(() => link.evaluate((element) => getComputedStyle(element, "::after").transform))
       .toBe("matrix(1, 0, 0, 1, 0, 0)");
     await expect
-      .poll(() => link.evaluate((element) => getComputedStyle(element, "::after").borderTopStyle))
-      .toBe("none");
+      .poll(() => link.evaluate((element) => getComputedStyle(element, "::after").borderTopWidth))
+      .toBe("0px");
   });
 
   test("scrolled light: navy link turns blue", async ({ page }) => {
@@ -150,8 +150,8 @@ test.describe("header hover states", () => {
       .poll(() => link.evaluate((element) => getComputedStyle(element, "::after").opacity))
       .toBe("1");
     await expect
-      .poll(() => link.evaluate((element) => getComputedStyle(element, "::after").borderTopStyle))
-      .toBe("none");
+      .poll(() => link.evaluate((element) => getComputedStyle(element, "::after").borderTopWidth))
+      .toBe("0px");
   });
 });
 

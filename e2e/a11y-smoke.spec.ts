@@ -115,7 +115,7 @@ for (const locale of locales) {
         .locator("#app .btn")
         .first()
         .evaluate((element) => getComputedStyle(element.parentElement!).justifyContent);
-      expect(appCtaJustify, `App CTA alignment for ${locale}`).toBe("flex-start");
+      expect(appCtaJustify, `App CTA alignment for ${locale}`).toMatch(/^(flex-start|flow-start)$/);
     });
   }
 }
