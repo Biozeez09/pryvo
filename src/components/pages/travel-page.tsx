@@ -8,6 +8,8 @@ import {
   type BentoItem,
 } from "@/components/pages/core-layouts";
 import { PageShell } from "@/components/pages/page-shell";
+import { MediaImage } from "@/components/media/media-image";
+import { media } from "@/config/media";
 import { Card } from "@/components/ui/card";
 import { Container } from "@/components/ui/container";
 import { IconTile } from "@/components/ui/icon-tile";
@@ -35,10 +37,36 @@ export async function TravelPage() {
     icon,
   }));
 
+  const heroBackdrop = (
+    <>
+      <MediaImage
+        item={media.pages.travel}
+        alt={tMedia("travelPageBg1")}
+        className="travel-hero-slide travel-hero-slide-one"
+        sizes="100vw"
+        preload
+        fetchPriority="high"
+      />
+      <MediaImage
+        item={media.pages.travelBg2}
+        alt={tMedia("travelPageBg2")}
+        className="travel-hero-slide travel-hero-slide-two"
+        sizes="100vw"
+      />
+      <MediaImage
+        item={media.pages.travelBg3}
+        alt={tMedia("travelPageBg3")}
+        className="travel-hero-slide travel-hero-slide-three"
+        sizes="100vw"
+      />
+    </>
+  );
+
   return (
     <PageShell
       title={t("title")}
       intro={t("lead")}
+      heroBackdrop={heroBackdrop}
       heroActions={[
         { label: t("hero.primaryCta"), href: "/waitlist", variant: "accent" },
         { label: t("hero.secondaryCta"), href: "#journeys", variant: "inverseOutline" },
@@ -84,8 +112,13 @@ export async function TravelPage() {
               </Button>
             </Reveal>
             <Reveal delayMs={80}>
-              <div className="media-fallback relative aspect-[16/10] overflow-hidden rounded-[22px]">
-                <div role="img" aria-label={tMedia("travelHero")} className="absolute inset-0" />
+              <div className="overflow-hidden rounded-[16px] border border-border bg-brand">
+                <MediaImage
+                  item={media.pages.travelConfidence}
+                  alt={tMedia("travelConfidence")}
+                  className="h-auto w-full object-contain"
+                  sizes="(max-width: 1024px) 100vw, 45vw"
+                />
               </div>
             </Reveal>
           </div>
@@ -116,8 +149,13 @@ export async function TravelPage() {
         <Container>
           <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
             <Reveal>
-              <div className="media-fallback relative aspect-[16/10] overflow-hidden rounded-[22px]">
-                <div role="img" aria-label={tMedia("homeEmptySeats")} className="absolute inset-0" />
+              <div className="overflow-hidden rounded-[16px] border border-border bg-brand">
+                <MediaImage
+                  item={media.pages.travelSeats}
+                  alt={tMedia("cheaperSeats")}
+                  className="h-auto w-full object-contain"
+                  sizes="(max-width: 1024px) 100vw, 45vw"
+                />
               </div>
             </Reveal>
             <Reveal delayMs={80}>

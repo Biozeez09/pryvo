@@ -519,6 +519,126 @@ html[lang="ar"] {
     background-image: var(--pryvo-media-gradient);
   }
 
+  .travel-hero-slide {
+    position: absolute;
+    inset: 0;
+    height: 100%;
+    width: 100%;
+    object-fit: cover;
+    animation-duration: 19.5s;
+    animation-iteration-count: infinite;
+    animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+    will-change: opacity, transform;
+  }
+
+  .travel-hero-slide-one {
+    animation-name: travel-slide-one;
+  }
+
+  .travel-hero-slide-two {
+    animation-name: travel-slide-two;
+  }
+
+  .travel-hero-slide-three {
+    animation-name: travel-slide-three;
+  }
+
+  .travel-hero-overlay {
+    background-image:
+      linear-gradient(
+        90deg,
+        rgba(11, 31, 58, 0.88) 0%,
+        rgba(11, 31, 58, 0.82) 45%,
+        rgba(11, 31, 58, 0.68) 100%
+      ),
+      linear-gradient(
+        180deg,
+        rgba(11, 31, 58, 0.24) 0%,
+        rgba(11, 31, 58, 0.08) 55%,
+        rgba(11, 31, 58, 0.42) 100%
+      );
+  }
+
+  [dir="rtl"] .travel-hero-overlay {
+    background-image:
+      linear-gradient(
+        270deg,
+        rgba(11, 31, 58, 0.88) 0%,
+        rgba(11, 31, 58, 0.82) 45%,
+        rgba(11, 31, 58, 0.68) 100%
+      ),
+      linear-gradient(
+        180deg,
+        rgba(11, 31, 58, 0.24) 0%,
+        rgba(11, 31, 58, 0.08) 55%,
+        rgba(11, 31, 58, 0.42) 100%
+      );
+  }
+
+  @keyframes travel-slide-one {
+    0%,
+    33.333% {
+      opacity: 1;
+      transform: scale(1);
+    }
+    40%,
+    93.333% {
+      opacity: 0;
+      transform: scale(1);
+    }
+    100% {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  @keyframes travel-slide-two {
+    0%,
+    33.333% {
+      opacity: 0;
+      transform: scale(1);
+    }
+    40%,
+    66.667% {
+      opacity: 1;
+      transform: scale(1.06);
+    }
+    73.333%,
+    100% {
+      opacity: 0;
+      transform: scale(1);
+    }
+  }
+
+  @keyframes travel-slide-three {
+    0%,
+    66.667% {
+      opacity: 0;
+      transform: scale(1);
+    }
+    73.333%,
+    93.333% {
+      opacity: 1;
+      transform: scale(1.06);
+    }
+    100% {
+      opacity: 0;
+      transform: scale(1);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .travel-hero-slide {
+      animation: none;
+      opacity: 0;
+      transform: none;
+    }
+
+    .travel-hero-slide-one {
+      opacity: 1;
+    }
+  }
+
   .site-header {
     --nav-default: var(--pryvo-text);
     --nav-hover: var(--pryvo-brand-secondary);
