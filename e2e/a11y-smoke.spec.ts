@@ -113,7 +113,6 @@ for (const locale of locales) {
 
 const stage2bSections = [
   "seats",
-  "operators",
   "business",
   "app",
   "faq",

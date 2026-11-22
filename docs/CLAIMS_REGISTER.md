@@ -27,11 +27,11 @@ The grouped worksheet with empty decision and date columns is `docs/OWNER_DECISI
 ## Summary
 
 - Published: 58
-- Planned: 312
-- Needs owner decision: 72
+- Planned: 280
+- Needs owner decision: 69
 - Draft translation: 0
 
-Generated on 2026-11-21.
+Generated on 2026-11-22.
 
 | Key | English copy | Status | Note |
 | --- | --- | --- | --- |
@@ -115,41 +115,6 @@ Generated on 2026-11-21.
 | `home.seats.operators.three` | Keep trip and payment details in one place. | Planned | Describes a product feature that is not live yet. |
 | `home.seats.primaryCta` | Become a founding partner | Planned | Describes a product feature that is not live yet. |
 | `home.seats.secondaryCta` | Join the waitlist | Planned | Describes a product feature that is not live yet. |
-| `home.seats.seatLegendAvailable` | Open seat | Planned | Describes a product feature that is not live yet. |
-| `home.seats.seatLegendTaken` | Reserved seat | Planned | Describes a product feature that is not live yet. |
-| `home.seats.routeStart` | Start | Planned | Describes a product feature that is not live yet. |
-| `home.seats.routeEnd` | Destination | Planned | Describes a product feature that is not live yet. |
-| `home.seats.previewLabel` | Decorative seat map preview | Planned | Describes a product feature that is not live yet. |
-| `home.operators.title` | Built around the work operators already do. | Planned | Describes a product feature that is not live yet. |
-| `home.operators.lead` | Pryvo is planned as a marketplace for verified operators, not another transport company. | Planned | Describes a product feature that is not live yet. |
-| `home.operators.benefits.earn.title` | More from every trip | Planned | Describes a product feature that is not live yet. |
-| `home.operators.benefits.earn.body` | Fill seats and spare cargo space that you already have. | Planned | Describes a product feature that is not live yet. |
-| `home.operators.benefits.control.title` | Choose what you accept | Planned | Describes a product feature that is not live yet. |
-| `home.operators.benefits.control.body` | See the booking details before you confirm. | Planned | Describes a product feature that is not live yet. |
-| `home.operators.benefits.onePlace.title` | One place to manage trips | Planned | Describes a product feature that is not live yet. |
-| `home.operators.benefits.onePlace.body` | Keep bookings, trip status and payment records together. | Planned | Describes a product feature that is not live yet. |
-| `home.operators.stepsLabel` | From interest to a first booking | Planned | Describes a product feature that is not live yet. |
-| `home.operators.steps.register.title` | Register interest | Planned | Describes a product feature that is not live yet. |
-| `home.operators.steps.register.body` | Tell us about your vehicle and the routes you run. | Planned | Describes a product feature that is not live yet. |
-| `home.operators.steps.verify.title` | Complete checks | Needs owner decision | Verification evidence and steps need owner approval. |
-| `home.operators.steps.verify.body` | We will confirm identity, documents and vehicle details before approval. | Needs owner decision | Verification evidence and steps need owner approval. |
-| `home.operators.steps.start.title` | Start taking bookings | Planned | Describes a product feature that is not live yet. |
-| `home.operators.steps.start.body` | Accept work that fits your route when the platform opens. | Planned | Describes a product feature that is not live yet. |
-| `home.operators.dashboardLabel` | Decorative operator dashboard preview | Planned | Describes a product feature that is not live yet. |
-| `home.operators.dashboard.earnings` | Earnings | Planned | Describes a product feature that is not live yet. |
-| `home.operators.dashboard.bookings` | Bookings | Planned | Describes a product feature that is not live yet. |
-| `home.operators.dashboard.reviews` | Ratings | Planned | Describes a product feature that is not live yet. |
-| `home.operators.typesTitle` | Operator types we plan to support | Planned | Describes a product feature that is not live yet. |
-| `home.operators.types.busOperators` | Bus operators | Planned | Describes a product feature that is not live yet. |
-| `home.operators.types.shuttleVans` | Shuttle and van companies | Planned | Describes a product feature that is not live yet. |
-| `home.operators.types.keke` | Keke riders and associations | Planned | Describes a product feature that is not live yet. |
-| `home.operators.types.taxi` | Taxi drivers and unions | Planned | Describes a product feature that is not live yet. |
-| `home.operators.types.dispatch` | Dispatch riders | Planned | Describes a product feature that is not live yet. |
-| `home.operators.types.truckOwners` | Truck owners | Planned | Describes a product feature that is not live yet. |
-| `home.operators.types.smallLogistics` | Small logistics businesses | Planned | Describes a product feature that is not live yet. |
-| `home.operators.planned` | Commission, payout timing and founding partner benefits still need owner confirmation. | Needs owner decision | Commission, payout timing and founding partner benefits need owner approval. |
-| `home.operators.primaryCta` | Pre-register as an operator | Planned | Describes a product feature that is not live yet. |
-| `home.operators.secondaryCta` | See how safety works | Planned | Describes a product feature that is not live yet. |
 | `home.business.title` | Moving your business should not be a side job. | Planned | Describes a product feature that is not live yet. |
 | `home.business.lead` | Pryvo for Business is planned to give teams one place to arrange transport and logistics. | Planned | Describes a product feature that is not live yet. |
 | `home.business.checklistLabel` | Business checklist | Planned | Describes a product feature that is not live yet. |

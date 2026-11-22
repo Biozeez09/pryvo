@@ -52,8 +52,6 @@ describe("public claims register", () => {
       "home.faq.items.business.answer",
       "home.faq.items.join.answer",
       "home.faq.items.fee.answer",
-      "home.operators.planned",
-      "home.operators.steps.verify.body",
       "pages.operators.partners.firstHundred",
       "pages.operators.earn.plannedNote",
       "pages.operators.join.finalNote",
