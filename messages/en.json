@@ -63,7 +63,7 @@
     "homeAbout": "Placeholder for the about section image",
     "advertPoster": "Placeholder for the advert film poster",
     "advertVideo": "Pryvo advert film",
-    "homeEmptySeats": "Placeholder for the empty seats image",
+    "homeEmptySeats": "Rows of empty passenger seats inside a vehicle.",
     "homeOperators": "Placeholder for the operators image",
     "homeBusinesses": "Placeholder for the businesses image",
     "homeSafety": "Placeholder for the safety image",
@@ -74,8 +74,8 @@
     "safetyHero": "Placeholder for the safety page image",
     "aboutHero": "Placeholder for the about page image",
     "ogDefault": "Pryvo Logistics share card",
-    "homeAppCustomer": "Placeholder for the customer app photography slot",
-    "homeAppOperator": "Placeholder for the operator app photography slot"
+    "homeAppOperator": "Placeholder for the operator app photography slot",
+    "homeWholeJourney": "A phone held in a hand during a journey."
   },
   "home": {
     "about": {
@@ -210,64 +210,7 @@
         "three": "Keep trip and payment details in one place."
       },
       "primaryCta": "Become a founding partner",
-      "secondaryCta": "Join the waitlist",
-      "seatLegendAvailable": "Open seat",
-      "seatLegendTaken": "Reserved seat",
-      "routeStart": "Start",
-      "routeEnd": "Destination",
-      "previewLabel": "Decorative seat map preview"
-    },
-    "operators": {
-      "title": "Built around the work operators already do.",
-      "lead": "Pryvo is planned as a marketplace for verified operators, not another transport company.",
-      "benefits": {
-        "earn": {
-          "title": "More from every trip",
-          "body": "Fill seats and spare cargo space that you already have."
-        },
-        "control": {
-          "title": "Choose what you accept",
-          "body": "See the booking details before you confirm."
-        },
-        "onePlace": {
-          "title": "One place to manage trips",
-          "body": "Keep bookings, trip status and payment records together."
-        }
-      },
-      "stepsLabel": "From interest to a first booking",
-      "steps": {
-        "register": {
-          "title": "Register interest",
-          "body": "Tell us about your vehicle and the routes you run."
-        },
-        "verify": {
-          "title": "Complete checks",
-          "body": "We will confirm identity, documents and vehicle details before approval."
-        },
-        "start": {
-          "title": "Start taking bookings",
-          "body": "Accept work that fits your route when the platform opens."
-        }
-      },
-      "dashboardLabel": "Decorative operator dashboard preview",
-      "dashboard": {
-        "earnings": "Earnings",
-        "bookings": "Bookings",
-        "reviews": "Ratings"
-      },
-      "typesTitle": "Operator types we plan to support",
-      "types": {
-        "busOperators": "Bus operators",
-        "shuttleVans": "Shuttle and van companies",
-        "keke": "Keke riders and associations",
-        "taxi": "Taxi drivers and unions",
-        "dispatch": "Dispatch riders",
-        "truckOwners": "Truck owners",
-        "smallLogistics": "Small logistics businesses"
-      },
-      "planned": "Commission, payout timing and founding partner benefits still need owner confirmation.",
-      "primaryCta": "Pre-register as an operator",
-      "secondaryCta": "See how safety works"
+      "secondaryCta": "Join the waitlist"
     },
     "business": {
       "title": "Moving your business should not be a side job.",

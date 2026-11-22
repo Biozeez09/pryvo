@@ -128,5 +128,21 @@
       "height": 1080,
       "bytes": 293626
     }
+  },
+  "suppliedImages": {
+    "emptySeats": {
+      "src": "/images/every-empty-seat.jpg",
+      "width": 5760,
+      "height": 3840,
+      "bytes": 2851929,
+      "format": "JPEG"
+    },
+    "wholeJourney": {
+      "src": "/images/the-whole-journey.jpg",
+      "width": 5437,
+      "height": 3987,
+      "bytes": 3603329,
+      "format": "JPEG"
+    }
   }
 }

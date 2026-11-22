@@ -59,7 +59,6 @@ The home about image must be a real licensed photo. A 4:5 crop is used in the sp
 
 | Slot              | File                                 | Recommended size       | Alt key                | Search terms                                                                      |
 | ----------------- | ------------------------------------ | ---------------------- | ---------------------- | --------------------------------------------------------------------------------- |
-| Home, empty seats | `/media/home/pryvo-empty-seats.avif` | 1200x900, under 140KB  | `media.homeEmptySeats` | Nigerian bus passenger window; shared bus Nigeria; Lagos commuter                 |
 | Home, operators   | `/media/home/pryvo-operators.avif`   | 1200x900, under 140KB  | `media.homeOperators`  | Nigerian truck driver; Nigerian bus driver phone; dispatch rider Nigeria          |
 | Home, businesses  | `/media/home/pryvo-businesses.avif`  | 1200x900, under 140KB  | `media.homeBusinesses` | Nigerian business owner parcels; Nigerian market trader; warehouse worker Nigeria |
 | Home, safety      | `/media/home/pryvo-safety.avif`      | 1200x900, under 140KB  | `media.homeSafety`     | Nigerian woman using phone; passenger phone Nigeria; Nigerian family travel       |
@@ -71,16 +70,24 @@ The home about image must be a real licensed photo. A 4:5 crop is used in the sp
 | About page        | `/media/pages/pryvo-about.avif`      | 1600x1000, under 160KB | `media.aboutHero`      | Nigerian people city; Nigerian market; Nigeria street life                        |
 | Open Graph card   | `/media/og/pryvo-og.png`             | 1200x630, under 300KB  | `media.ogDefault`      | None, design a branded card                                                       |
 
-## Route app photography slots, added in Phase 1 polish
+## Home photography supplied in this phase
 
-Both slots are wired through `src/config/media.ts` and rendered as architectural frames in the App Coming Soon section. They stay `available: false` until real licensed photography is supplied. The frames show a brand gradient, a 4:5 aspect guide, a 12px dashed route connector and a short owner note. Do not replace them with AI images, unverified stock photos or screenshots that imply the app is live.
+| Slot                | File                              | Dimensions       | Config slot             | Alt key                   | Status                                                                                                  |
+| ------------------- | --------------------------------- | ---------------- | ----------------------- | ------------------------- | ------------------------------------------------------------------------------------------------------- |
+| Home, empty seats   | `/images/every-empty-seat.jpg`    | 5760x3840 JPEG   | `media.home.emptySeats` | `media.homeEmptySeats`    | Wired from `media.generated.json`. Licence, source, contributor and model release still need owner records. |
+| Home, whole journey | `/images/the-whole-journey.jpg`   | 5437x3987 JPEG   | `media.home.appCustomer` | `media.homeWholeJourney` | Wired from `media.generated.json`. Licence, source, contributor and model release still need owner records. |
 
-| Slot                  | File                                    | Recommended size       | Aspect | Alt key                 | Subject brief                                                                                                                                                                              |
-| --------------------- | --------------------------------------- | ---------------------- | ------ | ----------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| App, customer preview | `/media/home/pryvo-app-customer.webp`   | 1200x1500, under 160KB | 4:5    | `media.homeAppCustomer` | Nigerian traveller using a low cost Android phone on an intercity corridor. Natural daylight, clear route context, no brand logos, no identifiable plates, no prices, ratings or dates.       |
-| App, operator preview | `/media/home/pryvo-app-operator.webp`   | 1200x1500, under 160KB | 4:5    | `media.homeAppOperator` | Nigerian operator checking a trip on a low cost Android phone at a vehicle park or loading bay. Show empty seats and spare cargo, no Pryvo clothing, logos, plates, prices, ratings or dates. |
+Both files are served exactly as supplied. No derivative, crop or replacement image was added. The seat photo uses a 3:2 frame with `object-cover` so the composition stays clean. The journey photo uses its natural ratio with `object-contain` so no side is cut off.
 
-Keep the phone as the visual anchor in both frames. Leave clear space around the device for the dashed route overlay. Record the source URL, licence, contributor and model release in `docs/LICENSES.md` before setting either slot to `available: true`.
+## Route app photography slot still missing
+
+The customer preview now uses the supplied whole journey photo above. The operator preview stays architectural until licensed operator photography is supplied.
+
+| Slot                  | File                                  | Recommended size       | Aspect | Alt key                 | Subject brief                                                                                                                                                                            |
+| --------------------- | ------------------------------------- | ---------------------- | ------ | ----------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| App, operator preview | `/media/home/pryvo-app-operator.webp` | 1200x1500, under 160KB | 4:5    | `media.homeAppOperator` | Nigerian operator checking a trip on a low cost Android phone at a vehicle park or loading bay. Show empty seats and spare cargo, no Pryvo clothing, logos, plates, prices, ratings or dates. |
+
+Keep the phone as the visual anchor in the operator frame. Leave clear space around the device for the dashed route overlay. Record the source URL, licence, contributor and model release in `docs/LICENSES.md` before setting that slot to `available: true`.
 
 ## Notes for the media owner
 

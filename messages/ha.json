@@ -63,7 +63,7 @@
     "homeAbout": "Wurin hoton sashen game da mu",
     "advertPoster": "Wurin hoton bidiyon talla",
     "advertVideo": "Bidiyon talla na Pryvo",
-    "homeEmptySeats": "Wurin hoton sashen kujerun da ba kowa",
+    "homeEmptySeats": "Jerin kujerun fasinja da ba kowa a cikin abin hawa.",
     "homeOperators": "Wurin hoton sashen masu sufuri",
     "homeBusinesses": "Wurin hoton sashen kasuwanci",
     "homeSafety": "Wurin hoton sashen tsaro",
@@ -74,8 +74,8 @@
     "safetyHero": "Wurin hoton shafin tsaro",
     "aboutHero": "Wurin hoton shafin game da mu",
     "ogDefault": "Katin rabawa na Pryvo Logistics",
-    "homeAppCustomer": "Wurin hoton manhajar abokan ciniki",
-    "homeAppOperator": "Wurin hoton manhajar masu jigila"
+    "homeAppOperator": "Wurin hoton manhajar masu jigila",
+    "homeWholeJourney": "Waya a hannu yayin tafiya."
   },
   "home": {
     "about": {
@@ -210,64 +210,7 @@
         "three": "Ajiye bayanan tafiya da biya a wuri ɗaya."
       },
       "primaryCta": "Zama abokin tarayya na farko",
-      "secondaryCta": "Shiga jerin jira",
-      "seatLegendAvailable": "Wuri a buɗe",
-      "seatLegendTaken": "Wuri an ajiye",
-      "routeStart": "Farko",
-      "routeEnd": "Inda za a je",
-      "previewLabel": "Misalin taswirar wurare"
-    },
-    "operators": {
-      "title": "An gina shi bisa aikin da masu jigila suke yi.",
-      "lead": "An shirya Pryvo ta zama kasuwa ga masu jigila da aka tabbatar, ba wata kamfanin sufuri ba.",
-      "benefits": {
-        "earn": {
-          "title": "Ƙari daga kowace tafiya",
-          "body": "Cika wuraren da suka fanko da sararin kaya da kake da shi."
-        },
-        "control": {
-          "title": "Zaɓi abin da za ka karɓa",
-          "body": "Ka ga bayanan rijista kafin ka tabbatar."
-        },
-        "onePlace": {
-          "title": "Wuri ɗaya don gudanar da tafiye-tafiye",
-          "body": "Ajiye rijista, matsayin tafiya da bayanan biya tare."
-        }
-      },
-      "stepsLabel": "Daga sha'awa zuwa rijista ta farko",
-      "steps": {
-        "register": {
-          "title": "Nuna sha'awa",
-          "body": "Faɗa mana game da motarka da hanyoyin da kake bi."
-        },
-        "verify": {
-          "title": "Kammala bincike",
-          "body": "Za mu tabbatar da suna, takardu da bayanan mota kafin amincewa."
-        },
-        "start": {
-          "title": "Fara karɓar rijista",
-          "body": "Karɓi aikin da ya dace da hanyarka sa'ad da dandali ya buɗe."
-        }
-      },
-      "dashboardLabel": "Misalin allon masu jigila",
-      "dashboard": {
-        "earnings": "Kuɗin shiga",
-        "bookings": "Rijista",
-        "reviews": "Kimantawa"
-      },
-      "typesTitle": "Nau'ikan masu jigila da muke shirin tallafawa",
-      "types": {
-        "busOperators": "Masu bas",
-        "shuttleVans": "Kamfanonin shuttle da van",
-        "keke": "Masu keke da ƙungiyoyinsu",
-        "taxi": "Masu taksi da ƙungiyoyinsu",
-        "dispatch": "Masu isar da kaya ta babur",
-        "truckOwners": "Masu manyan motoci",
-        "smallLogistics": "Ƙananan kamfanonin jigila"
-      },
-      "planned": "Kuɗin hukumar, lokacin biya da amfanin abokin tarayya na farko suna buƙatar tabbatarwa daga mai shi.",
-      "primaryCta": "Yi rijista a matsayin mai jigila",
-      "secondaryCta": "Duba yadda tsaro yake aiki"
+      "secondaryCta": "Shiga jerin jira"
     },
     "business": {
       "title": "Motsa kasuwancinka bai kamata ya zama aikin ƙari ba.",

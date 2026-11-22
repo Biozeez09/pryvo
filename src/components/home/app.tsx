@@ -17,6 +17,7 @@ import { getTranslations } from "next-intl/server";
 import type { ReactNode } from "react";
 
 import { AppShowcase } from "@/components/home/app-showcase";
+import { MediaImage } from "@/components/media/media-image";
 import { MediaSlot } from "@/components/media/media-slot";
 import { Button } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
@@ -109,12 +110,14 @@ export async function HomeApp() {
         </div>
       </DeviceFrame>
 
-      <MediaSlot
-        item={media.home.appCustomer}
-        alt={tMedia("homeAppCustomer")}
-        note={t("mediaSlotNote")}
-        className="mx-auto w-full max-w-[420px]"
-      />
+      <div className="mx-auto w-full max-w-[420px] overflow-hidden rounded-[16px] border border-border bg-brand">
+        <MediaImage
+          item={media.home.appCustomer}
+          alt={tMedia("homeWholeJourney")}
+          className="h-auto w-full object-contain"
+          sizes="(max-width: 768px) 100vw, 35vw"
+        />
+      </div>
     </div>
   );
 
@@ -209,7 +212,7 @@ export async function HomeApp() {
           </Reveal>
         </div>
 
-        <div className="mt-10 flex flex-col justify-center gap-3 sm:flex-row">
+        <div className="mt-10 flex flex-col items-start justify-start gap-3 sm:flex-row sm:items-center sm:justify-start">
           <Button href="/waitlist">
             {t("primaryCta")}
             <ArrowRight className="rtl-flip size-5" aria-hidden="true" />

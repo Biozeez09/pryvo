@@ -100,6 +100,7 @@ export type MediaItem = ImageMedia | VideoMedia | AdvertMedia;
 
 const hero = mediaGenerated.hero;
 const advert = mediaGenerated.advert;
+const suppliedImages = mediaGenerated.suppliedImages;
 
 if (!advert) {
   throw new Error("media.generated.json must include the advert outputs. Run npm run media:optimize -- --target=advert.");
@@ -213,19 +214,16 @@ export const media = {
     appCustomer: {
       id: "home.appCustomer",
       kind: "image",
-      src: "/media/home/pryvo-app-customer.webp",
-      width: 1200,
-      height: 1500,
-      altKey: "media.homeAppCustomer",
-      recommendedSize: "1200x1500, 4:5, WebP, under 160KB",
-      format: "WebP",
-      stockSearchTerms: [
-        "Nigerian traveller low cost Android phone",
-        "Nigerian intercity bus passenger phone",
-        "Nigeria road journey phone",
-      ],
-      available: false,
-      note: "Photo shoot: traveller using a low cost Android phone on a Nigerian intercity corridor. Natural daylight, clear route context, no brand logos, no identifiable plates, no prices, no ratings and no launch dates. See docs/MEDIA_TODO.md.",
+      src: suppliedImages.wholeJourney.src,
+      width: suppliedImages.wholeJourney.width,
+      height: suppliedImages.wholeJourney.height,
+      bytes: suppliedImages.wholeJourney.bytes,
+      altKey: "media.homeWholeJourney",
+      recommendedSize: "Supplied 5437x3987 JPEG, served as supplied",
+      format: "JPEG",
+      stockSearchTerms: [],
+      available: true,
+      note: "Supplied home photography. Licence, source and model release still need owner records. See docs/MEDIA_TODO.md and docs/LICENSES.md.",
     },
     appOperator: {
       id: "home.appOperator",
@@ -247,14 +245,16 @@ export const media = {
     emptySeats: {
       id: "home.emptySeats",
       kind: "image",
-      src: "/media/home/pryvo-empty-seats.avif",
-      width: 1200,
-      height: 900,
+      src: suppliedImages.emptySeats.src,
+      width: suppliedImages.emptySeats.width,
+      height: suppliedImages.emptySeats.height,
+      bytes: suppliedImages.emptySeats.bytes,
       altKey: "media.homeEmptySeats",
-      recommendedSize: "1200x900, AVIF with WebP fallback, under 140KB",
-      format: "AVIF with WebP fallback",
-      stockSearchTerms: ["Nigerian bus passenger window", "shared bus Nigeria", "Lagos commuter"],
-      available: false,
+      recommendedSize: "Supplied 5760x3840 JPEG, served as supplied",
+      format: "JPEG",
+      stockSearchTerms: [],
+      available: true,
+      note: "Supplied home photography. Licence, source and model release still need owner records. See docs/MEDIA_TODO.md and docs/LICENSES.md.",
     },
     operators: {
       id: "home.operators",
