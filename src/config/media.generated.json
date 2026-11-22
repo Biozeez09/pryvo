@@ -143,6 +143,41 @@
       "height": 3987,
       "bytes": 3603329,
       "format": "JPEG"
+    },
+    "travelBg1": {
+      "src": "/images/travel-page-bg1.jpg",
+      "width": 1280,
+      "height": 853,
+      "bytes": 111991,
+      "format": "JPEG"
+    },
+    "travelBg2": {
+      "src": "/images/travel-page-bg2.jpg",
+      "width": 736,
+      "height": 736,
+      "bytes": 92163,
+      "format": "JPEG"
+    },
+    "travelBg3": {
+      "src": "/images/travel-page-bg3.jpg",
+      "width": 736,
+      "height": 736,
+      "bytes": 56808,
+      "format": "JPEG"
+    },
+    "travelConfidence": {
+      "src": "/images/travel-confidence.jpg",
+      "width": 736,
+      "height": 385,
+      "bytes": 39679,
+      "format": "JPEG"
+    },
+    "cheaperSeats": {
+      "src": "/images/cheaper-seats.jpg",
+      "width": 736,
+      "height": 552,
+      "bytes": 72130,
+      "format": "JPEG"
     }
   }
 }

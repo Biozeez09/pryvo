@@ -79,6 +79,22 @@ The home about image must be a real licensed photo. A 4:5 crop is used in the sp
 
 Both files are served exactly as supplied. No derivative, crop or replacement image was added. The seat photo uses a 3:2 frame with `object-cover` so the composition stays clean. The journey photo uses its natural ratio with `object-contain` so no side is cut off.
 
+## Travel photography supplied in this phase
+
+All five files were already below 1 MB on arrival, so no recompression or resize was needed. The largest is 111,991 B. Nothing was upscaled, and no derivative or replacement image was added. Paths, dimensions and byte sizes come from `src/config/media.generated.json`.
+
+| Slot                  | File                                | Dimensions      | Bytes   | Config slot                  | Alt key                   |
+| --------------------- | ----------------------------------- | --------------- | ------- | ---------------------------- | ------------------------- |
+| Travel hero slide 1   | `/images/travel-page-bg1.jpg`       | 1280x853 JPEG   | 111,991 | `media.pages.travel`         | `media.travelPageBg1`     |
+| Travel hero slide 2   | `/images/travel-page-bg2.jpg`       | 736x736 JPEG    | 92,163  | `media.pages.travelBg2`      | `media.travelPageBg2`     |
+| Travel hero slide 3   | `/images/travel-page-bg3.jpg`       | 736x736 JPEG    | 56,808  | `media.pages.travelBg3`      | `media.travelPageBg3`     |
+| Travel confidence     | `/images/travel-confidence.jpg`     | 736x385 JPEG    | 39,679  | `media.pages.travelConfidence` | `media.travelConfidence` |
+| Travel cheaper seats  | `/images/cheaper-seats.jpg`         | 736x552 JPEG    | 72,130  | `media.pages.travelSeats`    | `media.cheaperSeats`      |
+
+The hero uses a 19.5s cycle with three 6.5s slides and 1.3s crossfades. The active slide drifts from scale 1 to 1.06 with an ease out curve. Reduced motion holds on slide 1 with no movement. A deep navy overlay keeps the page title, breadcrumb, intro and buttons readable in both themes and both directions.
+
+The two section images use their natural ratios with `object-contain` inside 16px radius, 1px border frames. No subject is cut off on mobile, tablet or desktop. Source URL, licence, contributor and model release are still unrecorded for all five files, so their licence rows stay blocked until confirmed.
+
 ## Route app photography slot still missing
 
 The customer preview now uses the supplied whole journey photo above. The operator preview stays architectural until licensed operator photography is supplied.

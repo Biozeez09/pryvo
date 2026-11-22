@@ -67,7 +67,6 @@
     "homeOperators": "Placeholder for the operators image",
     "homeBusinesses": "Placeholder for the businesses image",
     "homeSafety": "Placeholder for the safety image",
-    "travelHero": "A dark navy panel with a curved route line, used where a travel photograph will go.",
     "goodsHero": "A dark navy panel with a curved route line, used where a parcel photograph will go.",
     "operatorsHero": "A dark navy panel with a curved route line, used where an operator photograph will go.",
     "businessesHero": "A dark navy panel with a curved route line, used where a business photograph will go.",
@@ -75,7 +74,12 @@
     "aboutHero": "Placeholder for the about page image",
     "ogDefault": "Pryvo Logistics share card",
     "homeAppOperator": "Placeholder for the operator app photography slot",
-    "homeWholeJourney": "A phone held in a hand during a journey."
+    "homeWholeJourney": "A phone held in a hand during a journey.",
+    "travelPageBg1": "Intercity passenger bus driving along a Nigerian highway.",
+    "travelPageBg2": "Passengers boarding a commercial shuttle van at a busy terminal.",
+    "travelPageBg3": "City commuters walking near transit vehicles in Lagos.",
+    "travelConfidence": "Smiling driver standing beside a clean commercial passenger vehicle.",
+    "cheaperSeats": "Passengers seated comfortably inside a shared interstate bus."
   },
   "home": {
     "about": {

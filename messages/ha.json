@@ -67,7 +67,6 @@
     "homeOperators": "Wurin hoton sashen masu sufuri",
     "homeBusinesses": "Wurin hoton sashen kasuwanci",
     "homeSafety": "Wurin hoton sashen tsaro",
-    "travelHero": "Fanet ɗin navy mai lanƙwasaccen layin hanya, a wurin da za a saka hoton tafiya.",
     "goodsHero": "Fanet ɗin navy mai lanƙwasaccen layin hanya, a wurin da za a saka hoton kaya.",
     "operatorsHero": "Fanet ɗin navy mai lanƙwasaccen layin hanya, a wurin da za a saka hoton mai sufuri.",
     "businessesHero": "Fanet ɗin navy mai lanƙwasaccen layin hanya, a wurin da za a saka hoton kasuwanci.",
@@ -75,7 +74,12 @@
     "aboutHero": "Wurin hoton shafin game da mu",
     "ogDefault": "Katin rabawa na Pryvo Logistics",
     "homeAppOperator": "Wurin hoton manhajar masu jigila",
-    "homeWholeJourney": "Waya a hannu yayin tafiya."
+    "homeWholeJourney": "Waya a hannu yayin tafiya.",
+    "travelPageBg1": "Basar fasinja ta tsakanin birane tana tafiya kan babbar hanyar Najeriya.",
+    "travelPageBg2": "Fasinja suna shiga motar shuttle ta kasuwanci a tashar jama'a.",
+    "travelPageBg3": "Mutanen birni suna tafiya kusa da motocin sufuri a Legas.",
+    "travelConfidence": "Direba mai murmushi yana tsaye kusa da motar fasinja mai tsabta.",
+    "cheaperSeats": "Fasinja suna zaune cikin motar bas ta tsakanin jihohi."
   },
   "home": {
     "about": {

@@ -38,7 +38,7 @@ Status: all English, Hausa and Arabic copy in this repository is a draft. Native
 - Stage 3A media slots: `pages.*` image slots use translated alt text that describes only the visible placeholder surface. Native reviewers must recheck alt text if real photos replace the gradients.
 - Stage 3A Arabic layout: route timelines, comparison bars and status lists must mirror in RTL. Logical properties and the `rtl-flip` helper are used, but a native reviewer must check the rendered result.
 
-## Every key (499 keys)
+## Every key (503 keys)
 
 | Key | English draft | Review focus |
 | --- | --- | --- |
@@ -97,7 +97,6 @@ Status: all English, Hausa and Arabic copy in this repository is a draft. Native
 | `media.homeOperators` | Placeholder for the operators image | Alternative text. Describe only what is visible. Do not add an unconfirmed place or person type. |
 | `media.homeBusinesses` | Placeholder for the businesses image | Alternative text. Describe only what is visible. Do not add an unconfirmed place or person type. |
 | `media.homeSafety` | Placeholder for the safety image | Alternative text. Describe only what is visible. Do not add an unconfirmed place or person type. |
-| `media.travelHero` | A dark navy panel with a curved route line, used where a travel photograph will go. | Alternative text. Describe only what is visible. Do not add an unconfirmed place or person type. |
 | `media.goodsHero` | A dark navy panel with a curved route line, used where a parcel photograph will go. | Alternative text. Describe only what is visible. Do not add an unconfirmed place or person type. |
 | `media.operatorsHero` | A dark navy panel with a curved route line, used where an operator photograph will go. | Alternative text. Describe only what is visible. Do not add an unconfirmed place or person type. |
 | `media.businessesHero` | A dark navy panel with a curved route line, used where a business photograph will go. | Alternative text. Describe only what is visible. Do not add an unconfirmed place or person type. |
@@ -106,6 +105,11 @@ Status: all English, Hausa and Arabic copy in this repository is a draft. Native
 | `media.ogDefault` | Pryvo Logistics share card | Alternative text. Describe only what is visible. Do not add an unconfirmed place or person type. |
 | `media.homeAppOperator` | Placeholder for the operator app photography slot | Alternative text. Describe only what is visible. Do not add an unconfirmed place or person type. |
 | `media.homeWholeJourney` | A phone held in a hand during a journey. | Alternative text. Describe only what is visible. Do not add an unconfirmed place or person type. |
+| `media.travelPageBg1` | Intercity passenger bus driving along a Nigerian highway. | Alternative text. Describe only what is visible. Do not add an unconfirmed place or person type. |
+| `media.travelPageBg2` | Passengers boarding a commercial shuttle van at a busy terminal. | Alternative text. Describe only what is visible. Do not add an unconfirmed place or person type. |
+| `media.travelPageBg3` | City commuters walking near transit vehicles in Lagos. | Alternative text. Describe only what is visible. Do not add an unconfirmed place or person type. |
+| `media.travelConfidence` | Smiling driver standing beside a clean commercial passenger vehicle. | Alternative text. Describe only what is visible. Do not add an unconfirmed place or person type. |
+| `media.cheaperSeats` | Passengers seated comfortably inside a shared interstate bus. | Alternative text. Describe only what is visible. Do not add an unconfirmed place or person type. |
 | `home.about.title` | The trusted bridge for every move. | Home section copy. Plain language, benefit first. No invented numbers, dates, testimonials or partner logos. |
 | `home.about.lead` | Pryvo connects people and businesses with verified operators, so moving something is simple, clear and safe. | Home section copy. Plain language, benefit first. No invented numbers, dates, testimonials or partner logos. |
 | `home.about.everyMove.title` | One place for everything that moves | Home section copy. Plain language, benefit first. No invented numbers, dates, testimonials or partner logos. |
