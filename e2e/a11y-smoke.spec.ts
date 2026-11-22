@@ -107,6 +107,15 @@ for (const locale of locales) {
 
       expect(result.unwrapped, `Single line labels for ${locale} ${viewport.name}`).toEqual([]);
       expect(result.overflow, `No horizontal overflow for ${locale} ${viewport.name}`).toBeLessThanOrEqual(1);
+
+      await expect(page.locator("#seats img"), `Seat photo for ${locale}`).toHaveCount(1);
+      await expect(page.locator("#app img"), `Journey photo for ${locale}`).toHaveCount(1);
+
+      const appCtaJustify = await page
+        .locator("#app .btn")
+        .first()
+        .evaluate((element) => getComputedStyle(element.parentElement!).justifyContent);
+      expect(appCtaJustify, `App CTA alignment for ${locale}`).toBe("flex-start");
     });
   }
 }
