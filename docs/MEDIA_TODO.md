@@ -63,7 +63,6 @@ The home about image must be a real licensed photo. A 4:5 crop is used in the sp
 | Home, businesses  | `/media/home/pryvo-businesses.avif`  | 1200x900, under 140KB  | `media.homeBusinesses` | Nigerian business owner parcels; Nigerian market trader; warehouse worker Nigeria |
 | Home, safety      | `/media/home/pryvo-safety.avif`      | 1200x900, under 140KB  | `media.homeSafety`     | Nigerian woman using phone; passenger phone Nigeria; Nigerian family travel       |
 | Travel page       | `/media/pages/pryvo-travel.avif`     | 1600x1000, under 160KB | `media.travelHero`     | Lagos bus passengers; Nigerian intercity bus; Nigerian commuters                  |
-| Send goods page   | `/media/pages/pryvo-send-goods.avif` | 1600x1000, under 160KB | `media.goodsHero`      | Nigerian parcel delivery; market trader parcel Nigeria; courier Nigeria           |
 | Operators page    | `/media/pages/pryvo-operators.avif`  | 1600x1000, under 160KB | `media.operatorsHero`  | Nigerian bus driver; Nigerian truck owner; dispatch rider Nigeria                 |
 | Businesses page   | `/media/pages/pryvo-businesses.avif` | 1600x1000, under 160KB | `media.businessesHero` | Nigerian business team; Nigerian warehouse; corporate transport Nigeria           |
 | Safety page       | `/media/pages/pryvo-safety.avif`     | 1600x1000, under 160KB | `media.safetyHero`     | Nigerian passenger phone; safe journey Nigeria; Nigerian family travel            |
@@ -94,6 +93,23 @@ All five files were already below 1 MB on arrival, so no recompression or resize
 The hero uses a 19.5s cycle with three 6.5s slides and 1.3s crossfades. The active slide drifts from scale 1 to 1.06 with an ease out curve. Reduced motion holds on slide 1 with no movement. A deep navy overlay keeps the page title, breadcrumb, intro and buttons readable in both themes and both directions.
 
 The two section images use their natural ratios with `object-contain` inside 16px radius, 1px border frames. No subject is cut off on mobile, tablet or desktop. Source URL, licence, contributor and model release are still unrecorded for all five files, so their licence rows stay blocked until confirmed.
+
+## Send Goods photography supplied in this phase
+
+All four files were already below 1 MB on arrival, so no recompression or resize was needed. The largest is 55,831 B. Nothing was upscaled, and no derivative or replacement image was added. Paths, dimensions and byte sizes come from `src/config/media.generated.json`.
+
+| Slot                  | File                              | Dimensions      | Bytes  | Config slot                  | Alt key               |
+| --------------------- | --------------------------------- | --------------- | ------ | ---------------------------- | --------------------- |
+| Send Goods hero slide 1 | `/images/send-goods-bg1.jpg`    | 736x736 JPEG    | 55,114 | `media.pages.sendGoods`      | `media.sendGoodsBg1`  |
+| Send Goods hero slide 2 | `/images/send-goods-bg2.jpg`    | 703x736 JPEG    | 49,680 | `media.pages.sendGoodsBg2`   | `media.sendGoodsBg2`  |
+| Send Goods hero slide 3 | `/images/send-goods-bg3.jpg`    | 626x415 JPEG    | 39,190 | `media.pages.sendGoodsBg3`   | `media.sendGoodsBg3`  |
+| Send Goods route photo  | `/images/moving-along.jpg`       | 736x736 JPEG    | 55,831 | `media.pages.sendGoodsMoving` | `media.movingAlong`   |
+
+The hero uses the same 19.5s cycle as Travel, with three 6.5s slides and 1.3s crossfades. The active slide drifts from scale 1 to 1.06 with an ease out curve. Reduced motion holds on slide 1 with no movement. A deep navy overlay keeps the page title, breadcrumb, intro and buttons readable in both themes and both directions.
+
+The route photo uses its natural ratio with `object-contain` inside a 16px radius, 1px border frame. The dispatch journey companion uses the architectural `media.pages.sendGoodsFlow` slot with the brand gradient and route lines. It does not use any supplied `.jpg` file.
+
+The four alt strings are factual fallbacks written without inspecting the photo contents. The owner and native reviewers must confirm each description. Source URL, licence, contributor and model release are still unrecorded for all four files, so their licence rows stay blocked until confirmed.
 
 ## Route app photography slot still missing
 

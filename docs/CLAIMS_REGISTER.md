@@ -27,7 +27,7 @@ The grouped worksheet with empty decision and date columns is `docs/OWNER_DECISI
 ## Summary
 
 - Published: 58
-- Planned: 280
+- Planned: 294
 - Needs owner decision: 69
 - Draft translation: 0
 
@@ -271,14 +271,28 @@ Generated on 2026-11-22.
 | `pages.sendGoods.process.lead` | Five planned steps from request to payment. | Planned | Describes a product feature that is not live yet. |
 | `pages.sendGoods.process.steps.request.title` | Request | Planned | Describes a product feature that is not live yet. |
 | `pages.sendGoods.process.steps.request.body` | Describe what you want to send and where it needs to go. | Planned | Describes a product feature that is not live yet. |
+| `pages.sendGoods.process.steps.request.checkpoint` | Request details and route are recorded. | Planned | Describes a product feature that is not live yet. |
 | `pages.sendGoods.process.steps.match.title` | Match | Planned | Describes a product feature that is not live yet. |
 | `pages.sendGoods.process.steps.match.body` | See operators with space along the route. | Planned | Describes a product feature that is not live yet. |
+| `pages.sendGoods.process.steps.match.checkpoint` | Operators with space on the route are shown. | Planned | Describes a product feature that is not live yet. |
 | `pages.sendGoods.process.steps.pickup.title` | Pickup | Planned | Describes a product feature that is not live yet. |
 | `pages.sendGoods.process.steps.pickup.body` | Hand over the item at the agreed place. | Planned | Describes a product feature that is not live yet. |
+| `pages.sendGoods.process.steps.pickup.checkpoint` | Pickup point and handover details are confirmed. | Planned | Describes a product feature that is not live yet. |
 | `pages.sendGoods.process.steps.track.title` | Track | Planned | Describes a product feature that is not live yet. |
 | `pages.sendGoods.process.steps.track.body` | Follow the delivery as it moves. | Planned | Describes a product feature that is not live yet. |
 | `pages.sendGoods.process.steps.delivered.title` | Delivered and paid | Planned | Describes a product feature that is not live yet. |
 | `pages.sendGoods.process.steps.delivered.body` | Confirm delivery and settle payment. Timing rules are not final. | Needs owner decision | Bulk pricing, payment and timing rules need owner approval. |
+| `pages.sendGoods.process.steps.delivered.checkpoint` | Delivery confirmation closes the job record. Payment rules need owner approval. | Planned | Describes a product feature that is not live yet. |
+| `pages.sendGoods.process.summary.title` | Dispatch checkpoint summary | Planned | Describes a product feature that is not live yet. |
+| `pages.sendGoods.process.summary.lead` | Planned checkpoints show the record a parcel will have from pickup to receipt. | Planned | Describes a product feature that is not live yet. |
+| `pages.sendGoods.process.summary.status` | Planned | Planned | Describes a product feature that is not live yet. |
+| `pages.sendGoods.process.summary.states.pickupConfirmed` | Pickup confirmed | Planned | Describes a product feature that is not live yet. |
+| `pages.sendGoods.process.summary.states.inTransit` | In transit on corridor | Planned | Describes a product feature that is not live yet. |
+| `pages.sendGoods.process.summary.states.handoffVerified` | Recipient handoff verified | Planned | Describes a product feature that is not live yet. |
+| `pages.sendGoods.process.summary.states.receiptLogged` | Digital receipt logged | Planned | Describes a product feature that is not live yet. |
+| `pages.sendGoods.process.summary.receiptBody` | A delivery record is planned after handoff. No receipt is issued before launch. | Planned | Describes a product feature that is not live yet. |
+| `pages.sendGoods.process.summary.note` | No parcel, tracking code or price is shown. Every checkpoint is planned until the service launches. | Planned | Describes a product feature that is not live yet. |
+| `pages.sendGoods.process.summary.mediaNote` | Licensed dispatch photography slot. The brand frame is shown until an owner approved image is supplied. | Planned | Describes a product feature that is not live yet. |
 | `pages.sendGoods.routes.title` | Moving along routes already running | Planned | Describes a product feature that is not live yet. |
 | `pages.sendGoods.routes.lead` | Spare space is already on the road. | Planned | Describes a product feature that is not live yet. |
 | `pages.sendGoods.routes.body` | Trucks and riders with free capacity can be matched with parcels moving the same way. | Planned | Describes a product feature that is not live yet. |
