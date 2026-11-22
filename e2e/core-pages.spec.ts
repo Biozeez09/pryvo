@@ -118,3 +118,36 @@ test("prelaunch build emits noindex and blocks indexing in robots and sitemap", 
   const sitemap = await (await request.get("/sitemap.xml")).text();
   expect(sitemap.trim()).not.toContain("<url>");
 });
+
+test("Travel hero animates and honors reduced motion", async ({ page }) => {
+  await openPage(page, "en", "travel");
+
+  const slides = page.locator(".travel-hero-slide");
+  await expect(slides, "Travel hero has three slides").toHaveCount(3);
+  await expect(page.locator("#confidence img"), "Confidence photo renders").toHaveCount(1);
+  await expect(page.locator("#empty-seats img"), "Cheaper seats photo renders").toHaveCount(1);
+
+  const animationNames = await slides.evaluateAll((nodes) =>
+    nodes.map((node) => getComputedStyle(node).animationName),
+  );
+  expect(animationNames).toEqual(["travel-slide-one", "travel-slide-two", "travel-slide-three"]);
+
+  const overlay = await page.locator(".travel-hero-overlay").evaluate((node) =>
+    getComputedStyle(node).backgroundImage,
+  );
+  expect(overlay).toContain("rgba(11, 31, 58, 0.88)");
+
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.reload({ waitUntil: "load" });
+
+  const reduced = await slides.evaluateAll((nodes) =>
+    nodes.map((node) => ({
+      animationName: getComputedStyle(node).animationName,
+      opacity: getComputedStyle(node).opacity,
+    })),
+  );
+  expect(reduced.map((item) => item.animationName)).toEqual(["none", "none", "none"]);
+  expect(reduced[0]?.opacity).toBe("1");
+  expect(reduced[1]?.opacity).toBe("0");
+  expect(reduced[2]?.opacity).toBe("0");
+});
