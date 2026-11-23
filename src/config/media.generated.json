@@ -234,6 +234,27 @@
       "height": 477,
       "bytes": 69104,
       "format": "JPEG"
+    },
+    "businessesBg1": {
+      "src": "/images/businesses-bg1.jpg",
+      "width": 1280,
+      "height": 853,
+      "bytes": 192097,
+      "format": "JPEG"
+    },
+    "businessesBg2": {
+      "src": "/images/businesses-bg2.jpg",
+      "width": 1280,
+      "height": 1920,
+      "bytes": 436655,
+      "format": "JPEG"
+    },
+    "corporateTransport": {
+      "src": "/images/corporate-transport.jpg",
+      "width": 1280,
+      "height": 853,
+      "bytes": 146274,
+      "format": "JPEG"
     }
   }
 }

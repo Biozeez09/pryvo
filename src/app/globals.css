@@ -533,6 +533,18 @@ html[lang="ar"] {
     will-change: opacity, transform;
   }
 
+  .businesses-hero-slide {
+    position: absolute;
+    inset: 0;
+    height: 100%;
+    width: 100%;
+    object-fit: cover;
+    animation-duration: 13s;
+    animation-iteration-count: infinite;
+    animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+    will-change: opacity, transform;
+  }
+
   .travel-hero-slide-one {
     animation-name: travel-slide-one;
   }
@@ -569,9 +581,18 @@ html[lang="ar"] {
     animation-name: send-goods-slide-three;
   }
 
+  .businesses-hero-slide-one {
+    animation-name: businesses-slide-one;
+  }
+
+  .businesses-hero-slide-two {
+    animation-name: businesses-slide-two;
+  }
+
   .travel-hero-overlay,
   .send-goods-hero-overlay,
-  .operators-hero-overlay {
+  .operators-hero-overlay,
+  .businesses-hero-overlay {
     background-image:
       linear-gradient(
         90deg,
@@ -589,7 +610,8 @@ html[lang="ar"] {
 
   [dir="rtl"] .travel-hero-overlay,
   [dir="rtl"] .send-goods-hero-overlay,
-  [dir="rtl"] .operators-hero-overlay {
+  [dir="rtl"] .operators-hero-overlay,
+  [dir="rtl"] .businesses-hero-overlay {
     background-image:
       linear-gradient(
         270deg,
@@ -709,10 +731,45 @@ html[lang="ar"] {
     }
   }
 
+  @keyframes businesses-slide-one {
+    0%,
+    50% {
+      opacity: 1;
+      transform: scale(1);
+    }
+    60%,
+    90% {
+      opacity: 0;
+      transform: scale(1);
+    }
+    100% {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  @keyframes businesses-slide-two {
+    0%,
+    50% {
+      opacity: 0;
+      transform: scale(1);
+    }
+    60%,
+    90% {
+      opacity: 1;
+      transform: scale(1.06);
+    }
+    100% {
+      opacity: 0;
+      transform: scale(1);
+    }
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .travel-hero-slide,
     .send-goods-hero-slide,
-    .operators-hero-slide {
+    .operators-hero-slide,
+    .businesses-hero-slide {
       animation: none;
       opacity: 0;
       transform: none;
@@ -720,7 +777,8 @@ html[lang="ar"] {
 
     .travel-hero-slide-one,
     .send-goods-hero-slide-one,
-    .operators-hero-slide-one {
+    .operators-hero-slide-one,
+    .businesses-hero-slide-one {
       opacity: 1;
     }
   }

@@ -88,7 +88,10 @@
     "howADeliveryWorks": "Parcels prepared for delivery along a road route in Nigeria.",
     "operatorBg1": "Transport operators and vehicles at a Nigerian road location.",
     "operatorBg2": "A transport vehicle used by operators in Nigeria.",
-    "operatorBg3": "Transport operators with vehicles on a Nigerian route."
+    "operatorBg3": "Transport operators with vehicles on a Nigerian route.",
+    "businessesBg1": "A corporate staff shuttle on a road in Nigeria.",
+    "businessesBg2": "Business transport vehicles on a Nigerian route.",
+    "corporateTransport": "Corporate transport and business supply operations in Nigeria."
   },
   "home": {
     "about": {
