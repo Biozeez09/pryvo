@@ -231,3 +231,40 @@ test("Operators hero animates with supplied backgrounds", async ({ page }) => {
     "Businesses has no Operators slides",
   ).toHaveCount(0);
 });
+
+test("Businesses hero animates with supplied backgrounds", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await openPage(page, "en", "businesses");
+
+  const slides = page.locator(".businesses-hero-slide");
+  await expect(slides, "Businesses hero has two slides").toHaveCount(2);
+
+  const animationNames = await slides.evaluateAll((nodes) =>
+    nodes.map((node) => getComputedStyle(node).animationName),
+  );
+  expect(animationNames).toEqual(["businesses-slide-one", "businesses-slide-two"]);
+
+  const overlay = await page
+    .locator(".businesses-hero-overlay")
+    .evaluate((node) => getComputedStyle(node).backgroundImage);
+  expect(overlay).toContain("rgba(11, 31, 58, 0.88)");
+
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await openPage(page, "en", "businesses");
+
+  const reduced = await slides.evaluateAll((nodes) =>
+    nodes.map((node) => ({
+      animationName: getComputedStyle(node).animationName,
+      opacity: getComputedStyle(node).opacity,
+    })),
+  );
+  expect(reduced.map((item) => item.animationName)).toEqual(["none", "none"]);
+  expect(reduced[0]?.opacity).toBe("1");
+  expect(reduced[1]?.opacity).toBe("0");
+
+  await openPage(page, "en", "travel");
+  await expect(
+    page.locator(".businesses-hero-slide"),
+    "Travel has no Businesses slides",
+  ).toHaveCount(0);
+});
