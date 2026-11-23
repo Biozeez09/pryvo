@@ -520,7 +520,8 @@ html[lang="ar"] {
   }
 
   .travel-hero-slide,
-  .send-goods-hero-slide {
+  .send-goods-hero-slide,
+  .operators-hero-slide {
     position: absolute;
     inset: 0;
     height: 100%;
@@ -556,8 +557,21 @@ html[lang="ar"] {
     animation-name: send-goods-slide-three;
   }
 
+  .operators-hero-slide-one {
+    animation-name: send-goods-slide-one;
+  }
+
+  .operators-hero-slide-two {
+    animation-name: send-goods-slide-two;
+  }
+
+  .operators-hero-slide-three {
+    animation-name: send-goods-slide-three;
+  }
+
   .travel-hero-overlay,
-  .send-goods-hero-overlay {
+  .send-goods-hero-overlay,
+  .operators-hero-overlay {
     background-image:
       linear-gradient(
         90deg,
@@ -574,7 +588,8 @@ html[lang="ar"] {
   }
 
   [dir="rtl"] .travel-hero-overlay,
-  [dir="rtl"] .send-goods-hero-overlay {
+  [dir="rtl"] .send-goods-hero-overlay,
+  [dir="rtl"] .operators-hero-overlay {
     background-image:
       linear-gradient(
         270deg,
@@ -696,14 +711,16 @@ html[lang="ar"] {
 
   @media (prefers-reduced-motion: reduce) {
     .travel-hero-slide,
-    .send-goods-hero-slide {
+    .send-goods-hero-slide,
+    .operators-hero-slide {
       animation: none;
       opacity: 0;
       transform: none;
     }
 
     .travel-hero-slide-one,
-    .send-goods-hero-slide-one {
+    .send-goods-hero-slide-one,
+    .operators-hero-slide-one {
       opacity: 1;
     }
   }

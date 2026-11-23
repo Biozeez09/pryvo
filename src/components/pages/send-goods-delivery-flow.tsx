@@ -1,7 +1,7 @@
 import { BadgeCheck, ClipboardCheck, PackageCheck, Route as RouteIcon } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 
-import { MediaSlot } from "@/components/media/media-slot";
+import { MediaImage } from "@/components/media/media-image";
 import { Container } from "@/components/ui/container";
 import { IconTile } from "@/components/ui/icon-tile";
 import { Reveal } from "@/components/ui/reveal";
@@ -130,12 +130,14 @@ export async function SendGoodsDeliveryFlow() {
                 </p>
               </div>
 
-              <MediaSlot
-                item={media.pages.sendGoodsFlow}
-                alt={tMedia("sendGoodsFlow")}
-                note={t("process.summary.mediaNote")}
-                className="mt-6 aspect-[4/3]"
-              />
+              <div className="border-border bg-bg mt-6 overflow-hidden rounded-[16px] border">
+                <MediaImage
+                  item={media.pages.sendGoodsFlow}
+                  alt={tMedia("howADeliveryWorks")}
+                  className="h-auto w-full object-contain"
+                  sizes="(max-width: 1024px) 100vw, 40vw"
+                />
+              </div>
             </Reveal>
           </div>
         </div>

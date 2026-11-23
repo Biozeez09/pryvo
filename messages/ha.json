@@ -84,7 +84,11 @@
     "sendGoodsBg2": "Ana lodin kaya don isarwa a kan hanyar Najeriya.",
     "sendGoodsBg3": "Aikin isar da kunshi a tashar sufuri ta Najeriya.",
     "movingAlong": "Kaya suna tafiya a kan hanyar da ake bi a Najeriya.",
-    "sendGoodsFlow": "Fanet ɗin hanya don duba matakan isar da kaya da aka shirya."
+    "sendGoodsFlow": "Fanet ɗin hanya don duba matakan isar da kaya da aka shirya.",
+    "howADeliveryWorks": "Kayayyaki da aka shirya don isarwa a kan hanyar sufuri a Najeriya.",
+    "operatorBg1": "Masu sufuri da motocinsu a wani wuri na hanya a Najeriya.",
+    "operatorBg2": "Motar sufuri da masu aiki ke amfani da ita a Najeriya.",
+    "operatorBg3": "Masu sufuri da motocinsu a kan hanya a Najeriya."
   },
   "home": {
     "about": {

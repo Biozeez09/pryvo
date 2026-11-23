@@ -206,6 +206,34 @@
       "height": 736,
       "bytes": 55831,
       "format": "JPEG"
+    },
+    "howADeliveryWorks": {
+      "src": "/images/how-a-delivery-works.jpg",
+      "width": 235,
+      "height": 307,
+      "bytes": 13294,
+      "format": "JPEG"
+    },
+    "operatorBg1": {
+      "src": "/images/operator-bg1.jpg",
+      "width": 735,
+      "height": 490,
+      "bytes": 76608,
+      "format": "JPEG"
+    },
+    "operatorBg2": {
+      "src": "/images/operator-bg2.jpg",
+      "width": 736,
+      "height": 981,
+      "bytes": 100201,
+      "format": "JPEG"
+    },
+    "operatorBg3": {
+      "src": "/images/operator-bg3.jpg",
+      "width": 715,
+      "height": 477,
+      "bytes": 69104,
+      "format": "JPEG"
     }
   }
 }

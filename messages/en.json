@@ -84,7 +84,11 @@
     "sendGoodsBg2": "Goods being loaded for delivery along a Nigerian road corridor.",
     "sendGoodsBg3": "Parcel delivery work at a Nigerian transport stop.",
     "movingAlong": "Goods moving along an existing road route in Nigeria.",
-    "sendGoodsFlow": "Route frame for the planned dispatch checkpoint preview."
+    "sendGoodsFlow": "Route frame for the planned dispatch checkpoint preview.",
+    "howADeliveryWorks": "Parcels prepared for delivery along a road route in Nigeria.",
+    "operatorBg1": "Transport operators and vehicles at a Nigerian road location.",
+    "operatorBg2": "A transport vehicle used by operators in Nigeria.",
+    "operatorBg3": "Transport operators with vehicles on a Nigerian route."
   },
   "home": {
     "about": {
