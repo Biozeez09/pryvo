@@ -38,10 +38,11 @@ Status: all English, Hausa and Arabic copy in this repository is a draft. Native
 - Stage 3A media slots: `pages.*` image slots use translated alt text that describes only the visible placeholder surface. Native reviewers must recheck alt text if real photos replace the gradients.
 - Stage 3B Send Goods photos: `media.sendGoodsBg1`, `media.sendGoodsBg2`, `media.sendGoodsBg3` and `media.movingAlong` use factual fallback alt text written without inspecting the supplied photo contents. The owner must confirm each description and the native reviewers must check the Hausa and Arabic wording.
 - Phase 1 Send Goods and Operators photos: `media.howADeliveryWorks`, `media.operatorBg1`, `media.operatorBg2` and `media.operatorBg3` use factual fallback alt text written without inspecting the supplied photo contents. The owner must confirm each description and the native reviewers must check the Hausa and Arabic wording.
+- Phase 1 Businesses photos: `media.businessesBg1`, `media.businessesBg2` and `media.corporateTransport` use factual fallback alt text written without inspecting the supplied photo contents. The owner must confirm each description and the native reviewers must check the Hausa and Arabic wording.
 - Stage 3B dispatch journey: `pages.sendGoods.process.steps.*.checkpoint` and `pages.sendGoods.process.summary.*` are planned checkpoint labels. Native reviewers must confirm that no wording implies live tracking, a live receipt or a confirmed payment rule.
 - Stage 3A Arabic layout: route timelines, comparison bars and status lists must mirror in RTL. Logical properties and the `rtl-flip` helper are used, but a native reviewer must check the rendered result.
 
-## Every key (526 keys)
+## Every key (529 keys)
 
 | Key | English draft | Review focus |
 | --- | --- | --- |
@@ -122,6 +123,9 @@ Status: all English, Hausa and Arabic copy in this repository is a draft. Native
 | `media.operatorBg1` | Transport operators and vehicles at a Nigerian road location. | Alternative text. Factual fallback written without inspecting photo contents. Owner and native reviewers must confirm the description before launch. |
 | `media.operatorBg2` | A transport vehicle used by operators in Nigeria. | Alternative text. Factual fallback written without inspecting photo contents. Owner and native reviewers must confirm the description before launch. |
 | `media.operatorBg3` | Transport operators with vehicles on a Nigerian route. | Alternative text. Factual fallback written without inspecting photo contents. Owner and native reviewers must confirm the description before launch. |
+| `media.businessesBg1` | A corporate staff shuttle on a road in Nigeria. | Alternative text. Factual fallback written without inspecting photo contents. Owner and native reviewers must confirm the description before launch. |
+| `media.businessesBg2` | Business transport vehicles on a Nigerian route. | Alternative text. Factual fallback written without inspecting photo contents. Owner and native reviewers must confirm the description before launch. |
+| `media.corporateTransport` | Corporate transport and business supply operations in Nigeria. | Alternative text. Factual fallback written without inspecting photo contents. Owner and native reviewers must confirm the description before launch. |
 | `home.about.title` | The trusted bridge for every move. | Home section copy. Plain language, benefit first. No invented numbers, dates, testimonials or partner logos. |
 | `home.about.lead` | Pryvo connects people and businesses with verified operators, so moving something is simple, clear and safe. | Home section copy. Plain language, benefit first. No invented numbers, dates, testimonials or partner logos. |
 | `home.about.everyMove.title` | One place for everything that moves | Home section copy. Plain language, benefit first. No invented numbers, dates, testimonials or partner logos. |

@@ -63,7 +63,6 @@ The home about image must be a real licensed photo. A 4:5 crop is used in the sp
 | Home, businesses | `/media/home/pryvo-businesses.avif`  | 1200x900, under 140KB  | `media.homeBusinesses` | Nigerian business owner parcels; Nigerian market trader; warehouse worker Nigeria |
 | Home, safety     | `/media/home/pryvo-safety.avif`      | 1200x900, under 140KB  | `media.homeSafety`     | Nigerian woman using phone; passenger phone Nigeria; Nigerian family travel       |
 | Travel page      | `/media/pages/pryvo-travel.avif`     | 1600x1000, under 160KB | `media.travelHero`     | Lagos bus passengers; Nigerian intercity bus; Nigerian commuters                  |
-| Businesses page  | `/media/pages/pryvo-businesses.avif` | 1600x1000, under 160KB | `media.businessesHero` | Nigerian business team; Nigerian warehouse; corporate transport Nigeria           |
 | Safety page      | `/media/pages/pryvo-safety.avif`     | 1600x1000, under 160KB | `media.safetyHero`     | Nigerian passenger phone; safe journey Nigeria; Nigerian family travel            |
 | About page       | `/media/pages/pryvo-about.avif`      | 1600x1000, under 160KB | `media.aboutHero`      | Nigerian people city; Nigerian market; Nigeria street life                        |
 | Open Graph card  | `/media/og/pryvo-og.png`             | 1200x630, under 300KB  | `media.ogDefault`      | None, design a branded card                                                       |
@@ -122,6 +121,22 @@ All three files were already below 1 MB on arrival, so no recompression or resiz
 | Operators hero slide 3 | `/images/operator-bg3.jpg` | 715x477 JPEG | 69,104  | `media.pages.operatorsBg3` | `media.operatorBg3` |
 
 The hero uses the same 19.5s cycle as Travel and Send Goods, with three 6.5s slides and 1.3s crossfades. The active slide drifts from scale 1 to 1.06 with an ease out curve. Reduced motion holds on slide 1 with no movement. A deep navy overlay keeps the page title, breadcrumb, intro and buttons readable in both themes and both directions.
+
+The three alt strings are factual fallbacks written without inspecting the photo contents. The owner and native reviewers must confirm each description. Source URL, licence, contributor and model release are still unrecorded for all three files, so their licence rows stay blocked until confirmed.
+
+## Businesses photography supplied in this phase
+
+All three files were already below 1 MB on arrival, so no recompression or resize was needed. The largest is 436,655 B. Nothing was upscaled, and no derivative or replacement image was added. Paths, dimensions and byte sizes come from `src/config/media.generated.json`.
+
+| Slot                     | File                               | Dimensions     | Bytes   | Config slot                             | Alt key                |
+| ------------------------ | ---------------------------------- | -------------- | ------- | --------------------------------------- | ---------------------- |
+| Businesses hero slide 1  | `/images/businesses-bg1.jpg`       | 1280x853 JPEG  | 192,097 | `media.pages.businesses`                | `media.businessesBg1`  |
+| Businesses hero slide 2  | `/images/businesses-bg2.jpg`       | 1280x1920 JPEG | 436,655 | `media.pages.businessesBg2`             | `media.businessesBg2`  |
+| Corporate transport photo | `/images/corporate-transport.jpg` | 1280x853 JPEG  | 146,274 | `media.pages.businessesCorporateTransport` | `media.corporateTransport` |
+
+The hero uses a 13s cycle for two slides, with 6.5s per slide and 1.3s crossfades. The active slide drifts from scale 1 to 1.06 with an ease out curve. Reduced motion holds on slide 1 with no movement. A deep navy overlay keeps the page title, breadcrumb, intro and buttons readable in both themes and both directions.
+
+The corporate transport photo uses its natural ratio with `object-contain` inside a 16px radius, 1px border frame in the "Corporate transport and recurring routes" section. No subject is cut off on mobile, tablet or desktop.
 
 The three alt strings are factual fallbacks written without inspecting the photo contents. The owner and native reviewers must confirm each description. Source URL, licence, contributor and model release are still unrecorded for all three files, so their licence rows stay blocked until confirmed.
 

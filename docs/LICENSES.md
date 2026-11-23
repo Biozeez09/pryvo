@@ -30,6 +30,9 @@ This file records the licence position for every image, video and derived file s
 | `public/images/operator-bg1.jpg`            | Supplied photo     | Pryvo owner, exact file supplied for this phase   | Pending owner record          | Pending owner record   | Blocked until confirmed |
 | `public/images/operator-bg2.jpg`            | Supplied photo     | Pryvo owner, exact file supplied for this phase   | Pending owner record          | Pending owner record   | Blocked until confirmed |
 | `public/images/operator-bg3.jpg`            | Supplied photo     | Pryvo owner, exact file supplied for this phase   | Pending owner record          | Pending owner record   | Blocked until confirmed |
+| `public/images/businesses-bg1.jpg`          | Supplied photo     | Pryvo owner, exact file supplied for this phase   | Pending owner record          | Pending owner record   | Blocked until confirmed |
+| `public/images/businesses-bg2.jpg`          | Supplied photo     | Pryvo owner, exact file supplied for this phase   | Pending owner record          | Pending owner record   | Blocked until confirmed |
+| `public/images/corporate-transport.jpg`     | Supplied photo     | Pryvo owner, exact file supplied for this phase   | Pending owner record          | Pending owner record   | Blocked until confirmed |
 | `media-source/hero/hero-source.mp4`         | Source footage     | Not recorded yet                                  | Pending, not confirmed        | Pending, not confirmed | Blocked until confirmed |
 | `public/videos/hero-desktop.mp4`            | Derived video      | Optimised from `hero-source.mp4` by this repo     | Inherits the source licence   | Inherits the source    | Blocked until confirmed |
 | `public/videos/hero-desktop.webm`           | Derived video      | Optimised from `hero-source.mp4` by this repo     | Inherits the source licence   | Inherits the source    | Blocked until confirmed |
@@ -47,7 +50,7 @@ This file records the licence position for every image, video and derived file s
 | `public/images/advert-poster.webp`          | Derived poster     | Frame from `motion-source.mp4`, 2 seconds in      | Inherits the source licence   | Inherits the source    | Blocked until confirmed |
 | Screenshots in `review/screenshots`         | Generated captures | Playwright renders of this site                   | Internal project material     | Not applicable         | Internal review only    |
 
-Photography slots not listed above remain `available: false`. No file is shipped for them, so no licence is needed yet. The fifteen supplied photos above are shipped and remain blocked for production until their owner records are complete.
+Photography slots not listed above remain `available: false`. No file is shipped for them, so no licence is needed yet. The eighteen supplied photos above are shipped and remain blocked for production until their owner records are complete.
 
 The brand originals stay in `public/images` unchanged so the supplied artwork is never lost. They are removed from `out` by `npm run postbuild` and denied by `public/.htaccess`, so only the optimised derivatives in `public/images/brand` are served.
 
