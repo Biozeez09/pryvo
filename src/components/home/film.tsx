@@ -41,7 +41,7 @@ export async function HomeFilm() {
         </Reveal>
 
         <details className="group border-border mt-8 max-w-3xl rounded-tile border">
-          <summary className="text-text flex min-h-12 cursor-pointer list-none items-center gap-3 px-5 py-3 font-medium focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-focus [&::-webkit-details-marker]:hidden">
+          <summary className="text-text flex min-h-12 cursor-pointer list-none items-center gap-3 whitespace-nowrap px-5 py-3 font-medium focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-focus [&::-webkit-details-marker]:hidden">
             <span className="group-open:hidden">{t("transcriptShow")}</span>
             <span className="hidden group-open:inline">{t("transcriptHide")}</span>
             <ChevronDown

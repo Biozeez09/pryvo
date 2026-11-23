@@ -36,9 +36,13 @@ Status: all English, Hausa and Arabic copy in this repository is a draft. Native
 - Stage 3A founding partners: reduced commission, early access, free promotion, Verified Partner badge and first 100 places are Needs owner decision. Do not promote them as benefits until confirmed.
 - Stage 3A comparison skeleton: `pages.travel.compare.*` has labelled bars and no prices or numbers. Native reviewers must confirm the caption says prices appear at launch.
 - Stage 3A media slots: `pages.*` image slots use translated alt text that describes only the visible placeholder surface. Native reviewers must recheck alt text if real photos replace the gradients.
+- Stage 3B Send Goods photos: `media.sendGoodsBg1`, `media.sendGoodsBg2`, `media.sendGoodsBg3` and `media.movingAlong` use factual fallback alt text written without inspecting the supplied photo contents. The owner must confirm each description and the native reviewers must check the Hausa and Arabic wording.
+- Phase 1 Send Goods and Operators photos: `media.howADeliveryWorks`, `media.operatorBg1`, `media.operatorBg2` and `media.operatorBg3` use factual fallback alt text written without inspecting the supplied photo contents. The owner must confirm each description and the native reviewers must check the Hausa and Arabic wording.
+- Phase 1 Businesses photos: `media.businessesBg1`, `media.businessesBg2` and `media.corporateTransport` use factual fallback alt text written without inspecting the supplied photo contents. The owner must confirm each description and the native reviewers must check the Hausa and Arabic wording.
+- Stage 3B dispatch journey: `pages.sendGoods.process.steps.*.checkpoint` and `pages.sendGoods.process.summary.*` are planned checkpoint labels. Native reviewers must confirm that no wording implies live tracking, a live receipt or a confirmed payment rule.
 - Stage 3A Arabic layout: route timelines, comparison bars and status lists must mirror in RTL. Logical properties and the `rtl-flip` helper are used, but a native reviewer must check the rendered result.
 
-## Every key (517 keys)
+## Every key (529 keys)
 
 | Key | English draft | Review focus |
 | --- | --- | --- |
@@ -93,17 +97,35 @@ Status: all English, Hausa and Arabic copy in this repository is a draft. Native
 | `media.homeAbout` | Placeholder for the about section image | Alternative text. Describe only what is visible. Do not add an unconfirmed place or person type. |
 | `media.advertPoster` | Placeholder for the advert film poster | Alternative text. Describe only what is visible. Do not add an unconfirmed place or person type. |
 | `media.advertVideo` | Pryvo advert film | Alternative text. Describe only what is visible. Do not add an unconfirmed place or person type. |
-| `media.homeEmptySeats` | Placeholder for the empty seats image | Alternative text. Describe only what is visible. Do not add an unconfirmed place or person type. |
+| `media.homeEmptySeats` | Rows of empty passenger seats inside a vehicle. | Alternative text. Describe only what is visible. Do not add an unconfirmed place or person type. |
 | `media.homeOperators` | Placeholder for the operators image | Alternative text. Describe only what is visible. Do not add an unconfirmed place or person type. |
 | `media.homeBusinesses` | Placeholder for the businesses image | Alternative text. Describe only what is visible. Do not add an unconfirmed place or person type. |
 | `media.homeSafety` | Placeholder for the safety image | Alternative text. Describe only what is visible. Do not add an unconfirmed place or person type. |
-| `media.travelHero` | A dark navy panel with a curved route line, used where a travel photograph will go. | Alternative text. Describe only what is visible. Do not add an unconfirmed place or person type. |
 | `media.goodsHero` | A dark navy panel with a curved route line, used where a parcel photograph will go. | Alternative text. Describe only what is visible. Do not add an unconfirmed place or person type. |
 | `media.operatorsHero` | A dark navy panel with a curved route line, used where an operator photograph will go. | Alternative text. Describe only what is visible. Do not add an unconfirmed place or person type. |
 | `media.businessesHero` | A dark navy panel with a curved route line, used where a business photograph will go. | Alternative text. Describe only what is visible. Do not add an unconfirmed place or person type. |
 | `media.safetyHero` | Placeholder for the safety page image | Alternative text. Describe only what is visible. Do not add an unconfirmed place or person type. |
 | `media.aboutHero` | Placeholder for the about page image | Alternative text. Describe only what is visible. Do not add an unconfirmed place or person type. |
 | `media.ogDefault` | Pryvo Logistics share card | Alternative text. Describe only what is visible. Do not add an unconfirmed place or person type. |
+| `media.homeAppOperator` | Placeholder for the operator app photography slot | Alternative text. Describe only what is visible. Do not add an unconfirmed place or person type. |
+| `media.homeWholeJourney` | A phone held in a hand during a journey. | Alternative text. Describe only what is visible. Do not add an unconfirmed place or person type. |
+| `media.travelPageBg1` | Intercity passenger bus driving along a Nigerian highway. | Alternative text. Describe only what is visible. Do not add an unconfirmed place or person type. |
+| `media.travelPageBg2` | Passengers boarding a commercial shuttle van at a busy terminal. | Alternative text. Describe only what is visible. Do not add an unconfirmed place or person type. |
+| `media.travelPageBg3` | City commuters walking near transit vehicles in Lagos. | Alternative text. Describe only what is visible. Do not add an unconfirmed place or person type. |
+| `media.travelConfidence` | Smiling driver standing beside a clean commercial passenger vehicle. | Alternative text. Describe only what is visible. Do not add an unconfirmed place or person type. |
+| `media.cheaperSeats` | Passengers seated comfortably inside a shared interstate bus. | Alternative text. Describe only what is visible. Do not add an unconfirmed place or person type. |
+| `media.sendGoodsBg1` | Commercial parcels and cargo being prepared for road transport in Nigeria. | Alternative text. Factual fallback written without inspecting photo contents. Owner and native reviewers must confirm the description before launch. |
+| `media.sendGoodsBg2` | Goods being loaded for delivery along a Nigerian road corridor. | Alternative text. Factual fallback written without inspecting photo contents. Owner and native reviewers must confirm the description before launch. |
+| `media.sendGoodsBg3` | Parcel delivery work at a Nigerian transport stop. | Alternative text. Factual fallback written without inspecting photo contents. Owner and native reviewers must confirm the description before launch. |
+| `media.movingAlong` | Goods moving along an existing road route in Nigeria. | Alternative text. Factual fallback written without inspecting photo contents. Owner and native reviewers must confirm the description before launch. |
+| `media.sendGoodsFlow` | Route frame for the planned dispatch checkpoint preview. | Alternative text. Describe only what is visible. Do not add an unconfirmed place or person type. |
+| `media.howADeliveryWorks` | Parcels prepared for delivery along a road route in Nigeria. | Alternative text. Factual fallback written without inspecting photo contents. Owner and native reviewers must confirm the description before launch. |
+| `media.operatorBg1` | Transport operators and vehicles at a Nigerian road location. | Alternative text. Factual fallback written without inspecting photo contents. Owner and native reviewers must confirm the description before launch. |
+| `media.operatorBg2` | A transport vehicle used by operators in Nigeria. | Alternative text. Factual fallback written without inspecting photo contents. Owner and native reviewers must confirm the description before launch. |
+| `media.operatorBg3` | Transport operators with vehicles on a Nigerian route. | Alternative text. Factual fallback written without inspecting photo contents. Owner and native reviewers must confirm the description before launch. |
+| `media.businessesBg1` | A corporate staff shuttle on a road in Nigeria. | Alternative text. Factual fallback written without inspecting photo contents. Owner and native reviewers must confirm the description before launch. |
+| `media.businessesBg2` | Business transport vehicles on a Nigerian route. | Alternative text. Factual fallback written without inspecting photo contents. Owner and native reviewers must confirm the description before launch. |
+| `media.corporateTransport` | Corporate transport and business supply operations in Nigeria. | Alternative text. Factual fallback written without inspecting photo contents. Owner and native reviewers must confirm the description before launch. |
 | `home.about.title` | The trusted bridge for every move. | Home section copy. Plain language, benefit first. No invented numbers, dates, testimonials or partner logos. |
 | `home.about.lead` | Pryvo connects people and businesses with verified operators, so moving something is simple, clear and safe. | Home section copy. Plain language, benefit first. No invented numbers, dates, testimonials or partner logos. |
 | `home.about.everyMove.title` | One place for everything that moves | Home section copy. Plain language, benefit first. No invented numbers, dates, testimonials or partner logos. |
@@ -180,41 +202,6 @@ Status: all English, Hausa and Arabic copy in this repository is a draft. Native
 | `home.seats.operators.three` | Keep trip and payment details in one place. | Home section copy. Plain language, benefit first. No invented numbers, dates, testimonials or partner logos. |
 | `home.seats.primaryCta` | Become a founding partner | Home section copy. Plain language, benefit first. No invented numbers, dates, testimonials or partner logos. |
 | `home.seats.secondaryCta` | Join the waitlist | Home section copy. Plain language, benefit first. No invented numbers, dates, testimonials or partner logos. |
-| `home.seats.seatLegendAvailable` | Open seat | Home section copy. Plain language, benefit first. No invented numbers, dates, testimonials or partner logos. |
-| `home.seats.seatLegendTaken` | Reserved seat | Home section copy. Plain language, benefit first. No invented numbers, dates, testimonials or partner logos. |
-| `home.seats.routeStart` | Start | Home section copy. Plain language, benefit first. No invented numbers, dates, testimonials or partner logos. |
-| `home.seats.routeEnd` | Destination | Home section copy. Plain language, benefit first. No invented numbers, dates, testimonials or partner logos. |
-| `home.seats.previewLabel` | Decorative seat map preview | Home section copy. Plain language, benefit first. No invented numbers, dates, testimonials or partner logos. |
-| `home.operators.title` | Built around the work operators already do. | Home section copy. Plain language, benefit first. No invented numbers, dates, testimonials or partner logos. |
-| `home.operators.lead` | Pryvo is planned as a marketplace for verified operators, not another transport company. | Home section copy. Plain language, benefit first. No invented numbers, dates, testimonials or partner logos. |
-| `home.operators.benefits.earn.title` | More from every trip | Home section copy. Plain language, benefit first. No invented numbers, dates, testimonials or partner logos. |
-| `home.operators.benefits.earn.body` | Fill seats and spare cargo space that you already have. | Home section copy. Plain language, benefit first. No invented numbers, dates, testimonials or partner logos. |
-| `home.operators.benefits.control.title` | Choose what you accept | Home section copy. Plain language, benefit first. No invented numbers, dates, testimonials or partner logos. |
-| `home.operators.benefits.control.body` | See the booking details before you confirm. | Home section copy. Plain language, benefit first. No invented numbers, dates, testimonials or partner logos. |
-| `home.operators.benefits.onePlace.title` | One place to manage trips | Home section copy. Plain language, benefit first. No invented numbers, dates, testimonials or partner logos. |
-| `home.operators.benefits.onePlace.body` | Keep bookings, trip status and payment records together. | Home section copy. Plain language, benefit first. No invented numbers, dates, testimonials or partner logos. |
-| `home.operators.stepsLabel` | From interest to a first booking | Home section copy. Plain language, benefit first. No invented numbers, dates, testimonials or partner logos. |
-| `home.operators.steps.register.title` | Register interest | Home section copy. Plain language, benefit first. No invented numbers, dates, testimonials or partner logos. |
-| `home.operators.steps.register.body` | Tell us about your vehicle and the routes you run. | Home section copy. Plain language, benefit first. No invented numbers, dates, testimonials or partner logos. |
-| `home.operators.steps.verify.title` | Complete checks | Home section copy. Plain language, benefit first. No invented numbers, dates, testimonials or partner logos. |
-| `home.operators.steps.verify.body` | We will confirm identity, documents and vehicle details before approval. | Home section copy. Plain language, benefit first. No invented numbers, dates, testimonials or partner logos. |
-| `home.operators.steps.start.title` | Start taking bookings | Home section copy. Plain language, benefit first. No invented numbers, dates, testimonials or partner logos. |
-| `home.operators.steps.start.body` | Accept work that fits your route when the platform opens. | Home section copy. Plain language, benefit first. No invented numbers, dates, testimonials or partner logos. |
-| `home.operators.dashboardLabel` | Decorative operator dashboard preview | Home section copy. Plain language, benefit first. No invented numbers, dates, testimonials or partner logos. |
-| `home.operators.dashboard.earnings` | Earnings | Home section copy. Plain language, benefit first. No invented numbers, dates, testimonials or partner logos. |
-| `home.operators.dashboard.bookings` | Bookings | Home section copy. Plain language, benefit first. No invented numbers, dates, testimonials or partner logos. |
-| `home.operators.dashboard.reviews` | Ratings | Home section copy. Plain language, benefit first. No invented numbers, dates, testimonials or partner logos. |
-| `home.operators.typesTitle` | Operator types we plan to support | Home section copy. Plain language, benefit first. No invented numbers, dates, testimonials or partner logos. |
-| `home.operators.types.busOperators` | Bus operators | Home section copy. Plain language, benefit first. No invented numbers, dates, testimonials or partner logos. |
-| `home.operators.types.shuttleVans` | Shuttle and van companies | Home section copy. Plain language, benefit first. No invented numbers, dates, testimonials or partner logos. |
-| `home.operators.types.keke` | Keke riders and associations | Home section copy. Plain language, benefit first. No invented numbers, dates, testimonials or partner logos. |
-| `home.operators.types.taxi` | Taxi drivers and unions | Home section copy. Plain language, benefit first. No invented numbers, dates, testimonials or partner logos. |
-| `home.operators.types.dispatch` | Dispatch riders | Home section copy. Plain language, benefit first. No invented numbers, dates, testimonials or partner logos. |
-| `home.operators.types.truckOwners` | Truck owners | Home section copy. Plain language, benefit first. No invented numbers, dates, testimonials or partner logos. |
-| `home.operators.types.smallLogistics` | Small logistics businesses | Home section copy. Plain language, benefit first. No invented numbers, dates, testimonials or partner logos. |
-| `home.operators.planned` | Commission, payout timing and founding partner benefits still need owner confirmation. | Home section copy. Plain language, benefit first. No invented numbers, dates, testimonials or partner logos. |
-| `home.operators.primaryCta` | Pre-register as an operator | Home section copy. Plain language, benefit first. No invented numbers, dates, testimonials or partner logos. |
-| `home.operators.secondaryCta` | See how safety works | Home section copy. Plain language, benefit first. No invented numbers, dates, testimonials or partner logos. |
 | `home.business.title` | Moving your business should not be a side job. | Home section copy. Plain language, benefit first. No invented numbers, dates, testimonials or partner logos. |
 | `home.business.lead` | Pryvo for Business is planned to give teams one place to arrange transport and logistics. | Home section copy. Plain language, benefit first. No invented numbers, dates, testimonials or partner logos. |
 | `home.business.checklistLabel` | Business checklist | Home section copy. Plain language, benefit first. No invented numbers, dates, testimonials or partner logos. |
@@ -225,22 +212,6 @@ Status: all English, Hausa and Arabic copy in this repository is a draft. Native
 | `home.business.planned` | Invoicing and dedicated account management are planned, with details still to be confirmed. | Home section copy. Plain language, benefit first. No invented numbers, dates, testimonials or partner logos. |
 | `home.business.primaryCta` | Talk to us | Home section copy. Plain language, benefit first. No invented numbers, dates, testimonials or partner logos. |
 | `home.business.secondaryCta` | See how it works | Home section copy. Plain language, benefit first. No invented numbers, dates, testimonials or partner logos. |
-| `home.languages.title` | Built for the languages people actually use. | Language and access copy. Confirm native language names, direction labels and the promise of right to left support. |
-| `home.languages.lead` | Pryvo is being designed in English, Hausa and Arabic from the start, not added later. | Language and access copy. Confirm native language names, direction labels and the promise of right to left support. |
-| `home.languages.samplesTitle` | Example home page headlines | Language and access copy. Confirm native language names, direction labels and the promise of right to left support. |
-| `home.languages.samples.en` | Move anything, anywhere in Nigeria. | Language and access copy. Confirm native language names, direction labels and the promise of right to left support. |
-| `home.languages.samples.ha` | Aika ko ɗaukar komai, a ko'ina a Najeriya. | Native Hausa headline sample. The verb 'aika' means send. Reviewers must choose the best verb for Move that covers both travelling and sending goods. |
-| `home.languages.samples.ar` | انقل أي شيء إلى أي مكان في نيجيريا. | Native Arabic headline sample. Confirm the imperative, the direction and the Nigeria wording. |
-| `home.languages.open` | Open this language | Language and access copy. Confirm native language names, direction labels and the promise of right to left support. |
-| `home.languages.directionLtr` | Left to right | Language and access copy. Confirm native language names, direction labels and the promise of right to left support. |
-| `home.languages.directionRtl` | Right to left | Language and access copy. Confirm native language names, direction labels and the promise of right to left support. |
-| `home.languages.commitments.plain.title` | Plain language first | Language and access copy. Confirm native language names, direction labels and the promise of right to left support. |
-| `home.languages.commitments.plain.body` | Short sentences and clear actions, even on a small screen. | Language and access copy. Confirm native language names, direction labels and the promise of right to left support. |
-| `home.languages.commitments.direction.title` | Right to left is a first class layout | Language and access copy. Confirm native language names, direction labels and the promise of right to left support. |
-| `home.languages.commitments.direction.body` | Arabic pages mirror the layout, not just the words. | Language and access copy. Confirm native language names, direction labels and the promise of right to left support. |
-| `home.languages.commitments.access.title` | Keyboard and screen reader support | Language and access copy. Confirm native language names, direction labels and the promise of right to left support. |
-| `home.languages.commitments.access.body` | Every control works without a mouse. | Language and access copy. Confirm native language names, direction labels and the promise of right to left support. |
-| `home.languages.reviewNote` | Hausa and Arabic copy is in draft until native speakers review it. | Language and access copy. Confirm native language names, direction labels and the promise of right to left support. |
 | `home.app.title` | The whole journey, in your hand. | Home section copy. Plain language, benefit first. No invented numbers, dates, testimonials or partner logos. |
 | `home.app.lead` | A customer app and an operator app are planned. Both are being designed for low end phones and slow networks. | Home section copy. Plain language, benefit first. No invented numbers, dates, testimonials or partner logos. |
 | `home.app.customerTitle` | For customers | Home section copy. Plain language, benefit first. No invented numbers, dates, testimonials or partner logos. |
@@ -252,6 +223,28 @@ Status: all English, Hausa and Arabic copy in this repository is a draft. Native
 | `home.app.status` | The app is not available yet. No download links until it is ready. | Home section copy. Plain language, benefit first. No invented numbers, dates, testimonials or partner logos. |
 | `home.app.primaryCta` | Join the waitlist | Home section copy. Plain language, benefit first. No invented numbers, dates, testimonials or partner logos. |
 | `home.app.accentCta` | Pre-register as an operator | Home section copy. Plain language, benefit first. No invented numbers, dates, testimonials or partner logos. |
+| `home.app.viewToggleLabel` | Choose a preview | Home section copy. Plain language, benefit first. No invented numbers, dates, testimonials or partner logos. |
+| `home.app.sampleLabel` | Sample preview | Home section copy. Plain language, benefit first. No invented numbers, dates, testimonials or partner logos. |
+| `home.app.sampleCorridor` | Lagos to Ibadan | Home section copy. Plain language, benefit first. No invented numbers, dates, testimonials or partner logos. |
+| `home.app.verifiedOperator` | Verified Operator | Home section copy. Plain language, benefit first. No invented numbers, dates, testimonials or partner logos. |
+| `home.app.tripStepsLabel` | Trip check-in | Home section copy. Plain language, benefit first. No invented numbers, dates, testimonials or partner logos. |
+| `home.app.customerQuickLabel` | Choose what you are moving | Home section copy. Plain language, benefit first. No invented numbers, dates, testimonials or partner logos. |
+| `home.app.quickPeople` | People | Home section copy. Plain language, benefit first. No invented numbers, dates, testimonials or partner logos. |
+| `home.app.quickGoods` | Goods | Home section copy. Plain language, benefit first. No invented numbers, dates, testimonials or partner logos. |
+| `home.app.quickServices` | Services | Home section copy. Plain language, benefit first. No invented numbers, dates, testimonials or partner logos. |
+| `home.app.routeHint` | Route details stay on screen | Home section copy. Plain language, benefit first. No invented numbers, dates, testimonials or partner logos. |
+| `home.app.operatorVerifiedPartner` | Verified Partner | Home section copy. Plain language, benefit first. No invented numbers, dates, testimonials or partner logos. |
+| `home.app.capacitySeats` | Empty seats | Home section copy. Plain language, benefit first. No invented numbers, dates, testimonials or partner logos. |
+| `home.app.capacityCargo` | Spare cargo | Home section copy. Plain language, benefit first. No invented numbers, dates, testimonials or partner logos. |
+| `home.app.capacityNote` | Capacity preview, no live availability | Home section copy. Plain language, benefit first. No invented numbers, dates, testimonials or partner logos. |
+| `home.app.stepsTitle` | How the app is being designed | Home section copy. Plain language, benefit first. No invented numbers, dates, testimonials or partner logos. |
+| `home.app.mediaSlotNote` | Photo slot. Licensed photography to be added. | Home section copy. Plain language, benefit first. No invented numbers, dates, testimonials or partner logos. |
+| `home.app.steps.offline.title` | Trip details stay with you | Home section copy. Plain language, benefit first. No invented numbers, dates, testimonials or partner logos. |
+| `home.app.steps.offline.body` | Read saved trip details when the network drops. | Home section copy. Plain language, benefit first. No invented numbers, dates, testimonials or partner logos. |
+| `home.app.steps.share.title` | Share the journey | Home section copy. Plain language, benefit first. No invented numbers, dates, testimonials or partner logos. |
+| `home.app.steps.share.body` | Send your route to someone you trust. | Home section copy. Plain language, benefit first. No invented numbers, dates, testimonials or partner logos. |
+| `home.app.steps.lowData.title` | Built for low data | Home section copy. Plain language, benefit first. No invented numbers, dates, testimonials or partner logos. |
+| `home.app.steps.lowData.body` | Clear screens and small downloads for slow networks. | Home section copy. Plain language, benefit first. No invented numbers, dates, testimonials or partner logos. |
 | `home.faq.title` | Questions people ask before launch. | Pre-launch answer. Every fee, commission, payout, verification step, launch location, invoice feature and founding partner benefit needs owner approval. |
 | `home.faq.lead` | Straight answers about where Pryvo is today. | Pre-launch answer. Every fee, commission, payout, verification step, launch location, invoice feature and founding partner benefit needs owner approval. |
 | `home.faq.items.launch.question` | When will Pryvo launch? | Pre-launch answer. Every fee, commission, payout, verification step, launch location, invoice feature and founding partner benefit needs owner approval. |
@@ -278,6 +271,16 @@ Status: all English, Hausa and Arabic copy in this repository is a draft. Native
 | `home.faq.items.languages.answer` | The website is being built in English, Hausa and Arabic. Arabic pages use a right to left layout. Hausa and Arabic copy is still in draft review. | Pre-launch answer. Every fee, commission, payout, verification step, launch location, invoice feature and founding partner benefit needs owner approval. |
 | `home.faq.items.fee.question` | Is there a fee for operators? | Pre-launch answer. Every fee, commission, payout, verification step, launch location, invoice feature and founding partner benefit needs owner approval. |
 | `home.faq.items.fee.answer` | The joining fee and commission model are not confirmed. The owner must decide them before launch. Pre-register and we will share the final terms. | Pre-launch answer. Every fee, commission, payout, verification step, launch location, invoice feature and founding partner benefit needs owner approval. |
+| `home.faq.categoryLabel` | Filter questions | Pre-launch answer. Every fee, commission, payout, verification step, launch location, invoice feature and founding partner benefit needs owner approval. |
+| `home.faq.categories.all` | All | Pre-launch answer. Every fee, commission, payout, verification step, launch location, invoice feature and founding partner benefit needs owner approval. |
+| `home.faq.categories.general` | General and launch | Pre-launch answer. Every fee, commission, payout, verification step, launch location, invoice feature and founding partner benefit needs owner approval. |
+| `home.faq.categories.travellers` | Travellers and goods | Pre-launch answer. Every fee, commission, payout, verification step, launch location, invoice feature and founding partner benefit needs owner approval. |
+| `home.faq.categories.operators` | Operators and businesses | Pre-launch answer. Every fee, commission, payout, verification step, launch location, invoice feature and founding partner benefit needs owner approval. |
+| `home.faq.trust.title` | Clear answers before you commit | Pre-launch answer. Every fee, commission, payout, verification step, launch location, invoice feature and founding partner benefit needs owner approval. |
+| `home.faq.trust.body` | Pryvo is preparing to launch. These answers explain what is planned, what is not live and what still needs a decision. | Pre-launch answer. Every fee, commission, payout, verification step, launch location, invoice feature and founding partner benefit needs owner approval. |
+| `home.faq.trust.safety` | Read safety and trust | Pre-launch answer. Every fee, commission, payout, verification step, launch location, invoice feature and founding partner benefit needs owner approval. |
+| `home.faq.trust.contact` | Contact the team | Pre-launch answer. Every fee, commission, payout, verification step, launch location, invoice feature and founding partner benefit needs owner approval. |
+| `home.faq.trust.routeNote` | No booking, payment or tracking is live yet. | Pre-launch answer. Every fee, commission, payout, verification step, launch location, invoice feature and founding partner benefit needs owner approval. |
 | `home.cta.title` | Be ready for the first route. | Home section copy. Plain language, benefit first. No invented numbers, dates, testimonials or partner logos. |
 | `home.cta.lead` | Join the waitlist for launch updates, or pre-register as a founding operator. | Home section copy. Plain language, benefit first. No invented numbers, dates, testimonials or partner logos. |
 | `home.cta.primaryCta` | Join the waitlist | Home section copy. Plain language, benefit first. No invented numbers, dates, testimonials or partner logos. |
@@ -320,7 +323,6 @@ Status: all English, Hausa and Arabic copy in this repository is a draft. Native
 | `footer.sections.seats` | Empty seats | Footer wording. Check legal and contact accuracy. |
 | `footer.sections.operators` | For operators | Footer wording. Check legal and contact accuracy. |
 | `footer.sections.business` | For businesses | Footer wording. Check legal and contact accuracy. |
-| `footer.sections.languages` | Languages | Footer wording. Check legal and contact accuracy. |
 | `footer.sections.app` | The app | Footer wording. Check legal and contact accuracy. |
 | `footer.sections.faq` | Questions | Footer wording. Check legal and contact accuracy. |
 | `footer.sections.cta` | Get started | Footer wording. Check legal and contact accuracy. |
@@ -381,14 +383,28 @@ Status: all English, Hausa and Arabic copy in this repository is a draft. Native
 | `pages.sendGoods.process.lead` | Five planned steps from request to payment. | Stage 3A core page copy. Native review needed. Keep Planned and Needs owner decision wording. No prices, dates, partner names, testimonials or live claims. |
 | `pages.sendGoods.process.steps.request.title` | Request | Stage 3A core page copy. Native review needed. Keep Planned and Needs owner decision wording. No prices, dates, partner names, testimonials or live claims. |
 | `pages.sendGoods.process.steps.request.body` | Describe what you want to send and where it needs to go. | Stage 3A core page copy. Native review needed. Keep Planned and Needs owner decision wording. No prices, dates, partner names, testimonials or live claims. |
+| `pages.sendGoods.process.steps.request.checkpoint` | Request details and route are recorded. | Stage 3A core page copy. Native review needed. Keep Planned and Needs owner decision wording. No prices, dates, partner names, testimonials or live claims. |
 | `pages.sendGoods.process.steps.match.title` | Match | Stage 3A core page copy. Native review needed. Keep Planned and Needs owner decision wording. No prices, dates, partner names, testimonials or live claims. |
 | `pages.sendGoods.process.steps.match.body` | See operators with space along the route. | Stage 3A core page copy. Native review needed. Keep Planned and Needs owner decision wording. No prices, dates, partner names, testimonials or live claims. |
+| `pages.sendGoods.process.steps.match.checkpoint` | Operators with space on the route are shown. | Stage 3A core page copy. Native review needed. Keep Planned and Needs owner decision wording. No prices, dates, partner names, testimonials or live claims. |
 | `pages.sendGoods.process.steps.pickup.title` | Pickup | Stage 3A core page copy. Native review needed. Keep Planned and Needs owner decision wording. No prices, dates, partner names, testimonials or live claims. |
 | `pages.sendGoods.process.steps.pickup.body` | Hand over the item at the agreed place. | Stage 3A core page copy. Native review needed. Keep Planned and Needs owner decision wording. No prices, dates, partner names, testimonials or live claims. |
+| `pages.sendGoods.process.steps.pickup.checkpoint` | Pickup point and handover details are confirmed. | Stage 3A core page copy. Native review needed. Keep Planned and Needs owner decision wording. No prices, dates, partner names, testimonials or live claims. |
 | `pages.sendGoods.process.steps.track.title` | Track | Stage 3A core page copy. Native review needed. Keep Planned and Needs owner decision wording. No prices, dates, partner names, testimonials or live claims. |
 | `pages.sendGoods.process.steps.track.body` | Follow the delivery as it moves. | Stage 3A core page copy. Native review needed. Keep Planned and Needs owner decision wording. No prices, dates, partner names, testimonials or live claims. |
 | `pages.sendGoods.process.steps.delivered.title` | Delivered and paid | Stage 3A core page copy. Native review needed. Keep Planned and Needs owner decision wording. No prices, dates, partner names, testimonials or live claims. |
 | `pages.sendGoods.process.steps.delivered.body` | Confirm delivery and settle payment. Timing rules are not final. | Stage 3A core page copy. Native review needed. Keep Planned and Needs owner decision wording. No prices, dates, partner names, testimonials or live claims. |
+| `pages.sendGoods.process.steps.delivered.checkpoint` | Delivery confirmation closes the job record. Payment rules need owner approval. | Stage 3A core page copy. Native review needed. Keep Planned and Needs owner decision wording. No prices, dates, partner names, testimonials or live claims. |
+| `pages.sendGoods.process.summary.title` | Dispatch checkpoint summary | Stage 3B dispatch journey copy. Native review needed. Checkpoint lines must stay planned, with no fake tracking codes, prices or live delivery claims. |
+| `pages.sendGoods.process.summary.lead` | Planned checkpoints show the record a parcel will have from pickup to receipt. | Stage 3B dispatch journey copy. Native review needed. Checkpoint lines must stay planned, with no fake tracking codes, prices or live delivery claims. |
+| `pages.sendGoods.process.summary.status` | Planned | Stage 3B dispatch journey copy. Native review needed. Checkpoint lines must stay planned, with no fake tracking codes, prices or live delivery claims. |
+| `pages.sendGoods.process.summary.states.pickupConfirmed` | Pickup confirmed | Stage 3B dispatch journey copy. Native review needed. Checkpoint lines must stay planned, with no fake tracking codes, prices or live delivery claims. |
+| `pages.sendGoods.process.summary.states.inTransit` | In transit on corridor | Stage 3B dispatch journey copy. Native review needed. Checkpoint lines must stay planned, with no fake tracking codes, prices or live delivery claims. |
+| `pages.sendGoods.process.summary.states.handoffVerified` | Recipient handoff verified | Stage 3B dispatch journey copy. Native review needed. Checkpoint lines must stay planned, with no fake tracking codes, prices or live delivery claims. |
+| `pages.sendGoods.process.summary.states.receiptLogged` | Digital receipt logged | Stage 3B dispatch journey copy. Native review needed. Checkpoint lines must stay planned, with no fake tracking codes, prices or live delivery claims. |
+| `pages.sendGoods.process.summary.receiptBody` | A delivery record is planned after handoff. No receipt is issued before launch. | Stage 3B dispatch journey copy. Native review needed. Checkpoint lines must stay planned, with no fake tracking codes, prices or live delivery claims. |
+| `pages.sendGoods.process.summary.note` | No parcel, tracking code or price is shown. Every checkpoint is planned until the service launches. | Stage 3B dispatch journey copy. Native review needed. Checkpoint lines must stay planned, with no fake tracking codes, prices or live delivery claims. |
+| `pages.sendGoods.process.summary.mediaNote` | Licensed dispatch photography slot. The brand frame is shown until an owner approved image is supplied. | Stage 3B dispatch journey copy. Native review needed. Checkpoint lines must stay planned, with no fake tracking codes, prices or live delivery claims. |
 | `pages.sendGoods.routes.title` | Moving along routes already running | Stage 3A core page copy. Native review needed. Keep Planned and Needs owner decision wording. No prices, dates, partner names, testimonials or live claims. |
 | `pages.sendGoods.routes.lead` | Spare space is already on the road. | Stage 3A core page copy. Native review needed. Keep Planned and Needs owner decision wording. No prices, dates, partner names, testimonials or live claims. |
 | `pages.sendGoods.routes.body` | Trucks and riders with free capacity can be matched with parcels moving the same way. | Stage 3A core page copy. Native review needed. Keep Planned and Needs owner decision wording. No prices, dates, partner names, testimonials or live claims. |

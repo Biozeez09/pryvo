@@ -61,7 +61,7 @@ function OfferTile({
             <p className="type-body text-muted measure mt-1">{body}</p>
           </div>
         </div>
-        <span className="text-link inline-flex min-h-11 shrink-0 items-center gap-2 font-medium">
+        <span className="text-link inline-flex min-h-11 shrink-0 items-center gap-2 whitespace-nowrap font-medium">
           {comingSoon ? <span className="text-muted">{comingSoon}</span> : null}
           {cta}
           <ArrowUpRight className="rtl-flip size-4" aria-hidden="true" />
@@ -89,7 +89,7 @@ function OfferTile({
       <div className="mt-8">
         <h3 className="type-h3 text-text">{title}</h3>
         <p className="type-body text-muted measure mt-1">{body}</p>
-        <span className="text-link mt-4 inline-flex items-center gap-2 text-sm font-medium">
+        <span className="text-link mt-4 inline-flex items-center gap-2 whitespace-nowrap text-sm font-medium">
           {cta}
           <ArrowRight className="rtl-flip size-4" aria-hidden="true" />
         </span>

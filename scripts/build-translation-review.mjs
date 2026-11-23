@@ -35,6 +35,20 @@ function focusFor(key) {
     return "Alternative text. Hausa draft now reads 'Hoto maras motsi'. Native review needed for 'maras motsi' and 'bidiyon baya'.";
   if (key === "media.heroVideo")
     return "Alternative text. Native review needed for 'bidiyon baya' in the Hausa draft.";
+  if (
+    key === "media.sendGoodsBg1" ||
+    key === "media.sendGoodsBg2" ||
+    key === "media.sendGoodsBg3" ||
+    key === "media.movingAlong" ||
+    key === "media.howADeliveryWorks" ||
+    key === "media.operatorBg1" ||
+    key === "media.operatorBg2" ||
+    key === "media.operatorBg3" ||
+    key === "media.businessesBg1" ||
+    key === "media.businessesBg2" ||
+    key === "media.corporateTransport"
+  )
+    return "Alternative text. Factual fallback written without inspecting photo contents. Owner and native reviewers must confirm the description before launch.";
   if (key.startsWith("media."))
     return "Alternative text. Describe only what is visible. Do not add an unconfirmed place or person type.";
   if (key === "home.languages.samples.ha")
@@ -52,6 +66,8 @@ function focusFor(key) {
   if (key.startsWith("pageShell."))
     return "Inner page shell copy. Must not imply the feature is live.";
   if (key.startsWith("footer.")) return "Footer wording. Check legal and contact accuracy.";
+  if (/^pages\.sendGoods\.process\.(summary|steps\.[a-z]+\.checkpoint)\./.test(key))
+    return "Stage 3B dispatch journey copy. Native review needed. Checkpoint lines must stay planned, with no fake tracking codes, prices or live delivery claims.";
   if (/^pages\.(operators|travel|sendGoods|businesses)\./.test(key))
     return "Stage 3A core page copy. Native review needed. Keep Planned and Needs owner decision wording. No prices, dates, partner names, testimonials or live claims.";
   if (key.startsWith("pages.")) return "Page heading and lead. Must not imply the feature is live.";
@@ -87,10 +103,10 @@ const lines = [
   '- Payments: the hero says "pay safely". Confirm that wording is acceptable before any payment feature is live. Do not promise escrow, refunds or insurance unless the legal and product teams approve the exact wording.',
   "- Operators: the Founding Partner Programme and the promise of extra income must be checked for accuracy and for local regulatory wording.",
   "- Pre-launch status: no copy may imply that the website, mobile apps, bookings, payouts or tracking are live.",
-  "- Hausa alt text: `media.heroPoster` now reads \"Hoto maras motsi daga bidiyon baya a saman shafin gida\". A native reviewer must confirm \"maras motsi\" and \"bidiyon baya\". The same reviewer should check every use of \"bidiyon baya\".",
+  '- Hausa alt text: `media.heroPoster` now reads "Hoto maras motsi daga bidiyon baya a saman shafin gida". A native reviewer must confirm "maras motsi" and "bidiyon baya". The same reviewer should check every use of "bidiyon baya".',
   "- Home commitments: `home.process` and `home.offer` describe what is being built. Confirm each commitment against the product before launch.",
   "- Roadmap: `home.offer.roadmap` must stay free of dates, statistics and invented numbers.",
-  "- Hero accent words: the English title highlights \"Move\" and \"Nigeria\". The Hausa draft highlights \"aika\" and \"Najeriya\". The Arabic draft highlights \"انقل\" and \"نيجيريا\". Native reviewers must confirm that these are the words that carry the same emphasis and that highlighting them reads naturally.",
+  '- Hero accent words: the English title highlights "Move" and "Nigeria". The Hausa draft highlights "aika" and "Najeriya". The Arabic draft highlights "انقل" and "نيجيريا". Native reviewers must confirm that these are the words that carry the same emphasis and that highlighting them reads naturally.',
   "- Hausa Move verb: `aika` means send. Reviewers must choose the best Hausa verb for Move that covers both travelling and sending goods. The same decision applies to `home.languages.samples.ha` and the hero.",
   "- Section 6 seats: the English, Hausa and Arabic drafts describe booking, payment and trip sharing that are not live. They must stay consistent with the planned product.",
   "- Section 7 operators: the dashboard is a decorative preview. The copy must not imply that earnings, bookings or ratings are live. Commission, payout timing and founding partner benefits need owner approval.",
@@ -104,6 +120,10 @@ const lines = [
   "- Stage 3A founding partners: reduced commission, early access, free promotion, Verified Partner badge and first 100 places are Needs owner decision. Do not promote them as benefits until confirmed.",
   "- Stage 3A comparison skeleton: `pages.travel.compare.*` has labelled bars and no prices or numbers. Native reviewers must confirm the caption says prices appear at launch.",
   "- Stage 3A media slots: `pages.*` image slots use translated alt text that describes only the visible placeholder surface. Native reviewers must recheck alt text if real photos replace the gradients.",
+  "- Stage 3B Send Goods photos: `media.sendGoodsBg1`, `media.sendGoodsBg2`, `media.sendGoodsBg3` and `media.movingAlong` use factual fallback alt text written without inspecting the supplied photo contents. The owner must confirm each description and the native reviewers must check the Hausa and Arabic wording.",
+  "- Phase 1 Send Goods and Operators photos: `media.howADeliveryWorks`, `media.operatorBg1`, `media.operatorBg2` and `media.operatorBg3` use factual fallback alt text written without inspecting the supplied photo contents. The owner must confirm each description and the native reviewers must check the Hausa and Arabic wording.",
+  "- Phase 1 Businesses photos: `media.businessesBg1`, `media.businessesBg2` and `media.corporateTransport` use factual fallback alt text written without inspecting the supplied photo contents. The owner must confirm each description and the native reviewers must check the Hausa and Arabic wording.",
+  "- Stage 3B dispatch journey: `pages.sendGoods.process.steps.*.checkpoint` and `pages.sendGoods.process.summary.*` are planned checkpoint labels. Native reviewers must confirm that no wording implies live tracking, a live receipt or a confirmed payment rule.",
   "- Stage 3A Arabic layout: route timelines, comparison bars and status lists must mirror in RTL. Logical properties and the `rtl-flip` helper are used, but a native reviewer must check the rendered result.",
   "",
   `## Every key (${rows.length} keys)`,

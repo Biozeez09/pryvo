@@ -3,6 +3,8 @@ import { getTranslations } from "next-intl/server";
 
 import { LanguageSwitcher } from "@/components/layout/language-switcher";
 import { ThemeToggle } from "@/components/layout/theme-toggle";
+import { Button } from "@/components/ui/button";
+import { LiveDot, RouteLine, RouteNode } from "@/components/ui/route";
 import { media } from "@/config/media";
 import { footerGroups, homeSectionLinks } from "@/config/nav";
 import { hasValue, siteConfig } from "@/config/site";
@@ -30,9 +32,35 @@ export async function Footer() {
 
   return (
     <footer className="site-footer bg-footer text-footer-text">
-      <div className="container-page py-14 md:py-20">
-        <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_1fr]">
-          <div className="max-w-sm">
+      <div className="container-page py-12 md:py-16">
+        <nav
+          aria-labelledby="footer-on-this-page"
+          className="[--pryvo-route-line:rgba(16,185,129,0.65)] [--pryvo-route-node:#10B981] [--pryvo-route-node-ring:#0B1F3A] border-footer-border border-b pb-6"
+        >
+          <div className="flex flex-row flex-wrap items-center gap-x-6 gap-y-2">
+            <h2 id="footer-on-this-page" className="footer-heading type-body shrink-0 font-medium">
+              {t("onThisPage")}
+            </h2>
+            <RouteNode />
+            <RouteLine className="hidden w-12 shrink-0 sm:block" />
+            <ul className="flex flex-row flex-wrap items-center gap-x-6 gap-y-2">
+              {homeSectionLinks.map((section) => (
+                <li key={section.key}>
+                  <Link
+                    href={`/#${section.id}`}
+                    prefetch={false}
+                    className="footer-link type-body inline-flex min-h-11 items-center text-sm"
+                  >
+                    {tSections(section.key)}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </nav>
+
+        <div className="grid gap-8 border-footer-border border-t pt-10 md:grid-cols-4 lg:grid-cols-[4fr_2.7fr_2.7fr_2.6fr] lg:gap-10">
+          <div className="min-w-0">
             <Link
               href="/"
               prefetch={false}
@@ -44,38 +72,18 @@ export async function Footer() {
                 alt="Pryvo Logistics"
                 width={media.logos.footerWhite.width}
                 height={media.logos.footerWhite.height}
-                className="h-auto w-[104px] md:w-[116px]"
+                className="h-auto w-[96px] md:w-[104px]"
                 unoptimized
               />
             </Link>
-            <p className="type-body text-footer-muted mt-6">{t("tagline")}</p>
-            <p className="type-body text-footer-muted mt-3">{t("status")}</p>
-            <Link
-              href="/waitlist"
-              prefetch={false}
-              className="footer-link type-button mt-3 inline-flex min-h-11 items-center"
-            >
+            <p className="type-body text-footer-muted mt-4 text-sm">{t("tagline")}</p>
+            <div className="mt-4 flex items-center gap-2">
+              <LiveDot className="size-2.5 shrink-0" />
+              <p className="type-body text-footer-muted text-xs">{t("status")}</p>
+            </div>
+            <Button href="/waitlist" variant="accent" className="mt-4">
               {tCommon("joinWaitlist")}
-            </Link>
-
-            <nav aria-labelledby="footer-on-this-page" className="mt-6">
-              <h2 id="footer-on-this-page" className="footer-heading type-h3">
-                {t("onThisPage")}
-              </h2>
-              <ul className="mt-2 grid grid-cols-2 gap-x-4">
-                {homeSectionLinks.map((section) => (
-                  <li key={section.key}>
-                    <Link
-                      href={`/#${section.id}`}
-                      prefetch={false}
-                      className="footer-link inline-flex min-h-11 items-center text-sm"
-                    >
-                      {tSections(section.key)}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </nav>
+            </Button>
 
             {contactItems.length > 0 ? (
               <div className="mt-6">
@@ -121,7 +129,11 @@ export async function Footer() {
           </div>
 
           {footerGroups.map((group) => (
-            <nav key={group.titleKey} aria-labelledby={`footer-${group.titleKey}`}>
+            <nav
+              key={group.titleKey}
+              aria-labelledby={`footer-${group.titleKey}`}
+              className="min-w-0"
+            >
               <h2 id={`footer-${group.titleKey}`} className="footer-heading type-h3">
                 {tNav(group.titleKey)}
               </h2>
@@ -131,7 +143,7 @@ export async function Footer() {
                     <Link
                       href={link.href}
                       prefetch={false}
-                      className="footer-link inline-flex min-h-11 items-center text-sm"
+                      className="footer-link type-body inline-flex min-h-11 items-center text-sm"
                     >
                       {tNav(link.key)}
                     </Link>
@@ -142,17 +154,13 @@ export async function Footer() {
           ))}
         </div>
 
-        <div className="border-footer-border mt-12 flex flex-col gap-5 border-t pt-6 md:flex-row md:items-center md:justify-between">
-          <p className="text-footer-muted text-sm">
+        <div className="border-footer-border mt-12 flex flex-col gap-4 border-t pt-6 md:flex-row md:items-center md:justify-between">
+          <p className="text-footer-muted text-sm md:whitespace-nowrap">
             <span dir="ltr">© {year} Pryvo Logistics</span> <span>{t("rights")}</span>{" "}
             <span className="ms-1">{t("builtFor")}</span>
           </p>
-          <div className="flex flex-wrap items-center gap-2">
-            <LanguageSwitcher
-              tone="onDark"
-              menuPlacement="top"
-              className="header-control"
-            />
+          <div className="flex flex-wrap items-center gap-2 md:justify-end">
+            <LanguageSwitcher tone="onDark" menuPlacement="top" className="header-control" />
             <ThemeToggle tone="onDark" className="header-control" />
           </div>
         </div>

@@ -2,7 +2,7 @@
 
 This file is generated from `docs/CLAIMS_REGISTER.md` by `npm run docs:owner-decisions`. It lists every public claim marked Needs owner decision, grouped by topic. Fill the decision and date columns before launch.
 
-Generated from 72 unconfirmed claims.
+Generated from 69 unconfirmed claims.
 
 ## Launch city and corridor
 
@@ -37,8 +37,6 @@ Generated from 72 unconfirmed claims.
 | --- | --- | --- | --- | --- |
 | `home.faq.items.verification.answer` | We plan to check identity, documents and vehicle details before approval. The final steps still need owner confirmation. | Verification evidence and steps need owner approval. |  |  |
 | `home.faq.items.verification.question` | How are operators verified? | Verification evidence and steps need owner approval. |  |  |
-| `home.operators.steps.verify.body` | We will confirm identity, documents and vehicle details before approval. | Verification evidence and steps need owner approval. |  |  |
-| `home.operators.steps.verify.title` | Complete checks | Verification evidence and steps need owner approval. |  |  |
 | `home.process.steps.verify.body` | We check identity, documents and vehicles before an operator joins. | Verification evidence and steps need owner approval. |  |  |
 | `home.process.steps.verify.title` | Verify | Verification evidence and steps need owner approval. |  |  |
 | `pages.operators.join.statuses.note` | A driver with an expired or unverified licence cannot go online. | Owner must confirm before launch. |  |  |
@@ -89,7 +87,6 @@ Generated from 72 unconfirmed claims.
 | `home.about.clearPrices.title` | Clear prices to compare | Owner must confirm before launch. |  |  |
 | `home.faq.items.join.answer` | Use the operator pre-registration page to register interest. Commission, payout timing and founding partner benefits still need owner confirmation. | Commission, payout timing and founding partner benefits need owner approval. |  |  |
 | `home.faq.items.join.question` | How do I join as an operator? | Commission, payout timing and founding partner benefits need owner approval. |  |  |
-| `home.operators.planned` | Commission, payout timing and founding partner benefits still need owner confirmation. | Commission, payout timing and founding partner benefits need owner approval. |  |  |
 | `home.process.pillars.trustworthy.one` | Verification happens before approval. | Owner must confirm before launch. |  |  |
 | `home.process.pillars.trustworthy.three` | Problems can be reported in the app. | Owner must confirm before launch. |  |  |
 | `home.process.pillars.trustworthy.title` | Trustworthy | Owner must confirm before launch. |  |  |

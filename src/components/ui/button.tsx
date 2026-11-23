@@ -71,7 +71,7 @@ export function Button(props: ButtonProps) {
   } = props;
 
   const classes = cn(
-    "btn type-button inline-flex items-center justify-center gap-2 rounded-control transition-colors",
+    "btn type-button inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-control transition-colors",
     variantClasses[variant],
     sizeClasses[size],
     fullWidth && "w-full",

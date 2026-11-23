@@ -80,11 +80,49 @@ for (const locale of locales) {
   }
 }
 
+for (const locale of locales) {
+  for (const viewport of viewports) {
+    test(`CTA labels stay on one line and pages do not overflow: ${locale}, ${viewport.name}`, async ({
+      page,
+    }) => {
+      await preparePage(page, locale, "light", viewport.width, viewport.height);
+
+      const result = await page.evaluate(() => {
+        const selectors = [".btn", ".footer-link", ".nav-link", '[role="tab"]'];
+        const unwrapped = Array.from(document.querySelectorAll(selectors.join(",")))
+          .filter((element) => {
+            const style = window.getComputedStyle(element);
+            return style.display !== "none" && style.whiteSpace !== "nowrap";
+          })
+          .map(
+            (element) =>
+              `${element.tagName.toLowerCase()}[${element.getAttribute("class") ?? ""}]`,
+          );
+
+        return {
+          unwrapped,
+          overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+        };
+      });
+
+      expect(result.unwrapped, `Single line labels for ${locale} ${viewport.name}`).toEqual([]);
+      expect(result.overflow, `No horizontal overflow for ${locale} ${viewport.name}`).toBeLessThanOrEqual(1);
+
+      await expect(page.locator("#seats img"), `Seat photo for ${locale}`).toHaveCount(1);
+      await expect(page.locator("#app img"), `Journey photo for ${locale}`).toHaveCount(1);
+
+      const appCtaJustify = await page
+        .locator("#app .btn")
+        .first()
+        .evaluate((element) => getComputedStyle(element.parentElement!).justifyContent);
+      expect(appCtaJustify, `App CTA alignment for ${locale}`).toMatch(/^(flex-start|flow-start)$/);
+    });
+  }
+}
+
 const stage2bSections = [
   "seats",
-  "operators",
   "business",
-  "languages",
   "app",
   "faq",
   "cta",

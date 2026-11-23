@@ -63,17 +63,35 @@
     "homeAbout": "Placeholder for the about section image",
     "advertPoster": "Placeholder for the advert film poster",
     "advertVideo": "Pryvo advert film",
-    "homeEmptySeats": "Placeholder for the empty seats image",
+    "homeEmptySeats": "Rows of empty passenger seats inside a vehicle.",
     "homeOperators": "Placeholder for the operators image",
     "homeBusinesses": "Placeholder for the businesses image",
     "homeSafety": "Placeholder for the safety image",
-    "travelHero": "A dark navy panel with a curved route line, used where a travel photograph will go.",
     "goodsHero": "A dark navy panel with a curved route line, used where a parcel photograph will go.",
     "operatorsHero": "A dark navy panel with a curved route line, used where an operator photograph will go.",
     "businessesHero": "A dark navy panel with a curved route line, used where a business photograph will go.",
     "safetyHero": "Placeholder for the safety page image",
     "aboutHero": "Placeholder for the about page image",
-    "ogDefault": "Pryvo Logistics share card"
+    "ogDefault": "Pryvo Logistics share card",
+    "homeAppOperator": "Placeholder for the operator app photography slot",
+    "homeWholeJourney": "A phone held in a hand during a journey.",
+    "travelPageBg1": "Intercity passenger bus driving along a Nigerian highway.",
+    "travelPageBg2": "Passengers boarding a commercial shuttle van at a busy terminal.",
+    "travelPageBg3": "City commuters walking near transit vehicles in Lagos.",
+    "travelConfidence": "Smiling driver standing beside a clean commercial passenger vehicle.",
+    "cheaperSeats": "Passengers seated comfortably inside a shared interstate bus.",
+    "sendGoodsBg1": "Commercial parcels and cargo being prepared for road transport in Nigeria.",
+    "sendGoodsBg2": "Goods being loaded for delivery along a Nigerian road corridor.",
+    "sendGoodsBg3": "Parcel delivery work at a Nigerian transport stop.",
+    "movingAlong": "Goods moving along an existing road route in Nigeria.",
+    "sendGoodsFlow": "Route frame for the planned dispatch checkpoint preview.",
+    "howADeliveryWorks": "Parcels prepared for delivery along a road route in Nigeria.",
+    "operatorBg1": "Transport operators and vehicles at a Nigerian road location.",
+    "operatorBg2": "A transport vehicle used by operators in Nigeria.",
+    "operatorBg3": "Transport operators with vehicles on a Nigerian route.",
+    "businessesBg1": "A corporate staff shuttle on a road in Nigeria.",
+    "businessesBg2": "Business transport vehicles on a Nigerian route.",
+    "corporateTransport": "Corporate transport and business supply operations in Nigeria."
   },
   "home": {
     "about": {
@@ -208,64 +226,7 @@
         "three": "Keep trip and payment details in one place."
       },
       "primaryCta": "Become a founding partner",
-      "secondaryCta": "Join the waitlist",
-      "seatLegendAvailable": "Open seat",
-      "seatLegendTaken": "Reserved seat",
-      "routeStart": "Start",
-      "routeEnd": "Destination",
-      "previewLabel": "Decorative seat map preview"
-    },
-    "operators": {
-      "title": "Built around the work operators already do.",
-      "lead": "Pryvo is planned as a marketplace for verified operators, not another transport company.",
-      "benefits": {
-        "earn": {
-          "title": "More from every trip",
-          "body": "Fill seats and spare cargo space that you already have."
-        },
-        "control": {
-          "title": "Choose what you accept",
-          "body": "See the booking details before you confirm."
-        },
-        "onePlace": {
-          "title": "One place to manage trips",
-          "body": "Keep bookings, trip status and payment records together."
-        }
-      },
-      "stepsLabel": "From interest to a first booking",
-      "steps": {
-        "register": {
-          "title": "Register interest",
-          "body": "Tell us about your vehicle and the routes you run."
-        },
-        "verify": {
-          "title": "Complete checks",
-          "body": "We will confirm identity, documents and vehicle details before approval."
-        },
-        "start": {
-          "title": "Start taking bookings",
-          "body": "Accept work that fits your route when the platform opens."
-        }
-      },
-      "dashboardLabel": "Decorative operator dashboard preview",
-      "dashboard": {
-        "earnings": "Earnings",
-        "bookings": "Bookings",
-        "reviews": "Ratings"
-      },
-      "typesTitle": "Operator types we plan to support",
-      "types": {
-        "busOperators": "Bus operators",
-        "shuttleVans": "Shuttle and van companies",
-        "keke": "Keke riders and associations",
-        "taxi": "Taxi drivers and unions",
-        "dispatch": "Dispatch riders",
-        "truckOwners": "Truck owners",
-        "smallLogistics": "Small logistics businesses"
-      },
-      "planned": "Commission, payout timing and founding partner benefits still need owner confirmation.",
-      "primaryCta": "Pre-register as an operator",
-      "secondaryCta": "See how safety works"
+      "secondaryCta": "Join the waitlist"
     },
     "business": {
       "title": "Moving your business should not be a side job.",
@@ -281,34 +242,6 @@
       "primaryCta": "Talk to us",
       "secondaryCta": "See how it works"
     },
-    "languages": {
-      "title": "Built for the languages people actually use.",
-      "lead": "Pryvo is being designed in English, Hausa and Arabic from the start, not added later.",
-      "samplesTitle": "Example home page headlines",
-      "samples": {
-        "en": "Move anything, anywhere in Nigeria.",
-        "ha": "Aika ko ɗaukar komai, a ko'ina a Najeriya.",
-        "ar": "انقل أي شيء إلى أي مكان في نيجيريا."
-      },
-      "open": "Open this language",
-      "directionLtr": "Left to right",
-      "directionRtl": "Right to left",
-      "commitments": {
-        "plain": {
-          "title": "Plain language first",
-          "body": "Short sentences and clear actions, even on a small screen."
-        },
-        "direction": {
-          "title": "Right to left is a first class layout",
-          "body": "Arabic pages mirror the layout, not just the words."
-        },
-        "access": {
-          "title": "Keyboard and screen reader support",
-          "body": "Every control works without a mouse."
-        }
-      },
-      "reviewNote": "Hausa and Arabic copy is in draft until native speakers review it."
-    },
     "app": {
       "title": "The whole journey, in your hand.",
       "lead": "A customer app and an operator app are planned. Both are being designed for low end phones and slow networks.",
@@ -320,7 +253,37 @@
       "operatorPreview": "Decorative operator app phone outline",
       "status": "The app is not available yet. No download links until it is ready.",
       "primaryCta": "Join the waitlist",
-      "accentCta": "Pre-register as an operator"
+      "accentCta": "Pre-register as an operator",
+      "viewToggleLabel": "Choose a preview",
+      "sampleLabel": "Sample preview",
+      "sampleCorridor": "Lagos to Ibadan",
+      "verifiedOperator": "Verified Operator",
+      "tripStepsLabel": "Trip check-in",
+      "customerQuickLabel": "Choose what you are moving",
+      "quickPeople": "People",
+      "quickGoods": "Goods",
+      "quickServices": "Services",
+      "routeHint": "Route details stay on screen",
+      "operatorVerifiedPartner": "Verified Partner",
+      "capacitySeats": "Empty seats",
+      "capacityCargo": "Spare cargo",
+      "capacityNote": "Capacity preview, no live availability",
+      "stepsTitle": "How the app is being designed",
+      "mediaSlotNote": "Photo slot. Licensed photography to be added.",
+      "steps": {
+        "offline": {
+          "title": "Trip details stay with you",
+          "body": "Read saved trip details when the network drops."
+        },
+        "share": {
+          "title": "Share the journey",
+          "body": "Send your route to someone you trust."
+        },
+        "lowData": {
+          "title": "Built for low data",
+          "body": "Clear screens and small downloads for slow networks."
+        }
+      }
     },
     "faq": {
       "title": "Questions people ask before launch.",
@@ -374,6 +337,20 @@
           "question": "Is there a fee for operators?",
           "answer": "The joining fee and commission model are not confirmed. The owner must decide them before launch. Pre-register and we will share the final terms."
         }
+      },
+      "categoryLabel": "Filter questions",
+      "categories": {
+        "all": "All",
+        "general": "General and launch",
+        "travellers": "Travellers and goods",
+        "operators": "Operators and businesses"
+      },
+      "trust": {
+        "title": "Clear answers before you commit",
+        "body": "Pryvo is preparing to launch. These answers explain what is planned, what is not live and what still needs a decision.",
+        "safety": "Read safety and trust",
+        "contact": "Contact the team",
+        "routeNote": "No booking, payment or tracking is live yet."
       }
     },
     "cta": {
@@ -427,7 +404,6 @@
       "seats": "Empty seats",
       "operators": "For operators",
       "business": "For businesses",
-      "languages": "Languages",
       "app": "The app",
       "faq": "Questions",
       "cta": "Get started"
@@ -536,15 +512,18 @@
         "steps": {
           "request": {
             "title": "Request",
-            "body": "Describe what you want to send and where it needs to go."
+            "body": "Describe what you want to send and where it needs to go.",
+            "checkpoint": "Request details and route are recorded."
           },
           "match": {
             "title": "Match",
-            "body": "See operators with space along the route."
+            "body": "See operators with space along the route.",
+            "checkpoint": "Operators with space on the route are shown."
           },
           "pickup": {
             "title": "Pickup",
-            "body": "Hand over the item at the agreed place."
+            "body": "Hand over the item at the agreed place.",
+            "checkpoint": "Pickup point and handover details are confirmed."
           },
           "track": {
             "title": "Track",
@@ -552,8 +531,23 @@
           },
           "delivered": {
             "title": "Delivered and paid",
-            "body": "Confirm delivery and settle payment. Timing rules are not final."
+            "body": "Confirm delivery and settle payment. Timing rules are not final.",
+            "checkpoint": "Delivery confirmation closes the job record. Payment rules need owner approval."
           }
+        },
+        "summary": {
+          "title": "Dispatch checkpoint summary",
+          "lead": "Planned checkpoints show the record a parcel will have from pickup to receipt.",
+          "status": "Planned",
+          "states": {
+            "pickupConfirmed": "Pickup confirmed",
+            "inTransit": "In transit on corridor",
+            "handoffVerified": "Recipient handoff verified",
+            "receiptLogged": "Digital receipt logged"
+          },
+          "receiptBody": "A delivery record is planned after handoff. No receipt is issued before launch.",
+          "note": "No parcel, tracking code or price is shown. Every checkpoint is planned until the service launches.",
+          "mediaNote": "Licensed dispatch photography slot. The brand frame is shown until an owner approved image is supplied."
         }
       },
       "routes": {

@@ -1,4 +1,4 @@
-import { Box, Layers, Package, Store, Truck } from "lucide-react";
+import { Box, Check, Layers, Package, Store, Truck } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 
 import {
@@ -6,11 +6,11 @@ import {
   ChecklistSection,
   CtaBand,
   PlannedBadge,
-  RouteTimeline,
-  SplitSection,
   type BentoItem,
 } from "@/components/pages/core-layouts";
 import { PageShell } from "@/components/pages/page-shell";
+import { SendGoodsDeliveryFlow } from "@/components/pages/send-goods-delivery-flow";
+import { MediaImage } from "@/components/media/media-image";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Container } from "@/components/ui/container";
@@ -26,8 +26,6 @@ const sendTypes = [
   { key: "bulk", icon: Truck },
 ] as const;
 
-const deliverySteps = ["request", "match", "pickup", "track", "delivered"] as const;
-
 const sellerItems = ["orders", "stock", "records"] as const;
 
 export async function SendGoodsPage() {
@@ -40,10 +38,38 @@ export async function SendGoodsPage() {
     icon,
   }));
 
+  const heroBackdrop = (
+    <>
+      <MediaImage
+        item={media.pages.sendGoods}
+        alt={tMedia("sendGoodsBg1")}
+        className="send-goods-hero-slide send-goods-hero-slide-one"
+        sizes="100vw"
+        preload
+        fetchPriority="high"
+      />
+      <MediaImage
+        item={media.pages.sendGoodsBg2}
+        alt={tMedia("sendGoodsBg2")}
+        className="send-goods-hero-slide send-goods-hero-slide-two"
+        sizes="100vw"
+      />
+      <MediaImage
+        item={media.pages.sendGoodsBg3}
+        alt={tMedia("sendGoodsBg3")}
+        className="send-goods-hero-slide send-goods-hero-slide-three"
+        sizes="100vw"
+      />
+    </>
+  );
+
   return (
     <PageShell
       title={t("title")}
       intro={t("lead")}
+      heroBackdrop={heroBackdrop}
+      heroBackdropClass="send-goods-hero"
+      heroOverlayClass="send-goods-hero-overlay"
       heroActions={[
         { label: t("hero.primaryCta"), href: "/waitlist", variant: "accent" },
         { label: t("hero.secondaryCta"), href: "#bulk", variant: "inverseOutline" },
@@ -58,27 +84,42 @@ export async function SendGoodsPage() {
         variant="alt"
       />
 
-      <RouteTimeline
-        id="delivery-steps"
-        title={t("process.title")}
-        lead={t("process.lead")}
-        steps={deliverySteps.map((key) => ({
-          title: t(`process.steps.${key}.title`),
-          body: t(`process.steps.${key}.body`),
-        }))}
-      />
+      <SendGoodsDeliveryFlow />
 
-      <SplitSection
-        id="spare-space"
-        title={t("routes.title")}
-        lead={t("routes.lead")}
-        media={media.pages.sendGoods}
-        alt={tMedia("goodsHero")}
-        points={[{ label: t("routes.lead"), body: t("routes.body") }]}
-        link={{ label: t("routes.link"), href: "/operators" }}
-        reverse
-        variant="surface"
-      />
+      <Section id="spare-space" variant="surface" aria-labelledby="spare-space-title">
+        <Container>
+          <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
+            <Reveal>
+              <div className="border-border bg-brand overflow-hidden rounded-[16px] border">
+                <MediaImage
+                  item={media.pages.sendGoodsMoving}
+                  alt={tMedia("movingAlong")}
+                  className="h-auto w-full object-contain"
+                  sizes="(max-width: 1024px) 100vw, 45vw"
+                />
+              </div>
+            </Reveal>
+            <Reveal delayMs={80}>
+              <SectionHeading
+                id="spare-space-title"
+                title={t("routes.title")}
+                lead={t("routes.lead")}
+              />
+              <ul className="mt-7 space-y-5">
+                <li className="flex gap-3">
+                  <span className="bg-raised text-link mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-full">
+                    <Check className="size-4" aria-hidden="true" />
+                  </span>
+                  <p className="type-body text-muted text-sm">{t("routes.body")}</p>
+                </li>
+              </ul>
+              <Button href="/operators" variant="text" className="mt-6">
+                {t("routes.link")}
+              </Button>
+            </Reveal>
+          </div>
+        </Container>
+      </Section>
 
       <ChecklistSection
         id="online-sellers"
@@ -99,7 +140,7 @@ export async function SendGoodsPage() {
                 <p className="type-body text-text">{t("bulk.body")}</p>
                 <PlannedBadge label={t("bulk.badge")} />
               </div>
-              <div className="bg-raised text-link lg:col-span-4 flex size-20 items-center justify-center rounded-2xl lg:justify-self-end">
+              <div className="bg-raised text-link flex size-20 items-center justify-center rounded-2xl lg:col-span-4 lg:justify-self-end">
                 <Store className="size-10" aria-hidden="true" />
               </div>
             </Card>

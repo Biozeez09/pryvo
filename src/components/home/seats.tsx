@@ -1,61 +1,17 @@
 import { ArrowRight, Check } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 
+import { MediaImage } from "@/components/media/media-image";
 import { Button } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
 import { Reveal } from "@/components/ui/reveal";
-import { RouteLine, RouteNode } from "@/components/ui/route";
 import { Section } from "@/components/ui/section";
 import { SectionHeading } from "@/components/ui/section-heading";
-import { cn } from "@/lib/cn";
-
-const seatStates = [
-  true,
-  false,
-  false,
-  true,
-  false,
-  false,
-  false,
-  true,
-  true,
-  false,
-  false,
-  false,
-  false,
-  true,
-  false,
-  false,
-  true,
-  false,
-  false,
-  false,
-  false,
-  true,
-  true,
-  false,
-];
-
-function SeatMap() {
-  return (
-    <div className="grid grid-cols-6 gap-2" aria-hidden="true">
-      {seatStates.map((taken, index) => (
-        <span
-          key={index}
-          className={cn(
-            "aspect-square rounded-[7px] border",
-            taken
-              ? "bg-text/10 border-text/15"
-              : "bg-accent/15 border-accent/45 shadow-[inset_0_1px_0_rgb(255_255_255/0.35)]",
-          )}
-        />
-      ))}
-    </div>
-  );
-}
+import { media } from "@/config/media";
 
 export async function HomeSeats() {
   const t = await getTranslations("home.seats");
+  const tMedia = await getTranslations("media");
 
   const travellerPoints = [t("travellers.one"), t("travellers.two"), t("travellers.three")];
   const operatorPoints = [t("operators.one"), t("operators.two"), t("operators.three")];
@@ -78,31 +34,13 @@ export async function HomeSeats() {
           </Reveal>
 
           <Reveal className="lg:col-span-7" delayMs={80}>
-            <div className="tile-card p-5 md:p-7">
-              <div role="img" aria-label={t("previewLabel")}>
-                <SeatMap />
-                <div aria-hidden="true" className="mt-6 flex items-center gap-3">
-                  <span className="type-body text-muted shrink-0 text-xs font-medium tracking-wide uppercase">
-                    {t("routeStart")}
-                  </span>
-                  <RouteNode />
-                  <RouteLine className="min-w-6 flex-1" />
-                  <RouteNode live />
-                  <span className="type-body text-muted shrink-0 text-xs font-medium tracking-wide uppercase">
-                    {t("routeEnd")}
-                  </span>
-                </div>
-              </div>
-              <div className="border-border mt-6 flex flex-wrap gap-x-5 gap-y-2 border-t pt-4">
-                <span className="type-body text-muted inline-flex items-center gap-2 text-sm">
-                  <span aria-hidden="true" className="bg-accent/20 border-accent size-3 rounded-sm border" />
-                  {t("seatLegendAvailable")}
-                </span>
-                <span className="type-body text-muted inline-flex items-center gap-2 text-sm">
-                  <span aria-hidden="true" className="bg-text/10 border-text/20 size-3 rounded-sm border" />
-                  {t("seatLegendTaken")}
-                </span>
-              </div>
+            <div className="overflow-hidden rounded-[16px] border border-border bg-brand">
+              <MediaImage
+                item={media.home.emptySeats}
+                alt={tMedia("homeEmptySeats")}
+                className="aspect-[3/2] w-full object-cover"
+                sizes="(max-width: 1024px) 100vw, 55vw"
+              />
             </div>
           </Reveal>
         </div>

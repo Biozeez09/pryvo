@@ -4,35 +4,53 @@ This file records the licence position for every image, video and derived file s
 
 ## Status summary
 
-| Asset                                                    | Type               | Source                                              | Licence                       | Model release          | Status                  |
-| -------------------------------------------------------- | ------------------ | --------------------------------------------------- | ----------------------------- | ---------------------- | ----------------------- |
-| `public/images/pryvo-logo-header.png`                    | Supplied logo      | Pryvo brand owner                                   | Pryvo owned, supplied artwork | Not applicable         | Cleared for use         |
-| `public/images/pryvo-logo-footer.png`                    | Supplied logo      | Pryvo brand owner                                   | Pryvo owned, supplied artwork | Not applicable         | Cleared for use         |
-| `public/images/pryvo-logistics-favicon.png`              | Supplied icon      | Pryvo brand owner                                   | Pryvo owned, supplied artwork | Not applicable         | Cleared for use         |
-| `public/images/brand/header-logo.webp`                   | Derived logo       | Resized from `pryvo-logo-header.png` by this repo   | Pryvo owned, supplied artwork | Not applicable         | Cleared for use         |
-| `public/images/brand/footer-logo.webp`                   | Derived logo       | Resized from `pryvo-logo-footer.png` by this repo   | Pryvo owned, supplied artwork | Not applicable         | Cleared for use         |
-| `public/images/brand/favicon.ico`                        | Derived icon       | Multi size ICO from `pryvo-logistics-favicon.png`   | Pryvo owned, supplied artwork | Not applicable         | Cleared for use         |
-| `public/images/brand/apple-touch-icon.png`               | Derived icon       | 180x180 PNG from `pryvo-logistics-favicon.png`      | Pryvo owned, supplied artwork | Not applicable         | Cleared for use         |
-| `public/images/brand/icon-192.png`                       | Derived icon       | 192x192 PNG from `pryvo-logistics-favicon.png`      | Pryvo owned, supplied artwork | Not applicable         | Cleared for use         |
-| `public/images/brand/icon-512.png`                       | Derived icon       | 512x512 PNG from `pryvo-logistics-favicon.png`      | Pryvo owned, supplied artwork | Not applicable         | Cleared for use         |
-| `media-source/hero/hero-source.mp4`                      | Source footage     | Not recorded yet                                    | Pending, not confirmed        | Pending, not confirmed | Blocked until confirmed |
-| `public/videos/hero-desktop.mp4`                         | Derived video      | Optimised from `hero-source.mp4` by this repo       | Inherits the source licence   | Inherits the source    | Blocked until confirmed |
-| `public/videos/hero-desktop.webm`                        | Derived video      | Optimised from `hero-source.mp4` by this repo       | Inherits the source licence   | Inherits the source    | Blocked until confirmed |
-| `public/videos/hero-portrait.mp4`                        | Derived video      | Centre portrait crop of `hero-source.mp4`           | Inherits the source licence   | Inherits the source    | Blocked until confirmed |
-| `public/videos/hero-portrait.webm`                       | Derived video      | Centre portrait crop of `hero-source.mp4`           | Inherits the source licence   | Inherits the source    | Blocked until confirmed |
-| `public/images/hero-poster.webp`                         | Derived poster     | Frame from `hero-source.mp4`, 2 seconds in          | Inherits the source licence   | Inherits the source    | Blocked until confirmed |
-| `public/images/hero-poster-portrait.webp`                | Derived poster     | Portrait crop frame from `hero-source.mp4`          | Inherits the source licence   | Inherits the source    | Blocked until confirmed |
-| `media-source/advert/motion-source.mp4`                  | Source footage     | Not recorded yet                                    | Pending, not confirmed        | Pending, not confirmed | Blocked until confirmed |
-| `public/videos/advert-1080.mp4`                          | Derived video      | Optimised from `motion-source.mp4` by this repo     | Inherits the source licence   | Inherits the source    | Blocked until confirmed |
-| `public/videos/advert-1080.webm`                         | Derived video      | Optimised from `motion-source.mp4` by this repo     | Inherits the source licence   | Inherits the source    | Blocked until confirmed |
-| `public/videos/advert-720.mp4`                           | Derived video      | Optimised from `motion-source.mp4` by this repo     | Inherits the source licence   | Inherits the source    | Blocked until confirmed |
-| `public/videos/advert-720.webm`                          | Derived video      | Optimised from `motion-source.mp4` by this repo     | Inherits the source licence   | Inherits the source    | Blocked until confirmed |
-| `public/videos/advert-540.mp4`                           | Derived video      | Optimised from `motion-source.mp4` by this repo     | Inherits the source licence   | Inherits the source    | Blocked until confirmed |
-| `public/videos/advert-540.webm`                          | Derived video      | Optimised from `motion-source.mp4` by this repo     | Inherits the source licence   | Inherits the source    | Blocked until confirmed |
-| `public/images/advert-poster.webp`                       | Derived poster     | Frame from `motion-source.mp4`, 2 seconds in        | Inherits the source licence   | Inherits the source    | Blocked until confirmed |
-| Screenshots in `review/screenshots`                      | Generated captures | Playwright renders of this site                     | Internal project material     | Not applicable         | Internal review only    |
+| Asset                                       | Type               | Source                                            | Licence                       | Model release          | Status                  |
+| ------------------------------------------- | ------------------ | ------------------------------------------------- | ----------------------------- | ---------------------- | ----------------------- |
+| `public/images/pryvo-logo-header.png`       | Supplied logo      | Pryvo brand owner                                 | Pryvo owned, supplied artwork | Not applicable         | Cleared for use         |
+| `public/images/pryvo-logo-footer.png`       | Supplied logo      | Pryvo brand owner                                 | Pryvo owned, supplied artwork | Not applicable         | Cleared for use         |
+| `public/images/pryvo-logistics-favicon.png` | Supplied icon      | Pryvo brand owner                                 | Pryvo owned, supplied artwork | Not applicable         | Cleared for use         |
+| `public/images/brand/header-logo.webp`      | Derived logo       | Resized from `pryvo-logo-header.png` by this repo | Pryvo owned, supplied artwork | Not applicable         | Cleared for use         |
+| `public/images/brand/footer-logo.webp`      | Derived logo       | Resized from `pryvo-logo-footer.png` by this repo | Pryvo owned, supplied artwork | Not applicable         | Cleared for use         |
+| `public/images/brand/favicon.ico`           | Derived icon       | Multi size ICO from `pryvo-logistics-favicon.png` | Pryvo owned, supplied artwork | Not applicable         | Cleared for use         |
+| `public/images/brand/apple-touch-icon.png`  | Derived icon       | 180x180 PNG from `pryvo-logistics-favicon.png`    | Pryvo owned, supplied artwork | Not applicable         | Cleared for use         |
+| `public/images/brand/icon-192.png`          | Derived icon       | 192x192 PNG from `pryvo-logistics-favicon.png`    | Pryvo owned, supplied artwork | Not applicable         | Cleared for use         |
+| `public/images/brand/icon-512.png`          | Derived icon       | 512x512 PNG from `pryvo-logistics-favicon.png`    | Pryvo owned, supplied artwork | Not applicable         | Cleared for use         |
+| `public/images/every-empty-seat.jpg`        | Supplied photo     | Pryvo owner, exact file supplied for this phase   | Pending owner record          | Pending owner record   | Blocked until confirmed |
+| `public/images/the-whole-journey.jpg`       | Supplied photo     | Pryvo owner, exact file supplied for this phase   | Pending owner record          | Pending owner record   | Blocked until confirmed |
+| `public/images/travel-page-bg1.jpg`         | Supplied photo     | Pryvo owner, exact file supplied for this phase   | Pending owner record          | Pending owner record   | Blocked until confirmed |
+| `public/images/travel-page-bg2.jpg`         | Supplied photo     | Pryvo owner, exact file supplied for this phase   | Pending owner record          | Pending owner record   | Blocked until confirmed |
+| `public/images/travel-page-bg3.jpg`         | Supplied photo     | Pryvo owner, exact file supplied for this phase   | Pending owner record          | Pending owner record   | Blocked until confirmed |
+| `public/images/travel-confidence.jpg`       | Supplied photo     | Pryvo owner, exact file supplied for this phase   | Pending owner record          | Pending owner record   | Blocked until confirmed |
+| `public/images/cheaper-seats.jpg`           | Supplied photo     | Pryvo owner, exact file supplied for this phase   | Pending owner record          | Pending owner record   | Blocked until confirmed |
+| `public/images/send-goods-bg1.jpg`          | Supplied photo     | Pryvo owner, exact file supplied for this phase   | Pending owner record          | Pending owner record   | Blocked until confirmed |
+| `public/images/send-goods-bg2.jpg`          | Supplied photo     | Pryvo owner, exact file supplied for this phase   | Pending owner record          | Pending owner record   | Blocked until confirmed |
+| `public/images/send-goods-bg3.jpg`          | Supplied photo     | Pryvo owner, exact file supplied for this phase   | Pending owner record          | Pending owner record   | Blocked until confirmed |
+| `public/images/moving-along.jpg`            | Supplied photo     | Pryvo owner, exact file supplied for this phase   | Pending owner record          | Pending owner record   | Blocked until confirmed |
+| `public/images/how-a-delivery-works.jpg`    | Supplied photo     | Pryvo owner, exact file supplied for this phase   | Pending owner record          | Pending owner record   | Blocked until confirmed |
+| `public/images/operator-bg1.jpg`            | Supplied photo     | Pryvo owner, exact file supplied for this phase   | Pending owner record          | Pending owner record   | Blocked until confirmed |
+| `public/images/operator-bg2.jpg`            | Supplied photo     | Pryvo owner, exact file supplied for this phase   | Pending owner record          | Pending owner record   | Blocked until confirmed |
+| `public/images/operator-bg3.jpg`            | Supplied photo     | Pryvo owner, exact file supplied for this phase   | Pending owner record          | Pending owner record   | Blocked until confirmed |
+| `public/images/businesses-bg1.jpg`          | Supplied photo     | Pryvo owner, exact file supplied for this phase   | Pending owner record          | Pending owner record   | Blocked until confirmed |
+| `public/images/businesses-bg2.jpg`          | Supplied photo     | Pryvo owner, exact file supplied for this phase   | Pending owner record          | Pending owner record   | Blocked until confirmed |
+| `public/images/corporate-transport.jpg`     | Supplied photo     | Pryvo owner, exact file supplied for this phase   | Pending owner record          | Pending owner record   | Blocked until confirmed |
+| `media-source/hero/hero-source.mp4`         | Source footage     | Not recorded yet                                  | Pending, not confirmed        | Pending, not confirmed | Blocked until confirmed |
+| `public/videos/hero-desktop.mp4`            | Derived video      | Optimised from `hero-source.mp4` by this repo     | Inherits the source licence   | Inherits the source    | Blocked until confirmed |
+| `public/videos/hero-desktop.webm`           | Derived video      | Optimised from `hero-source.mp4` by this repo     | Inherits the source licence   | Inherits the source    | Blocked until confirmed |
+| `public/videos/hero-portrait.mp4`           | Derived video      | Centre portrait crop of `hero-source.mp4`         | Inherits the source licence   | Inherits the source    | Blocked until confirmed |
+| `public/videos/hero-portrait.webm`          | Derived video      | Centre portrait crop of `hero-source.mp4`         | Inherits the source licence   | Inherits the source    | Blocked until confirmed |
+| `public/images/hero-poster.webp`            | Derived poster     | Frame from `hero-source.mp4`, 2 seconds in        | Inherits the source licence   | Inherits the source    | Blocked until confirmed |
+| `public/images/hero-poster-portrait.webp`   | Derived poster     | Portrait crop frame from `hero-source.mp4`        | Inherits the source licence   | Inherits the source    | Blocked until confirmed |
+| `media-source/advert/motion-source.mp4`     | Source footage     | Not recorded yet                                  | Pending, not confirmed        | Pending, not confirmed | Blocked until confirmed |
+| `public/videos/advert-1080.mp4`             | Derived video      | Optimised from `motion-source.mp4` by this repo   | Inherits the source licence   | Inherits the source    | Blocked until confirmed |
+| `public/videos/advert-1080.webm`            | Derived video      | Optimised from `motion-source.mp4` by this repo   | Inherits the source licence   | Inherits the source    | Blocked until confirmed |
+| `public/videos/advert-720.mp4`              | Derived video      | Optimised from `motion-source.mp4` by this repo   | Inherits the source licence   | Inherits the source    | Blocked until confirmed |
+| `public/videos/advert-720.webm`             | Derived video      | Optimised from `motion-source.mp4` by this repo   | Inherits the source licence   | Inherits the source    | Blocked until confirmed |
+| `public/videos/advert-540.mp4`              | Derived video      | Optimised from `motion-source.mp4` by this repo   | Inherits the source licence   | Inherits the source    | Blocked until confirmed |
+| `public/videos/advert-540.webm`             | Derived video      | Optimised from `motion-source.mp4` by this repo   | Inherits the source licence   | Inherits the source    | Blocked until confirmed |
+| `public/images/advert-poster.webp`          | Derived poster     | Frame from `motion-source.mp4`, 2 seconds in      | Inherits the source licence   | Inherits the source    | Blocked until confirmed |
+| Screenshots in `review/screenshots`         | Generated captures | Playwright renders of this site                   | Internal project material     | Not applicable         | Internal review only    |
 
-All other photography slots in `src/config/media.ts` are marked `available: false`. No file is shipped for them, so no licence is needed yet.
+Photography slots not listed above remain `available: false`. No file is shipped for them, so no licence is needed yet. The eighteen supplied photos above are shipped and remain blocked for production until their owner records are complete.
 
 The brand originals stay in `public/images` unchanged so the supplied artwork is never lost. They are removed from `out` by `npm run postbuild` and denied by `public/.htaccess`, so only the optimised derivatives in `public/images/brand` are served.
 

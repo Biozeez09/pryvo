@@ -23,11 +23,13 @@ import {
   type BentoItem,
 } from "@/components/pages/core-layouts";
 import { PageShell } from "@/components/pages/page-shell";
+import { MediaImage } from "@/components/media/media-image";
 import { Accordion, type AccordionItem } from "@/components/ui/accordion";
 import { Container } from "@/components/ui/container";
 import { Reveal } from "@/components/ui/reveal";
 import { Section } from "@/components/ui/section";
 import { SectionHeading } from "@/components/ui/section-heading";
+import { media } from "@/config/media";
 
 const operatorTypes = [
   { key: "busOperators", icon: Bus },
@@ -73,6 +75,7 @@ const faqKeys = ["free", "paid", "documents", "duration", "list"] as const;
 export async function OperatorsPage() {
   const t = await getTranslations("pages.operators");
   const tCommon = await getTranslations("common");
+  const tMedia = await getTranslations("media");
 
   const whoItems: BentoItem[] = operatorTypes.map(({ key, icon }) => ({
     title: t(`who.types.${key}`),
@@ -98,10 +101,38 @@ export async function OperatorsPage() {
     answer: t(`faq.items.${key}.answer`),
   }));
 
+  const heroBackdrop = (
+    <>
+      <MediaImage
+        item={media.pages.operators}
+        alt={tMedia("operatorBg1")}
+        className="operators-hero-slide operators-hero-slide-one"
+        sizes="100vw"
+        preload
+        fetchPriority="high"
+      />
+      <MediaImage
+        item={media.pages.operatorsBg2}
+        alt={tMedia("operatorBg2")}
+        className="operators-hero-slide operators-hero-slide-two"
+        sizes="100vw"
+      />
+      <MediaImage
+        item={media.pages.operatorsBg3}
+        alt={tMedia("operatorBg3")}
+        className="operators-hero-slide operators-hero-slide-three"
+        sizes="100vw"
+      />
+    </>
+  );
+
   return (
     <PageShell
       title={t("title")}
       intro={t("lead")}
+      heroBackdrop={heroBackdrop}
+      heroBackdropClass="operators-hero"
+      heroOverlayClass="operators-hero-overlay"
       heroActions={[
         { label: t("hero.primaryCta"), href: "/operator-preregistration", variant: "accent" },
         { label: t("hero.secondaryCta"), href: "#verification", variant: "inverseOutline" },
@@ -200,7 +231,11 @@ export async function OperatorsPage() {
         <Container>
           <div className="grid gap-8 lg:grid-cols-12 lg:gap-16">
             <Reveal className="lg:col-span-4">
-              <SectionHeading id="operators-faq-title" title={t("faq.title")} lead={t("faq.lead")} />
+              <SectionHeading
+                id="operators-faq-title"
+                title={t("faq.title")}
+                lead={t("faq.lead")}
+              />
             </Reveal>
             <Reveal className="lg:col-span-8" delayMs={80}>
               <Accordion items={faqItems} />

@@ -1,4 +1,16 @@
-import { Briefcase, Building2, CalendarCheck, ClipboardList, FileText, Fuel, Landmark, Package, ShoppingBag, Truck } from "lucide-react";
+import {
+  Briefcase,
+  Building2,
+  CalendarCheck,
+  Check,
+  ClipboardList,
+  FileText,
+  Fuel,
+  Landmark,
+  Package,
+  ShoppingBag,
+  Truck,
+} from "lucide-react";
 import { getTranslations } from "next-intl/server";
 
 import {
@@ -6,10 +18,10 @@ import {
   ChecklistSection,
   CtaBand,
   PlannedBadge,
-  SplitSection,
   type BentoItem,
 } from "@/components/pages/core-layouts";
 import { PageShell } from "@/components/pages/page-shell";
+import { MediaImage } from "@/components/media/media-image";
 import { Card } from "@/components/ui/card";
 import { Container } from "@/components/ui/container";
 import { IconTile } from "@/components/ui/icon-tile";
@@ -47,10 +59,32 @@ export async function BusinessesPage() {
     icon,
   }));
 
+  const heroBackdrop = (
+    <>
+      <MediaImage
+        item={media.pages.businesses}
+        alt={tMedia("businessesBg1")}
+        className="businesses-hero-slide businesses-hero-slide-one"
+        sizes="100vw"
+        preload
+        fetchPriority="high"
+      />
+      <MediaImage
+        item={media.pages.businessesBg2}
+        alt={tMedia("businessesBg2")}
+        className="businesses-hero-slide businesses-hero-slide-two"
+        sizes="100vw"
+      />
+    </>
+  );
+
   return (
     <PageShell
       title={t("title")}
       intro={t("lead")}
+      heroBackdrop={heroBackdrop}
+      heroBackdropClass="businesses-hero"
+      heroOverlayClass="businesses-hero-overlay"
       heroActions={[
         { label: t("hero.primaryCta"), href: "/contact", variant: "accent" },
         { label: t("hero.secondaryCta"), href: "#how-it-works", variant: "inverseOutline" },
@@ -78,19 +112,46 @@ export async function BusinessesPage() {
       </Section>
 
       <div id="how-it-works">
-        <SplitSection
-          id="corporate-transport"
-          title={t("transport.title")}
-          lead={t("transport.lead")}
-          media={media.pages.businesses}
-          alt={tMedia("businessesHero")}
-          points={[
-            { label: t("transport.items.staff") },
-            { label: t("transport.items.shuttle") },
-            { label: t("transport.items.events") },
-          ]}
-          note={t("transport.note")}
-        />
+        <Section id="corporate-transport" aria-labelledby="corporate-transport-title">
+          <Container>
+            <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
+              <Reveal>
+                <div className="border-border bg-bg overflow-hidden rounded-[16px] border">
+                  <MediaImage
+                    item={media.pages.businessesCorporateTransport}
+                    alt={tMedia("corporateTransport")}
+                    className="h-auto w-full object-contain"
+                    sizes="(min-width: 1024px) 45vw, 100vw"
+                  />
+                </div>
+              </Reveal>
+              <Reveal delayMs={80}>
+                <SectionHeading
+                  id="corporate-transport-title"
+                  title={t("transport.title")}
+                  lead={t("transport.lead")}
+                />
+                <ul className="mt-7 space-y-5">
+                  {[
+                    t("transport.items.staff"),
+                    t("transport.items.shuttle"),
+                    t("transport.items.events"),
+                  ].map((point) => (
+                    <li key={point} className="flex gap-3">
+                      <span className="bg-raised text-link mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-full">
+                        <Check className="size-4" aria-hidden="true" />
+                      </span>
+                      <div>
+                        <h3 className="type-h3 text-text">{point}</h3>
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+                <p className="type-body text-muted mt-6 text-sm">{t("transport.note")}</p>
+              </Reveal>
+            </div>
+          </Container>
+        </Section>
 
         <BentoSection
           id="logistics-support"

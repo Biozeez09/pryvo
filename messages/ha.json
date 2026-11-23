@@ -63,17 +63,35 @@
     "homeAbout": "Wurin hoton sashen game da mu",
     "advertPoster": "Wurin hoton bidiyon talla",
     "advertVideo": "Bidiyon talla na Pryvo",
-    "homeEmptySeats": "Wurin hoton sashen kujerun da ba kowa",
+    "homeEmptySeats": "Jerin kujerun fasinja da ba kowa a cikin abin hawa.",
     "homeOperators": "Wurin hoton sashen masu sufuri",
     "homeBusinesses": "Wurin hoton sashen kasuwanci",
     "homeSafety": "Wurin hoton sashen tsaro",
-    "travelHero": "Fanet ɗin navy mai lanƙwasaccen layin hanya, a wurin da za a saka hoton tafiya.",
     "goodsHero": "Fanet ɗin navy mai lanƙwasaccen layin hanya, a wurin da za a saka hoton kaya.",
     "operatorsHero": "Fanet ɗin navy mai lanƙwasaccen layin hanya, a wurin da za a saka hoton mai sufuri.",
     "businessesHero": "Fanet ɗin navy mai lanƙwasaccen layin hanya, a wurin da za a saka hoton kasuwanci.",
     "safetyHero": "Wurin hoton shafin tsaro",
     "aboutHero": "Wurin hoton shafin game da mu",
-    "ogDefault": "Katin rabawa na Pryvo Logistics"
+    "ogDefault": "Katin rabawa na Pryvo Logistics",
+    "homeAppOperator": "Wurin hoton manhajar masu jigila",
+    "homeWholeJourney": "Waya a hannu yayin tafiya.",
+    "travelPageBg1": "Basar fasinja ta tsakanin birane tana tafiya kan babbar hanyar Najeriya.",
+    "travelPageBg2": "Fasinja suna shiga motar shuttle ta kasuwanci a tashar jama'a.",
+    "travelPageBg3": "Mutanen birni suna tafiya kusa da motocin sufuri a Legas.",
+    "travelConfidence": "Direba mai murmushi yana tsaye kusa da motar fasinja mai tsabta.",
+    "cheaperSeats": "Fasinja suna zaune cikin motar bas ta tsakanin jihohi.",
+    "sendGoodsBg1": "Kunshin kasuwanci da kaya ana shirya su don sufuri ta hanya a Najeriya.",
+    "sendGoodsBg2": "Ana lodin kaya don isarwa a kan hanyar Najeriya.",
+    "sendGoodsBg3": "Aikin isar da kunshi a tashar sufuri ta Najeriya.",
+    "movingAlong": "Kaya suna tafiya a kan hanyar da ake bi a Najeriya.",
+    "sendGoodsFlow": "Fanet ɗin hanya don duba matakan isar da kaya da aka shirya.",
+    "howADeliveryWorks": "Kayayyaki da aka shirya don isarwa a kan hanyar sufuri a Najeriya.",
+    "operatorBg1": "Masu sufuri da motocinsu a wani wuri na hanya a Najeriya.",
+    "operatorBg2": "Motar sufuri da masu aiki ke amfani da ita a Najeriya.",
+    "operatorBg3": "Masu sufuri da motocinsu a kan hanya a Najeriya.",
+    "businessesBg1": "Motar jigilar ma'aikatan kamfani a kan hanya a Najeriya.",
+    "businessesBg2": "Motocin jigilar kasuwanci a kan hanya a Najeriya.",
+    "corporateTransport": "Ayyukan jigilar kamfani da kayan kasuwanci a Najeriya."
   },
   "home": {
     "about": {
@@ -208,64 +226,7 @@
         "three": "Ajiye bayanan tafiya da biya a wuri ɗaya."
       },
       "primaryCta": "Zama abokin tarayya na farko",
-      "secondaryCta": "Shiga jerin jira",
-      "seatLegendAvailable": "Wuri a buɗe",
-      "seatLegendTaken": "Wuri an ajiye",
-      "routeStart": "Farko",
-      "routeEnd": "Inda za a je",
-      "previewLabel": "Misalin taswirar wurare"
-    },
-    "operators": {
-      "title": "An gina shi bisa aikin da masu jigila suke yi.",
-      "lead": "An shirya Pryvo ta zama kasuwa ga masu jigila da aka tabbatar, ba wata kamfanin sufuri ba.",
-      "benefits": {
-        "earn": {
-          "title": "Ƙari daga kowace tafiya",
-          "body": "Cika wuraren da suka fanko da sararin kaya da kake da shi."
-        },
-        "control": {
-          "title": "Zaɓi abin da za ka karɓa",
-          "body": "Ka ga bayanan rijista kafin ka tabbatar."
-        },
-        "onePlace": {
-          "title": "Wuri ɗaya don gudanar da tafiye-tafiye",
-          "body": "Ajiye rijista, matsayin tafiya da bayanan biya tare."
-        }
-      },
-      "stepsLabel": "Daga sha'awa zuwa rijista ta farko",
-      "steps": {
-        "register": {
-          "title": "Nuna sha'awa",
-          "body": "Faɗa mana game da motarka da hanyoyin da kake bi."
-        },
-        "verify": {
-          "title": "Kammala bincike",
-          "body": "Za mu tabbatar da suna, takardu da bayanan mota kafin amincewa."
-        },
-        "start": {
-          "title": "Fara karɓar rijista",
-          "body": "Karɓi aikin da ya dace da hanyarka sa'ad da dandali ya buɗe."
-        }
-      },
-      "dashboardLabel": "Misalin allon masu jigila",
-      "dashboard": {
-        "earnings": "Kuɗin shiga",
-        "bookings": "Rijista",
-        "reviews": "Kimantawa"
-      },
-      "typesTitle": "Nau'ikan masu jigila da muke shirin tallafawa",
-      "types": {
-        "busOperators": "Masu bas",
-        "shuttleVans": "Kamfanonin shuttle da van",
-        "keke": "Masu keke da ƙungiyoyinsu",
-        "taxi": "Masu taksi da ƙungiyoyinsu",
-        "dispatch": "Masu isar da kaya ta babur",
-        "truckOwners": "Masu manyan motoci",
-        "smallLogistics": "Ƙananan kamfanonin jigila"
-      },
-      "planned": "Kuɗin hukumar, lokacin biya da amfanin abokin tarayya na farko suna buƙatar tabbatarwa daga mai shi.",
-      "primaryCta": "Yi rijista a matsayin mai jigila",
-      "secondaryCta": "Duba yadda tsaro yake aiki"
+      "secondaryCta": "Shiga jerin jira"
     },
     "business": {
       "title": "Motsa kasuwancinka bai kamata ya zama aikin ƙari ba.",
@@ -281,34 +242,6 @@
       "primaryCta": "Yi magana da mu",
       "secondaryCta": "Duba yadda yake aiki"
     },
-    "languages": {
-      "title": "An gina shi don harsunan da mutane suke amfani da su.",
-      "lead": "Ana tsara Pryvo cikin Turanci, Hausa da Larabci tun daga farko, ba a ƙara su daga baya ba.",
-      "samplesTitle": "Misalan kanun shafin farko",
-      "samples": {
-        "en": "Move anything, anywhere in Nigeria.",
-        "ha": "Aika ko ɗaukar komai, a ko'ina a Najeriya.",
-        "ar": "انقل أي شيء إلى أي مكان في نيجيريا."
-      },
-      "open": "Buɗe a wannan harshe",
-      "directionLtr": "Hagu zuwa dama",
-      "directionRtl": "Dama zuwa hagu",
-      "commitments": {
-        "plain": {
-          "title": "Harshe mai sauƙi da farko",
-          "body": "Gajerun jumloli da ayyuka bayyananne, har a kan ƙaramin allo."
-        },
-        "direction": {
-          "title": "Dama zuwa hagu tsarin farko ne",
-          "body": "Shafukan Larabci suna juya tsarin, ba kalmomi kawai ba."
-        },
-        "access": {
-          "title": "Tallafin madannai da mai karanta allo",
-          "body": "Kowane iko yana aiki ba tare da linzamin kwamfuta ba."
-        }
-      },
-      "reviewNote": "Rubutun Hausa da Larabci daftari ne har sai masu harshe sun duba su."
-    },
     "app": {
       "title": "Duk tafiyar, a hannunka.",
       "lead": "Ana shirin aikace-aikacen abokin ciniki da na mai jigila. An tsara su don wayoyi masu sauƙi da cibiyoyin sadarwa masu jinkiri.",
@@ -320,7 +253,37 @@
       "operatorPreview": "Misalin wayar mai jigila",
       "status": "Aikace-aikacen bai samu ba tukuna. Babu hanyar saukewa har sai ya shirya.",
       "primaryCta": "Shiga jerin jira",
-      "accentCta": "Yi rijista a matsayin mai jigila"
+      "accentCta": "Yi rijista a matsayin mai jigila",
+      "viewToggleLabel": "Zaɓi misali",
+      "sampleLabel": "Misali",
+      "sampleCorridor": "Lagos zuwa Ibadan",
+      "verifiedOperator": "Mai jigila da aka tabbatar",
+      "tripStepsLabel": "Matakan duba tafiya",
+      "customerQuickLabel": "Zaɓi abin da ake ƙaura",
+      "quickPeople": "Mutungane",
+      "quickGoods": "Kaya",
+      "quickServices": "Ayyuka",
+      "routeHint": "Bayanan hanya suna nan a allon",
+      "operatorVerifiedPartner": "Abokin tarayya da aka tabbatar",
+      "capacitySeats": "Kujerun da ba kowa",
+      "capacityCargo": "Sarin kaya",
+      "capacityNote": "Misali na iya aiki, babu wani wuri da ake da shi yanzu",
+      "stepsTitle": "Yadda ake tsara manhajar",
+      "mediaSlotNote": "Wurin hoto. Za a saka hoton da aka yarda da shi daga baya.",
+      "steps": {
+        "offline": {
+          "title": "Bayanan tafiya suna tare da kai",
+          "body": "Karanta bayanan da aka adana lokacin da sadarwa ta katse."
+        },
+        "share": {
+          "title": "Raba tafiyar",
+          "body": "Aika hanyarka ga mutumin da ka amince da shi."
+        },
+        "lowData": {
+          "title": "An tsara shi don ƙarancin bayanai",
+          "body": "Allo bayyananne da ƙananan zazzagewa don hanyoyin sadarwa masu jinkiri."
+        }
+      }
     },
     "faq": {
       "title": "Tambayoyin da mutane suke yi kafin ƙaddamarwa.",
@@ -374,6 +337,20 @@
           "question": "Akwai kuɗi ga masu sufuri?",
           "answer": "Har yanzu ba a tabbatar da kuɗin shiga da tsarin kwamiti ba. Mai kamfanin zai yanke shawara kafin ƙaddamarwa. Yi rajista kuma za mu sanar da sharuɗɗan ƙarshe."
         }
+      },
+      "categoryLabel": "Tace tambayoyi",
+      "categories": {
+        "all": "Duk",
+        "general": "Gama gari da ƙaddamarwa",
+        "travellers": "Matafiya da kaya",
+        "operators": "Masu jigila da kasuwanci"
+      },
+      "trust": {
+        "title": "Amsoshi bayyanannu kafin ka yanke shawara",
+        "body": "Pryvo yana shirin ƙaddamarwa. Waɗannan amsoshi sun bayyana abin da ake tsarawa, abin da baya aiki da kuma abin da har yanzu yake buƙatar shawara.",
+        "safety": "Karanta tsaro da amana",
+        "contact": "Tuntuɓi ƙungiyar",
+        "routeNote": "Babu rajista, biya ko bin diddigi da ke aiki yanzu."
       }
     },
     "cta": {
@@ -427,7 +404,6 @@
       "seats": "Wuraren da suka fanko",
       "operators": "Ga masu jigila",
       "business": "Ga kasuwanci",
-      "languages": "Harsuna",
       "app": "Aikace-aikacen",
       "faq": "Tambayoyi",
       "cta": "Fara"
@@ -536,15 +512,18 @@
         "steps": {
           "request": {
             "title": "Nema",
-            "body": "Bayyana abin da kake son aikawa da inda zai je."
+            "body": "Bayyana abin da kake son aikawa da inda zai je.",
+            "checkpoint": "An rubuta bayanan nema da hanyar da za a bi."
           },
           "match": {
             "title": "Daidaita",
-            "body": "Duba masu sufuri da ke da sarari a hanyar."
+            "body": "Duba masu sufuri da ke da sarari a hanyar.",
+            "checkpoint": "Ana nuna masu sufuri da ke da sarari a hanyar."
           },
           "pickup": {
             "title": "Karɓar kaya",
-            "body": "Mika kayan a wurin da aka yarda."
+            "body": "Mika kayan a wurin da aka yarda.",
+            "checkpoint": "An tabbatar da wurin karɓa da bayanan mika kaya."
           },
           "track": {
             "title": "Bi diddigin",
@@ -552,8 +531,23 @@
           },
           "delivered": {
             "title": "An isar kuma an biya",
-            "body": "Tabbatar da isar kaya da biya. Har yanzu ba a tabbatar da ƙa'idodin lokaci ba."
+            "body": "Tabbatar da isar kaya da biya. Har yanzu ba a tabbatar da ƙa'idodin lokaci ba.",
+            "checkpoint": "Tabbatar da isarwa yana rufe bayanan aikin. Ka'idojin biya suna buƙatar amincewar mai kamfanin."
           }
+        },
+        "summary": {
+          "title": "Taƙaitaccen bayanan matakan jigila",
+          "lead": "Matakan da aka shirya suna nuna bayanan da kayan za su samu daga karɓa har zuwa rasit.",
+          "status": "An shirya",
+          "states": {
+            "pickupConfirmed": "An tabbatar da karɓar kaya",
+            "inTransit": "Kaya suna kan hanya",
+            "handoffVerified": "An tabbatar da mika kaya ga mai karɓa",
+            "receiptLogged": "An rubuta rasit ɗin dijital"
+          },
+          "receiptBody": "An shirya bayanan isarwa bayan mika kaya. Ba a bayar da rasit kafin ƙaddamarwa ba.",
+          "note": "Ba a nuna kaya, lambar bin diddigi ko farashi ba. Duk matakan an shirya su har sai sabis ɗin ya fara aiki.",
+          "mediaNote": "Wurin hoton jigila mai lasisi. Ana nuna tsarin alama har sai an sami hoton da mai kamfanin ya amince da shi."
         }
       },
       "routes": {

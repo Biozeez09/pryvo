@@ -300,6 +300,8 @@ html[lang="ar"] {
   }
 
   .btn {
+    flex-shrink: 0;
+    white-space: nowrap;
     transition:
       background-color 180ms ease,
       border-color 180ms ease,
@@ -517,6 +519,270 @@ html[lang="ar"] {
     background-image: var(--pryvo-media-gradient);
   }
 
+  .travel-hero-slide,
+  .send-goods-hero-slide,
+  .operators-hero-slide {
+    position: absolute;
+    inset: 0;
+    height: 100%;
+    width: 100%;
+    object-fit: cover;
+    animation-duration: 19.5s;
+    animation-iteration-count: infinite;
+    animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+    will-change: opacity, transform;
+  }
+
+  .businesses-hero-slide {
+    position: absolute;
+    inset: 0;
+    height: 100%;
+    width: 100%;
+    object-fit: cover;
+    animation-duration: 13s;
+    animation-iteration-count: infinite;
+    animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+    will-change: opacity, transform;
+  }
+
+  .travel-hero-slide-one {
+    animation-name: travel-slide-one;
+  }
+
+  .travel-hero-slide-two {
+    animation-name: travel-slide-two;
+  }
+
+  .travel-hero-slide-three {
+    animation-name: travel-slide-three;
+  }
+
+  .send-goods-hero-slide-one {
+    animation-name: send-goods-slide-one;
+  }
+
+  .send-goods-hero-slide-two {
+    animation-name: send-goods-slide-two;
+  }
+
+  .send-goods-hero-slide-three {
+    animation-name: send-goods-slide-three;
+  }
+
+  .operators-hero-slide-one {
+    animation-name: send-goods-slide-one;
+  }
+
+  .operators-hero-slide-two {
+    animation-name: send-goods-slide-two;
+  }
+
+  .operators-hero-slide-three {
+    animation-name: send-goods-slide-three;
+  }
+
+  .businesses-hero-slide-one {
+    animation-name: businesses-slide-one;
+  }
+
+  .businesses-hero-slide-two {
+    animation-name: businesses-slide-two;
+  }
+
+  .travel-hero-overlay,
+  .send-goods-hero-overlay,
+  .operators-hero-overlay,
+  .businesses-hero-overlay {
+    background-image:
+      linear-gradient(
+        90deg,
+        rgba(11, 31, 58, 0.88) 0%,
+        rgba(11, 31, 58, 0.82) 45%,
+        rgba(11, 31, 58, 0.68) 100%
+      ),
+      linear-gradient(
+        180deg,
+        rgba(11, 31, 58, 0.24) 0%,
+        rgba(11, 31, 58, 0.08) 55%,
+        rgba(11, 31, 58, 0.42) 100%
+      );
+  }
+
+  [dir="rtl"] .travel-hero-overlay,
+  [dir="rtl"] .send-goods-hero-overlay,
+  [dir="rtl"] .operators-hero-overlay,
+  [dir="rtl"] .businesses-hero-overlay {
+    background-image:
+      linear-gradient(
+        270deg,
+        rgba(11, 31, 58, 0.88) 0%,
+        rgba(11, 31, 58, 0.82) 45%,
+        rgba(11, 31, 58, 0.68) 100%
+      ),
+      linear-gradient(
+        180deg,
+        rgba(11, 31, 58, 0.24) 0%,
+        rgba(11, 31, 58, 0.08) 55%,
+        rgba(11, 31, 58, 0.42) 100%
+      );
+  }
+
+  @keyframes travel-slide-one {
+    0%,
+    33.333% {
+      opacity: 1;
+      transform: scale(1);
+    }
+    40%,
+    93.333% {
+      opacity: 0;
+      transform: scale(1);
+    }
+    100% {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  @keyframes travel-slide-two {
+    0%,
+    33.333% {
+      opacity: 0;
+      transform: scale(1);
+    }
+    40%,
+    66.667% {
+      opacity: 1;
+      transform: scale(1.06);
+    }
+    73.333%,
+    100% {
+      opacity: 0;
+      transform: scale(1);
+    }
+  }
+
+  @keyframes travel-slide-three {
+    0%,
+    66.667% {
+      opacity: 0;
+      transform: scale(1);
+    }
+    73.333%,
+    93.333% {
+      opacity: 1;
+      transform: scale(1.06);
+    }
+    100% {
+      opacity: 0;
+      transform: scale(1);
+    }
+  }
+
+  @keyframes send-goods-slide-one {
+    0%,
+    33.333% {
+      opacity: 1;
+      transform: scale(1);
+    }
+    40%,
+    93.333% {
+      opacity: 0;
+      transform: scale(1);
+    }
+    100% {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  @keyframes send-goods-slide-two {
+    0%,
+    33.333% {
+      opacity: 0;
+      transform: scale(1);
+    }
+    40%,
+    66.667% {
+      opacity: 1;
+      transform: scale(1.06);
+    }
+    73.333%,
+    100% {
+      opacity: 0;
+      transform: scale(1);
+    }
+  }
+
+  @keyframes send-goods-slide-three {
+    0%,
+    66.667% {
+      opacity: 0;
+      transform: scale(1);
+    }
+    73.333%,
+    93.333% {
+      opacity: 1;
+      transform: scale(1.06);
+    }
+    100% {
+      opacity: 0;
+      transform: scale(1);
+    }
+  }
+
+  @keyframes businesses-slide-one {
+    0%,
+    50% {
+      opacity: 1;
+      transform: scale(1);
+    }
+    60%,
+    90% {
+      opacity: 0;
+      transform: scale(1);
+    }
+    100% {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  @keyframes businesses-slide-two {
+    0%,
+    50% {
+      opacity: 0;
+      transform: scale(1);
+    }
+    60%,
+    90% {
+      opacity: 1;
+      transform: scale(1.06);
+    }
+    100% {
+      opacity: 0;
+      transform: scale(1);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .travel-hero-slide,
+    .send-goods-hero-slide,
+    .operators-hero-slide,
+    .businesses-hero-slide {
+      animation: none;
+      opacity: 0;
+      transform: none;
+    }
+
+    .travel-hero-slide-one,
+    .send-goods-hero-slide-one,
+    .operators-hero-slide-one,
+    .businesses-hero-slide-one {
+      opacity: 1;
+    }
+  }
+
   .site-header {
     --nav-default: var(--pryvo-text);
     --nav-hover: var(--pryvo-brand-secondary);
@@ -561,41 +827,28 @@ html[lang="ar"] {
   .nav-link {
     position: relative;
     color: var(--nav-default);
-    transition: color 180ms ease;
+    white-space: nowrap;
+    transition: color 500ms ease-in-out;
   }
 
   .nav-link::after {
     position: absolute;
     inset-inline: 0;
     bottom: -9px;
-    height: 2px;
-    border-block-start: 2px dashed var(--nav-hover);
+    height: 1.5px;
+    border-radius: 9999px;
+    background-color: var(--nav-hover);
     content: "";
     opacity: 0;
     transform: scaleX(0);
     transform-origin: left center;
     transition:
-      transform 200ms ease,
-      opacity 200ms ease;
+      transform 480ms cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 480ms cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   [dir="rtl"] .nav-link::after {
     transform-origin: right center;
-  }
-
-  .nav-link::before {
-    position: absolute;
-    inset-inline-start: 0;
-    bottom: -12px;
-    z-index: 1;
-    width: 8px;
-    height: 8px;
-    border: 2px solid var(--nav-hover);
-    border-radius: 9999px;
-    background-color: var(--nav-hover);
-    content: "";
-    opacity: 0;
-    transition: opacity 200ms ease;
   }
 
   .nav-link-active,
@@ -609,11 +862,6 @@ html[lang="ar"] {
     transform: scaleX(1);
   }
 
-  .nav-link-active::before,
-  .nav-link:focus-visible::before {
-    opacity: 1;
-  }
-
   @media (hover: hover) {
     .nav-link:hover {
       color: var(--nav-hover);
@@ -623,13 +871,17 @@ html[lang="ar"] {
       opacity: 1;
       transform: scaleX(1);
     }
+  }
 
-    .nav-link:hover::before {
-      opacity: 1;
+  @media (prefers-reduced-motion: reduce) {
+    .nav-link,
+    .nav-link::after {
+      transition-duration: 0ms;
     }
   }
 
   .header-control {
+    white-space: nowrap;
     transition:
       background-color 180ms ease,
       border-color 180ms ease,
@@ -774,6 +1026,16 @@ html[lang="ar"] {
     }
   }
 
+  @media (hover: hover) {
+    .faq-card:hover {
+      border-color: var(--pryvo-brand-secondary);
+    }
+
+    .dark .faq-card:hover {
+      border-color: var(--pryvo-link);
+    }
+  }
+
   .footer-heading {
     color: var(--pryvo-footer-heading);
   }
@@ -784,17 +1046,18 @@ html[lang="ar"] {
     text-decoration-color: var(--pryvo-accent);
     text-decoration-thickness: 2px;
     text-underline-offset: 4px;
+    white-space: nowrap;
     transition: color 180ms ease;
   }
 
   .footer-link:focus-visible {
-    color: var(--pryvo-footer-text);
+    color: #ffffff;
     text-decoration-line: underline;
   }
 
   @media (hover: hover) {
     .footer-link:hover {
-      color: var(--pryvo-footer-text);
+      color: #ffffff;
       text-decoration-line: underline;
     }
   }

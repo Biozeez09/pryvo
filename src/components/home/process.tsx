@@ -73,7 +73,7 @@ export async function HomeProcess() {
         <div className="mt-8">
           <Link
             href="/safety"
-            className="text-link type-body inline-flex min-h-11 items-center gap-2 font-medium hover:underline"
+            className="text-link type-body inline-flex min-h-11 items-center gap-2 whitespace-nowrap font-medium hover:underline"
           >
             {t("link")}
             <ArrowRight className="rtl-flip size-4" aria-hidden="true" />

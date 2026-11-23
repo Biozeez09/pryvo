@@ -128,5 +128,133 @@
       "height": 1080,
       "bytes": 293626
     }
+  },
+  "suppliedImages": {
+    "emptySeats": {
+      "src": "/images/every-empty-seat.jpg",
+      "width": 5760,
+      "height": 3840,
+      "bytes": 2851929,
+      "format": "JPEG"
+    },
+    "wholeJourney": {
+      "src": "/images/the-whole-journey.jpg",
+      "width": 5437,
+      "height": 3987,
+      "bytes": 3603329,
+      "format": "JPEG"
+    },
+    "travelBg1": {
+      "src": "/images/travel-page-bg1.jpg",
+      "width": 1280,
+      "height": 853,
+      "bytes": 111991,
+      "format": "JPEG"
+    },
+    "travelBg2": {
+      "src": "/images/travel-page-bg2.jpg",
+      "width": 736,
+      "height": 736,
+      "bytes": 92163,
+      "format": "JPEG"
+    },
+    "travelBg3": {
+      "src": "/images/travel-page-bg3.jpg",
+      "width": 736,
+      "height": 736,
+      "bytes": 56808,
+      "format": "JPEG"
+    },
+    "travelConfidence": {
+      "src": "/images/travel-confidence.jpg",
+      "width": 736,
+      "height": 385,
+      "bytes": 39679,
+      "format": "JPEG"
+    },
+    "cheaperSeats": {
+      "src": "/images/cheaper-seats.jpg",
+      "width": 736,
+      "height": 552,
+      "bytes": 72130,
+      "format": "JPEG"
+    },
+    "sendGoodsBg1": {
+      "src": "/images/send-goods-bg1.jpg",
+      "width": 736,
+      "height": 736,
+      "bytes": 55114,
+      "format": "JPEG"
+    },
+    "sendGoodsBg2": {
+      "src": "/images/send-goods-bg2.jpg",
+      "width": 703,
+      "height": 736,
+      "bytes": 49680,
+      "format": "JPEG"
+    },
+    "sendGoodsBg3": {
+      "src": "/images/send-goods-bg3.jpg",
+      "width": 626,
+      "height": 415,
+      "bytes": 39190,
+      "format": "JPEG"
+    },
+    "movingAlong": {
+      "src": "/images/moving-along.jpg",
+      "width": 736,
+      "height": 736,
+      "bytes": 55831,
+      "format": "JPEG"
+    },
+    "howADeliveryWorks": {
+      "src": "/images/how-a-delivery-works.jpg",
+      "width": 235,
+      "height": 307,
+      "bytes": 13294,
+      "format": "JPEG"
+    },
+    "operatorBg1": {
+      "src": "/images/operator-bg1.jpg",
+      "width": 735,
+      "height": 490,
+      "bytes": 76608,
+      "format": "JPEG"
+    },
+    "operatorBg2": {
+      "src": "/images/operator-bg2.jpg",
+      "width": 736,
+      "height": 981,
+      "bytes": 100201,
+      "format": "JPEG"
+    },
+    "operatorBg3": {
+      "src": "/images/operator-bg3.jpg",
+      "width": 715,
+      "height": 477,
+      "bytes": 69104,
+      "format": "JPEG"
+    },
+    "businessesBg1": {
+      "src": "/images/businesses-bg1.jpg",
+      "width": 1280,
+      "height": 853,
+      "bytes": 192097,
+      "format": "JPEG"
+    },
+    "businessesBg2": {
+      "src": "/images/businesses-bg2.jpg",
+      "width": 1280,
+      "height": 1920,
+      "bytes": 436655,
+      "format": "JPEG"
+    },
+    "corporateTransport": {
+      "src": "/images/corporate-transport.jpg",
+      "width": 1280,
+      "height": 853,
+      "bytes": 146274,
+      "format": "JPEG"
+    }
   }
 }

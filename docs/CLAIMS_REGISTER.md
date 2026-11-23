@@ -26,12 +26,12 @@ The grouped worksheet with empty decision and date columns is `docs/OWNER_DECISI
 
 ## Summary
 
-- Published: 61
-- Planned: 290
-- Needs owner decision: 72
-- Draft translation: 3
+- Published: 58
+- Planned: 294
+- Needs owner decision: 69
+- Draft translation: 0
 
-Generated on 2026-11-17.
+Generated on 2026-11-22.
 
 | Key | English copy | Status | Note |
 | --- | --- | --- | --- |
@@ -115,41 +115,6 @@ Generated on 2026-11-17.
 | `home.seats.operators.three` | Keep trip and payment details in one place. | Planned | Describes a product feature that is not live yet. |
 | `home.seats.primaryCta` | Become a founding partner | Planned | Describes a product feature that is not live yet. |
 | `home.seats.secondaryCta` | Join the waitlist | Planned | Describes a product feature that is not live yet. |
-| `home.seats.seatLegendAvailable` | Open seat | Planned | Describes a product feature that is not live yet. |
-| `home.seats.seatLegendTaken` | Reserved seat | Planned | Describes a product feature that is not live yet. |
-| `home.seats.routeStart` | Start | Planned | Describes a product feature that is not live yet. |
-| `home.seats.routeEnd` | Destination | Planned | Describes a product feature that is not live yet. |
-| `home.seats.previewLabel` | Decorative seat map preview | Planned | Describes a product feature that is not live yet. |
-| `home.operators.title` | Built around the work operators already do. | Planned | Describes a product feature that is not live yet. |
-| `home.operators.lead` | Pryvo is planned as a marketplace for verified operators, not another transport company. | Planned | Describes a product feature that is not live yet. |
-| `home.operators.benefits.earn.title` | More from every trip | Planned | Describes a product feature that is not live yet. |
-| `home.operators.benefits.earn.body` | Fill seats and spare cargo space that you already have. | Planned | Describes a product feature that is not live yet. |
-| `home.operators.benefits.control.title` | Choose what you accept | Planned | Describes a product feature that is not live yet. |
-| `home.operators.benefits.control.body` | See the booking details before you confirm. | Planned | Describes a product feature that is not live yet. |
-| `home.operators.benefits.onePlace.title` | One place to manage trips | Planned | Describes a product feature that is not live yet. |
-| `home.operators.benefits.onePlace.body` | Keep bookings, trip status and payment records together. | Planned | Describes a product feature that is not live yet. |
-| `home.operators.stepsLabel` | From interest to a first booking | Planned | Describes a product feature that is not live yet. |
-| `home.operators.steps.register.title` | Register interest | Planned | Describes a product feature that is not live yet. |
-| `home.operators.steps.register.body` | Tell us about your vehicle and the routes you run. | Planned | Describes a product feature that is not live yet. |
-| `home.operators.steps.verify.title` | Complete checks | Needs owner decision | Verification evidence and steps need owner approval. |
-| `home.operators.steps.verify.body` | We will confirm identity, documents and vehicle details before approval. | Needs owner decision | Verification evidence and steps need owner approval. |
-| `home.operators.steps.start.title` | Start taking bookings | Planned | Describes a product feature that is not live yet. |
-| `home.operators.steps.start.body` | Accept work that fits your route when the platform opens. | Planned | Describes a product feature that is not live yet. |
-| `home.operators.dashboardLabel` | Decorative operator dashboard preview | Planned | Describes a product feature that is not live yet. |
-| `home.operators.dashboard.earnings` | Earnings | Planned | Describes a product feature that is not live yet. |
-| `home.operators.dashboard.bookings` | Bookings | Planned | Describes a product feature that is not live yet. |
-| `home.operators.dashboard.reviews` | Ratings | Planned | Describes a product feature that is not live yet. |
-| `home.operators.typesTitle` | Operator types we plan to support | Planned | Describes a product feature that is not live yet. |
-| `home.operators.types.busOperators` | Bus operators | Planned | Describes a product feature that is not live yet. |
-| `home.operators.types.shuttleVans` | Shuttle and van companies | Planned | Describes a product feature that is not live yet. |
-| `home.operators.types.keke` | Keke riders and associations | Planned | Describes a product feature that is not live yet. |
-| `home.operators.types.taxi` | Taxi drivers and unions | Planned | Describes a product feature that is not live yet. |
-| `home.operators.types.dispatch` | Dispatch riders | Planned | Describes a product feature that is not live yet. |
-| `home.operators.types.truckOwners` | Truck owners | Planned | Describes a product feature that is not live yet. |
-| `home.operators.types.smallLogistics` | Small logistics businesses | Planned | Describes a product feature that is not live yet. |
-| `home.operators.planned` | Commission, payout timing and founding partner benefits still need owner confirmation. | Needs owner decision | Commission, payout timing and founding partner benefits need owner approval. |
-| `home.operators.primaryCta` | Pre-register as an operator | Planned | Describes a product feature that is not live yet. |
-| `home.operators.secondaryCta` | See how safety works | Planned | Describes a product feature that is not live yet. |
 | `home.business.title` | Moving your business should not be a side job. | Planned | Describes a product feature that is not live yet. |
 | `home.business.lead` | Pryvo for Business is planned to give teams one place to arrange transport and logistics. | Planned | Describes a product feature that is not live yet. |
 | `home.business.checklistLabel` | Business checklist | Planned | Describes a product feature that is not live yet. |
@@ -160,22 +125,6 @@ Generated on 2026-11-17.
 | `home.business.planned` | Invoicing and dedicated account management are planned, with details still to be confirmed. | Planned | Describes a product feature that is not live yet. |
 | `home.business.primaryCta` | Talk to us | Planned | Describes a product feature that is not live yet. |
 | `home.business.secondaryCta` | See how it works | Planned | Describes a product feature that is not live yet. |
-| `home.languages.title` | Built for the languages people actually use. | Published | Visible on the pre-launch site today. |
-| `home.languages.lead` | Pryvo is being designed in English, Hausa and Arabic from the start, not added later. | Published | Visible on the pre-launch site today. |
-| `home.languages.samplesTitle` | Example home page headlines | Published | Visible on the pre-launch site today. |
-| `home.languages.samples.en` | Move anything, anywhere in Nigeria. | Draft translation | Native review is required before launch. |
-| `home.languages.samples.ha` | Aika ko ɗaukar komai, a ko'ina a Najeriya. | Draft translation | Native review is required before launch. |
-| `home.languages.samples.ar` | انقل أي شيء إلى أي مكان في نيجيريا. | Draft translation | Native review is required before launch. |
-| `home.languages.open` | Open this language | Published | Visible on the pre-launch site today. |
-| `home.languages.directionLtr` | Left to right | Published | Visible on the pre-launch site today. |
-| `home.languages.directionRtl` | Right to left | Published | Visible on the pre-launch site today. |
-| `home.languages.commitments.plain.title` | Plain language first | Published | Visible on the pre-launch site today. |
-| `home.languages.commitments.plain.body` | Short sentences and clear actions, even on a small screen. | Published | Visible on the pre-launch site today. |
-| `home.languages.commitments.direction.title` | Right to left is a first class layout | Published | Visible on the pre-launch site today. |
-| `home.languages.commitments.direction.body` | Arabic pages mirror the layout, not just the words. | Published | Visible on the pre-launch site today. |
-| `home.languages.commitments.access.title` | Keyboard and screen reader support | Published | Visible on the pre-launch site today. |
-| `home.languages.commitments.access.body` | Every control works without a mouse. | Published | Visible on the pre-launch site today. |
-| `home.languages.reviewNote` | Hausa and Arabic copy is in draft until native speakers review it. | Published | Visible on the pre-launch site today. |
 | `home.app.title` | The whole journey, in your hand. | Planned | Describes a product feature that is not live yet. |
 | `home.app.lead` | A customer app and an operator app are planned. Both are being designed for low end phones and slow networks. | Planned | Describes a product feature that is not live yet. |
 | `home.app.customerTitle` | For customers | Planned | Describes a product feature that is not live yet. |
@@ -187,6 +136,28 @@ Generated on 2026-11-17.
 | `home.app.status` | The app is not available yet. No download links until it is ready. | Planned | Describes a product feature that is not live yet. |
 | `home.app.primaryCta` | Join the waitlist | Planned | Describes a product feature that is not live yet. |
 | `home.app.accentCta` | Pre-register as an operator | Planned | Describes a product feature that is not live yet. |
+| `home.app.viewToggleLabel` | Choose a preview | Planned | Describes a product feature that is not live yet. |
+| `home.app.sampleLabel` | Sample preview | Planned | Describes a product feature that is not live yet. |
+| `home.app.sampleCorridor` | Lagos to Ibadan | Planned | Describes a product feature that is not live yet. |
+| `home.app.verifiedOperator` | Verified Operator | Planned | Describes a product feature that is not live yet. |
+| `home.app.tripStepsLabel` | Trip check-in | Planned | Describes a product feature that is not live yet. |
+| `home.app.customerQuickLabel` | Choose what you are moving | Planned | Describes a product feature that is not live yet. |
+| `home.app.quickPeople` | People | Planned | Describes a product feature that is not live yet. |
+| `home.app.quickGoods` | Goods | Planned | Describes a product feature that is not live yet. |
+| `home.app.quickServices` | Services | Planned | Describes a product feature that is not live yet. |
+| `home.app.routeHint` | Route details stay on screen | Planned | Describes a product feature that is not live yet. |
+| `home.app.operatorVerifiedPartner` | Verified Partner | Planned | Describes a product feature that is not live yet. |
+| `home.app.capacitySeats` | Empty seats | Planned | Describes a product feature that is not live yet. |
+| `home.app.capacityCargo` | Spare cargo | Planned | Describes a product feature that is not live yet. |
+| `home.app.capacityNote` | Capacity preview, no live availability | Planned | Describes a product feature that is not live yet. |
+| `home.app.stepsTitle` | How the app is being designed | Planned | Describes a product feature that is not live yet. |
+| `home.app.mediaSlotNote` | Photo slot. Licensed photography to be added. | Planned | Describes a product feature that is not live yet. |
+| `home.app.steps.offline.title` | Trip details stay with you | Planned | Describes a product feature that is not live yet. |
+| `home.app.steps.offline.body` | Read saved trip details when the network drops. | Planned | Describes a product feature that is not live yet. |
+| `home.app.steps.share.title` | Share the journey | Planned | Describes a product feature that is not live yet. |
+| `home.app.steps.share.body` | Send your route to someone you trust. | Planned | Describes a product feature that is not live yet. |
+| `home.app.steps.lowData.title` | Built for low data | Planned | Describes a product feature that is not live yet. |
+| `home.app.steps.lowData.body` | Clear screens and small downloads for slow networks. | Planned | Describes a product feature that is not live yet. |
 | `home.faq.title` | Questions people ask before launch. | Published | Visible on the pre-launch site today. |
 | `home.faq.lead` | Straight answers about where Pryvo is today. | Published | Visible on the pre-launch site today. |
 | `home.faq.items.launch.question` | When will Pryvo launch? | Published | Visible on the pre-launch site today. |
@@ -213,6 +184,16 @@ Generated on 2026-11-17.
 | `home.faq.items.languages.answer` | The website is being built in English, Hausa and Arabic. Arabic pages use a right to left layout. Hausa and Arabic copy is still in draft review. | Published | Visible on the pre-launch site today. |
 | `home.faq.items.fee.question` | Is there a fee for operators? | Needs owner decision | Fee and commission model need owner approval. |
 | `home.faq.items.fee.answer` | The joining fee and commission model are not confirmed. The owner must decide them before launch. Pre-register and we will share the final terms. | Needs owner decision | Fee and commission model need owner approval. |
+| `home.faq.categoryLabel` | Filter questions | Published | Visible on the pre-launch site today. |
+| `home.faq.categories.all` | All | Published | Visible on the pre-launch site today. |
+| `home.faq.categories.general` | General and launch | Published | Visible on the pre-launch site today. |
+| `home.faq.categories.travellers` | Travellers and goods | Published | Visible on the pre-launch site today. |
+| `home.faq.categories.operators` | Operators and businesses | Published | Visible on the pre-launch site today. |
+| `home.faq.trust.title` | Clear answers before you commit | Published | Visible on the pre-launch site today. |
+| `home.faq.trust.body` | Pryvo is preparing to launch. These answers explain what is planned, what is not live and what still needs a decision. | Published | Visible on the pre-launch site today. |
+| `home.faq.trust.safety` | Read safety and trust | Published | Visible on the pre-launch site today. |
+| `home.faq.trust.contact` | Contact the team | Published | Visible on the pre-launch site today. |
+| `home.faq.trust.routeNote` | No booking, payment or tracking is live yet. | Published | Visible on the pre-launch site today. |
 | `home.cta.title` | Be ready for the first route. | Published | Visible on the pre-launch site today. |
 | `home.cta.lead` | Join the waitlist for launch updates, or pre-register as a founding operator. | Published | Visible on the pre-launch site today. |
 | `home.cta.primaryCta` | Join the waitlist | Published | Visible on the pre-launch site today. |
@@ -290,14 +271,28 @@ Generated on 2026-11-17.
 | `pages.sendGoods.process.lead` | Five planned steps from request to payment. | Planned | Describes a product feature that is not live yet. |
 | `pages.sendGoods.process.steps.request.title` | Request | Planned | Describes a product feature that is not live yet. |
 | `pages.sendGoods.process.steps.request.body` | Describe what you want to send and where it needs to go. | Planned | Describes a product feature that is not live yet. |
+| `pages.sendGoods.process.steps.request.checkpoint` | Request details and route are recorded. | Planned | Describes a product feature that is not live yet. |
 | `pages.sendGoods.process.steps.match.title` | Match | Planned | Describes a product feature that is not live yet. |
 | `pages.sendGoods.process.steps.match.body` | See operators with space along the route. | Planned | Describes a product feature that is not live yet. |
+| `pages.sendGoods.process.steps.match.checkpoint` | Operators with space on the route are shown. | Planned | Describes a product feature that is not live yet. |
 | `pages.sendGoods.process.steps.pickup.title` | Pickup | Planned | Describes a product feature that is not live yet. |
 | `pages.sendGoods.process.steps.pickup.body` | Hand over the item at the agreed place. | Planned | Describes a product feature that is not live yet. |
+| `pages.sendGoods.process.steps.pickup.checkpoint` | Pickup point and handover details are confirmed. | Planned | Describes a product feature that is not live yet. |
 | `pages.sendGoods.process.steps.track.title` | Track | Planned | Describes a product feature that is not live yet. |
 | `pages.sendGoods.process.steps.track.body` | Follow the delivery as it moves. | Planned | Describes a product feature that is not live yet. |
 | `pages.sendGoods.process.steps.delivered.title` | Delivered and paid | Planned | Describes a product feature that is not live yet. |
 | `pages.sendGoods.process.steps.delivered.body` | Confirm delivery and settle payment. Timing rules are not final. | Needs owner decision | Bulk pricing, payment and timing rules need owner approval. |
+| `pages.sendGoods.process.steps.delivered.checkpoint` | Delivery confirmation closes the job record. Payment rules need owner approval. | Planned | Describes a product feature that is not live yet. |
+| `pages.sendGoods.process.summary.title` | Dispatch checkpoint summary | Planned | Describes a product feature that is not live yet. |
+| `pages.sendGoods.process.summary.lead` | Planned checkpoints show the record a parcel will have from pickup to receipt. | Planned | Describes a product feature that is not live yet. |
+| `pages.sendGoods.process.summary.status` | Planned | Planned | Describes a product feature that is not live yet. |
+| `pages.sendGoods.process.summary.states.pickupConfirmed` | Pickup confirmed | Planned | Describes a product feature that is not live yet. |
+| `pages.sendGoods.process.summary.states.inTransit` | In transit on corridor | Planned | Describes a product feature that is not live yet. |
+| `pages.sendGoods.process.summary.states.handoffVerified` | Recipient handoff verified | Planned | Describes a product feature that is not live yet. |
+| `pages.sendGoods.process.summary.states.receiptLogged` | Digital receipt logged | Planned | Describes a product feature that is not live yet. |
+| `pages.sendGoods.process.summary.receiptBody` | A delivery record is planned after handoff. No receipt is issued before launch. | Planned | Describes a product feature that is not live yet. |
+| `pages.sendGoods.process.summary.note` | No parcel, tracking code or price is shown. Every checkpoint is planned until the service launches. | Planned | Describes a product feature that is not live yet. |
+| `pages.sendGoods.process.summary.mediaNote` | Licensed dispatch photography slot. The brand frame is shown until an owner approved image is supplied. | Planned | Describes a product feature that is not live yet. |
 | `pages.sendGoods.routes.title` | Moving along routes already running | Planned | Describes a product feature that is not live yet. |
 | `pages.sendGoods.routes.lead` | Spare space is already on the road. | Planned | Describes a product feature that is not live yet. |
 | `pages.sendGoods.routes.body` | Trucks and riders with free capacity can be matched with parcels moving the same way. | Planned | Describes a product feature that is not live yet. |

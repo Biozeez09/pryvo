@@ -5,6 +5,7 @@ import type { ReactNode } from "react";
 import { Button, type ButtonVariant } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
 import { RouteLine, RouteNode } from "@/components/ui/route";
+import { cn } from "@/lib/cn";
 import { Link } from "@/i18n/navigation";
 
 export type PageHeroAction = {
@@ -18,9 +19,20 @@ type PageShellProps = {
   intro: string;
   children: ReactNode;
   heroActions?: readonly PageHeroAction[];
+  heroBackdrop?: ReactNode;
+  heroBackdropClass?: string;
+  heroOverlayClass?: string;
 };
 
-export async function PageShell({ title, intro, children, heroActions }: PageShellProps) {
+export async function PageShell({
+  title,
+  intro,
+  children,
+  heroActions,
+  heroBackdrop,
+  heroBackdropClass,
+  heroOverlayClass,
+}: PageShellProps) {
   const t = await getTranslations("pageShell");
   const tCommon = await getTranslations("common");
 
@@ -28,8 +40,22 @@ export async function PageShell({ title, intro, children, heroActions }: PageShe
     <>
       <section
         aria-labelledby="page-title"
-        className="corridor-texture bg-brand relative overflow-hidden pt-28 pb-16 md:pt-40 md:pb-20"
+        className={cn(
+          "corridor-texture bg-brand relative overflow-hidden pt-28 pb-16 md:pt-40 md:pb-20",
+          heroBackdrop ? (heroBackdropClass ?? "travel-hero") : undefined,
+        )}
       >
+        {heroBackdrop ? (
+          <div className="absolute inset-0" aria-hidden="true">
+            {heroBackdrop}
+          </div>
+        ) : null}
+        {heroBackdrop ? (
+          <div
+            className={cn("absolute inset-0", heroOverlayClass ?? "travel-hero-overlay")}
+            aria-hidden="true"
+          />
+        ) : null}
         <Container className="relative z-10">
           <nav aria-label={t("breadcrumb")}>
             <ol className="text-on-dark/75 flex flex-wrap items-center gap-2 text-sm">
@@ -68,7 +94,7 @@ export async function PageShell({ title, intro, children, heroActions }: PageShe
 
           <div
             aria-hidden="true"
-            className="[--pryvo-route-line:rgba(255,255,255,0.4)] [--pryvo-route-node:#ffffff] mt-9 flex max-w-xs items-center gap-3"
+            className="mt-9 flex max-w-xs items-center gap-3 [--pryvo-route-line:rgba(255,255,255,0.4)] [--pryvo-route-node:#ffffff]"
           >
             <RouteNode />
             <RouteLine className="flex-1" />
