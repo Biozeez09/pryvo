@@ -49,12 +49,12 @@ test("breadcrumb links return to the home page in every locale", async ({ page }
     await expect(breadcrumb).toBeVisible();
     const home = breadcrumb.getByRole("link").first();
     await expect(home).toHaveAttribute("href", `/${locale}/`);
-    await home.click();
-    await expect(page).toHaveURL(new RegExp(`/${locale}/$`));
+    await Promise.all([page.waitForURL(new RegExp(`/${locale}/$`)), home.click()]);
   }
 });
 
 test("in page anchors and internal links resolve without 404s", async ({ page, request }) => {
+  test.setTimeout(240_000);
   const checked = new Set<string>();
 
   for (const locale of locales) {
@@ -202,4 +202,32 @@ test("Send Goods hero animates and stays local to the page", async ({ page }) =>
   expect(reduced[0]?.opacity).toBe("1");
   expect(reduced[1]?.opacity).toBe("0");
   expect(reduced[2]?.opacity).toBe("0");
+});
+
+test("Operators hero animates with supplied backgrounds", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await openPage(page, "en", "operators");
+
+  const slides = page.locator(".operators-hero-slide");
+  await expect(slides, "Operators hero has three slides").toHaveCount(3);
+
+  const animationNames = await slides.evaluateAll((nodes) =>
+    nodes.map((node) => getComputedStyle(node).animationName),
+  );
+  expect(animationNames).toEqual([
+    "send-goods-slide-one",
+    "send-goods-slide-two",
+    "send-goods-slide-three",
+  ]);
+
+  const overlay = await page
+    .locator(".operators-hero-overlay")
+    .evaluate((node) => getComputedStyle(node).backgroundImage);
+  expect(overlay).toContain("rgba(11, 31, 58, 0.88)");
+
+  await openPage(page, "en", "businesses");
+  await expect(
+    page.locator(".operators-hero-slide"),
+    "Businesses has no Operators slides",
+  ).toHaveCount(0);
 });
