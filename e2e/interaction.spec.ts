@@ -312,3 +312,95 @@ test.describe("FAQ disclosure", () => {
       .not.toBe(defaultBackground);
   });
 });
+
+test.describe("Stage 3B accessible tabs", () => {
+  async function openTabs(page: Page, path: string) {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto(path, { waitUntil: "load" });
+    await page.evaluate(() => document.fonts.ready);
+  }
+
+  test("how it works switches with mouse and arrow keys", async ({ page }) => {
+    await openTabs(page, "/en/how-it-works/");
+
+    const tablist = page.getByRole("tablist");
+    await expect(tablist).toBeVisible();
+    const tabs = page.getByRole("tab");
+    await expect(tabs).toHaveCount(2);
+    await expect(tabs.first()).toHaveAttribute("aria-selected", "true");
+
+    const panels = page.locator('[role="tabpanel"]');
+    await expect(panels).toHaveCount(2);
+    expect(
+      await panels.evaluateAll((nodes) => nodes.map((node) => (node as HTMLElement).hidden)),
+    ).toEqual([false, true]);
+
+    await tabs.nth(1).click();
+    await expect(tabs.nth(1)).toHaveAttribute("aria-selected", "true");
+    expect(
+      await panels.evaluateAll((nodes) => nodes.map((node) => (node as HTMLElement).hidden)),
+    ).toEqual([true, false]);
+
+    await tabs.nth(1).focus();
+    await page.keyboard.press("ArrowRight");
+    await expect(tabs.first()).toHaveAttribute("aria-selected", "true");
+    await expect(tabs.first()).toBeFocused();
+    await page.keyboard.press("ArrowLeft");
+    await expect(tabs.nth(1)).toHaveAttribute("aria-selected", "true");
+    await expect(tabs.nth(1)).toBeFocused();
+    await page.keyboard.press("Home");
+    await expect(tabs.first()).toHaveAttribute("aria-selected", "true");
+    await page.keyboard.press("End");
+    await expect(tabs.nth(1)).toHaveAttribute("aria-selected", "true");
+  });
+
+  test("safety keeps three stages and all panels in the HTML", async ({ page }) => {
+    await openTabs(page, "/en/safety/");
+
+    const tabs = page.getByRole("tab");
+    const panels = page.locator('[role="tabpanel"]');
+    await expect(tabs).toHaveCount(3);
+    await expect(panels).toHaveCount(3);
+
+    for (const index of [0, 1, 2]) {
+      await tabs.nth(index).click();
+      const hidden = await panels.evaluateAll((nodes) =>
+        nodes.map((node) => (node as HTMLElement).hidden),
+      );
+      expect(hidden[index]).toBe(false);
+      expect(hidden.filter((item) => !item)).toHaveLength(1);
+    }
+
+    await tabs.nth(2).focus();
+    await page.keyboard.press("ArrowRight");
+    await expect(tabs.first()).toHaveAttribute("aria-selected", "true");
+  });
+});
+
+test.describe("Stage 3B FAQ disclosures", () => {
+  test("answers stay in HTML and open with keyboard", async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto("/en/faq/", { waitUntil: "load" });
+    await page.evaluate(() => document.fonts.ready);
+
+    const first = page.locator("#faq-general button").first();
+    const panelId = await first.getAttribute("aria-controls");
+    expect(panelId).toBeTruthy();
+
+    await expect(first).toHaveAttribute("aria-expanded", "false");
+    const panel = page.locator(`#${panelId}`);
+    await expect(panel).toBeAttached();
+    expect(await panel.evaluate((node) => (node as HTMLElement).hidden)).toBe(true);
+
+    await first.click();
+    await expect(first).toHaveAttribute("aria-expanded", "true");
+    expect(await panel.evaluate((node) => (node as HTMLElement).hidden)).toBe(false);
+    await expect(panel).toContainText("trusted digital bridge");
+
+    await first.focus();
+    await page.keyboard.press("Enter");
+    await expect(first).toHaveAttribute("aria-expanded", "false");
+    await page.keyboard.press("Space");
+    await expect(first).toHaveAttribute("aria-expanded", "true");
+  });
+});
