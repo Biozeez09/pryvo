@@ -64,7 +64,6 @@ The home about image must be a real licensed photo. A 4:5 crop is used in the sp
 | Home, safety     | `/media/home/pryvo-safety.avif`      | 1200x900, under 140KB  | `media.homeSafety`     | Nigerian woman using phone; passenger phone Nigeria; Nigerian family travel       |
 | Travel page      | `/media/pages/pryvo-travel.avif`     | 1600x1000, under 160KB | `media.travelHero`     | Lagos bus passengers; Nigerian intercity bus; Nigerian commuters                  |
 | Safety page      | `/media/pages/pryvo-safety.avif`     | 1600x1000, under 160KB | `media.safetyHero`     | Nigerian passenger phone; safe journey Nigeria; Nigerian family travel            |
-| About page       | `/media/pages/pryvo-about.avif`      | 1600x1000, under 160KB | `media.aboutHero`      | Nigerian people city; Nigerian market; Nigeria street life                        |
 | Open Graph card  | `/media/og/pryvo-og.png`             | 1200x630, under 300KB  | `media.ogDefault`      | None, design a branded card                                                       |
 
 ## Home photography supplied in this phase
@@ -74,7 +73,7 @@ The home about image must be a real licensed photo. A 4:5 crop is used in the sp
 | Home, empty seats   | `/images/every-empty-seat.jpg`  | 5760x3840 JPEG | `media.home.emptySeats`  | `media.homeEmptySeats`   | Wired from `media.generated.json`. Licence, source, contributor and model release still need owner records. |
 | Home, whole journey | `/images/the-whole-journey.jpg` | 5437x3987 JPEG | `media.home.appCustomer` | `media.homeWholeJourney` | Wired from `media.generated.json`. Licence, source, contributor and model release still need owner records. |
 
-Both files are served exactly as supplied. No derivative, crop or replacement image was added. The seat photo uses a 3:2 frame with `object-cover` so the composition stays clean. The journey photo uses its natural ratio with `object-contain` so no side is cut off.
+Both files were recompressed in place in Stage 3B and keep their original filenames. Their 960px derivatives are listed in the Stage 3B section below. The seat photo uses a 3:2 frame with `object-cover` so the composition stays clean. The journey photo uses its natural ratio with `object-contain` so no side is cut off.
 
 ## Travel photography supplied in this phase
 
@@ -149,6 +148,21 @@ The customer preview now uses the supplied whole journey photo above. The operat
 | App, operator preview | `/media/home/pryvo-app-operator.webp` | 1200x1500, under 160KB | 4:5    | `media.homeAppOperator` | Nigerian operator checking a trip on a low cost Android phone at a vehicle park or loading bay. Show empty seats and spare cargo, no Pryvo clothing, logos, plates, prices, ratings or dates. |
 
 Keep the phone as the visual anchor in the operator frame. Leave clear space around the device for the dashed route overlay. Record the source URL, licence, contributor and model release in `docs/LICENSES.md` before setting that slot to `available: true`.
+
+## Stage 3B page hero photography
+
+The How it works slides use the supplied `how-work-bg*.jpg` files. The Safety slides use the supplied `safety-and-trust-bg*.jpg` files. The About slides use the supplied `about-bg1.jpg` and `about-bg2.jpg` files. The requested filename pattern did not match every supplied file, so the supplied names were kept and mapped in `src/config/media.generated.json`. FAQ, contact, privacy and terms still use the navy route hero background with no broken image request.
+
+| Page | Full files | 960 files | Full bytes | 960 bytes | Metadata found | Status |
+| ---- | ---------- | --------- | ---------- | --------- | -------------- | ------ |
+| How it works | `/images/how-work-bg1.jpg`, `how-work-bg2.jpg`, `how-work-bg3.jpg` | Matching `-960.jpg` variants | 170,717, 148,308, 129,252 | 162,281, 90,967, 140,861 | `how-work-bg2.jpg` had EXIF, removed | Source URL, licence and release pending owner |
+| Safety | `/images/safety-and-trust-bg1.jpg`, `safety-and-trust-bg2.jpg`, `safety-and-trust-bg3.jpg` | Matching `-960.jpg` variants | 122,016, 126,747, 112,557 | 80,296, 81,973, 74,564 | None reported by `sharp`, verified absent after processing | Source URL, licence and release pending owner |
+| About | `/images/about-bg1.jpg`, `/images/about-bg2.jpg` | Matching `-960.jpg` variants | 177,675, 103,678 | 120,067, 69,197 | None reported by `sharp`, verified absent after processing | Source URL, licence and release pending owner |
+| Home | `/images/every-empty-seat.jpg`, `/images/the-whole-journey.jpg` | Matching `-960.jpg` variants | 338,466, 389,598 | 82,679, 107,068 | Both had EXIF, IPTC and XMP, removed | Recompressed in place, licence pending owner |
+
+Originals were copied to the git ignored `media-source/images/` folder before any processing. Every processed file is progressive JPEG, has a maximum width of 1920px and is under 1 MB. All 960 variants are under 250 KB. `docs/page-hero-images.json` records real dimensions, byte sizes, quality settings and metadata findings.
+
+The shared `PageHeroBackground` component runs 6.5s per slide, a 1350ms crossfade and a scale from 1 to 1.06. The navy overlay uses rgba(11, 31, 58, 0.88) to rgba(11, 31, 58, 0.68) and mirrors in RTL. Reduced motion, Data Saver and slow-2g or 2g hold on slide 1. Slides pause when the page is hidden or the hero leaves the viewport. A pause button appears only for animated multi slide heroes.
 
 ## Notes for the media owner
 
