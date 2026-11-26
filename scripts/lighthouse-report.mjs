@@ -17,6 +17,13 @@ const urls = [
   "/en/travel/",
   "/en/send-goods/",
   "/en/businesses/",
+  "/en/how-it-works/",
+  "/en/safety/",
+  "/en/about/",
+  "/en/faq/",
+  "/en/contact/",
+  "/en/privacy/",
+  "/en/terms/",
 ];
 
 function fail(message) {

@@ -68,6 +68,16 @@ function focusFor(key) {
   if (key.startsWith("footer.")) return "Footer wording. Check legal and contact accuracy.";
   if (/^pages\.sendGoods\.process\.(summary|steps\.[a-z]+\.checkpoint)\./.test(key))
     return "Stage 3B dispatch journey copy. Native review needed. Checkpoint lines must stay planned, with no fake tracking codes, prices or live delivery claims.";
+  if (/^meta\.pages\./.test(key))
+    return "Stage 3B page metadata. Check title length, accuracy and the pre-launch wording. Each page needs a unique localized title and description.";
+  if (/^pages\.(howItWorks|safety|about|faq|contact)\./.test(key))
+    return "Stage 3B content copy. Native review needed. Keep every step, label and answer honest about the pre-launch state. No prices, dates, statistics, testimonials or live claims.";
+  if (/^pages\.(privacy|terms)\./.test(key))
+    return "Stage 3B legal draft. A Nigerian lawyer and a native speaker must review it before launch. Keep the last updated placeholder and the draft notice.";
+  if (/^media\.(howItWorksBg|safetyAndTrustBg)/.test(key))
+    return "Stage 3B decorative hero alt text. The owner must confirm each description and release status. Native reviewers must check wording before launch.";
+  if (/^common\.(pauseSlides|playSlides)$/.test(key))
+    return "Stage 3B hero control label. Keep it short and clear for a large tap target.";
   if (/^pages\.(operators|travel|sendGoods|businesses)\./.test(key))
     return "Stage 3A core page copy. Native review needed. Keep Planned and Needs owner decision wording. No prices, dates, partner names, testimonials or live claims.";
   if (key.startsWith("pages.")) return "Page heading and lead. Must not imply the feature is live.";
@@ -124,6 +134,12 @@ const lines = [
   "- Phase 1 Send Goods and Operators photos: `media.howADeliveryWorks`, `media.operatorBg1`, `media.operatorBg2` and `media.operatorBg3` use factual fallback alt text written without inspecting the supplied photo contents. The owner must confirm each description and the native reviewers must check the Hausa and Arabic wording.",
   "- Phase 1 Businesses photos: `media.businessesBg1`, `media.businessesBg2` and `media.corporateTransport` use factual fallback alt text written without inspecting the supplied photo contents. The owner must confirm each description and the native reviewers must check the Hausa and Arabic wording.",
   "- Stage 3B dispatch journey: `pages.sendGoods.process.steps.*.checkpoint` and `pages.sendGoods.process.summary.*` are planned checkpoint labels. Native reviewers must confirm that no wording implies live tracking, a live receipt or a confirmed payment rule.",
+  "- Stage 3B new pages: the How it works, Safety, About, FAQ, Contact, Privacy and Terms copy is a draft in all three locales. Every step, status, answer and roadmap line must stay Planned or Needs owner decision. No price, date, statistic, testimonial, partner logo or launch promise may be added.",
+  "- Stage 3B safety: the nine checks and five status pairs are drafts. The owner must confirm the evidence and rules, and a native reviewer must check that no wording says any operator is verified today.",
+  "- Stage 3B FAQ: the twelve answers are reused across topic groups. Each answer appears once in the source catalogue and must stay consistent wherever it is shown.",
+  "- Stage 3B legal drafts: `pages.privacy.*` and `pages.terms.*` describe only this pre-launch website and must be reviewed by a Nigerian lawyer before launch. Keep the last updated placeholder.",
+  "- Stage 3B hero images: `media.howItWorksBg*` and `media.safetyAndTrustBg*` are decorative. The owner must confirm each factual description and image release before launch.",
+  "- Stage 3B Arabic layout: route timelines, status lists and document tables of contents must mirror in RTL. Logical properties and the `rtl-flip` helper are used, but a native reviewer must check the rendered result.",
   "- Stage 3A Arabic layout: route timelines, comparison bars and status lists must mirror in RTL. Logical properties and the `rtl-flip` helper are used, but a native reviewer must check the rendered result.",
   "",
   `## Every key (${rows.length} keys)`,
