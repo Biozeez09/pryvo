@@ -2,34 +2,57 @@ import { ArrowRight } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 
 import { Button } from "@/components/ui/button";
-import { Card } from "@/components/ui/card";
 import { Container } from "@/components/ui/container";
+import { RouteLine, RouteNode } from "@/components/ui/route";
+import { Section } from "@/components/ui/section";
+
+const recoveryLinks = [
+  { key: "ctaHome", href: "/" },
+  { key: "ctaTravel", href: "/travel" },
+  { key: "ctaOperators", href: "/operators" },
+  { key: "ctaContact", href: "/contact" },
+] as const;
 
 export async function NotFoundContent() {
   const t = await getTranslations("notFound");
   const tCommon = await getTranslations("common");
 
   return (
-    <div className="bg-surface pt-28 pb-20 md:pt-32">
+    <Section aria-labelledby="not-found-title" className="pt-24 pb-20 md:pt-28">
       <Container>
-        <div className="mx-auto max-w-2xl text-center">
-          <p className="font-heading text-brand-secondary text-6xl font-semibold">404</p>
-          <h1 className="type-h2 text-text mt-4">{t("title")}</h1>
-          <p className="type-body text-muted mt-4">{t("description")}</p>
-        </div>
-        <Card className="mx-auto mt-10 max-w-xl">
-          <div className="flex flex-col gap-3 sm:flex-row sm:justify-center">
-            <Button href="/">
-              {t("ctaHome")}
-              <ArrowRight className="rtl-flip size-5" aria-hidden="true" />
-            </Button>
-            <Button href="/waitlist" variant="primary">
-              {t("ctaWaitlist")}
-            </Button>
+        <div className="mx-auto max-w-3xl">
+          <p className="font-heading text-brand-secondary text-5xl font-semibold">404</p>
+          <h1 id="not-found-title" className="type-h2 text-text mt-4">
+            {t("title")}
+          </h1>
+          <p className="type-lead text-muted mt-4">{t("description")}</p>
+          <p className="type-body text-muted mt-3">{tCommon("preLaunch")}</p>
+
+          <div className="mt-10 flex items-center gap-3" aria-hidden="true">
+            <RouteNode />
+            <RouteLine className="flex-1" />
+            <RouteNode />
           </div>
-          <p className="type-body text-muted mt-6 text-center">{tCommon("preLaunch")}</p>
-        </Card>
+
+          <nav aria-label={tCommon("backHome")} className="mt-6">
+            <ul className="grid gap-3 sm:grid-cols-2">
+              {recoveryLinks.map((link, index) => (
+                <li key={link.href}>
+                  <Button
+                    href={link.href}
+                    variant={index === 0 ? "primary" : "outline"}
+                    size="lg"
+                    fullWidth
+                  >
+                    {t(link.key)}
+                    <ArrowRight className="rtl-flip size-5" aria-hidden="true" />
+                  </Button>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        </div>
       </Container>
-    </div>
+    </Section>
   );
 }

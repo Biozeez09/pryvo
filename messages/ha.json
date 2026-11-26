@@ -8,6 +8,36 @@
     "notFound": {
       "title": "Ba a sami shafin ba",
       "description": "Shafin da kake nema babu shi."
+    },
+    "pages": {
+      "howItWorks": {
+        "title": "Yadda aka tsara Pryvo | Pryvo",
+        "description": "Duba tafiyar matafiya da masu aiki da aka shirya. Pryvo yana shirye-shirye kuma ba a buɗe ajiyar tafiya ba tukuna."
+      },
+      "safety": {
+        "title": "Amincewa da amana | Pryvo",
+        "description": "Duba matakan dubawa, bayanan tafiya da tallafin da aka shirya. Babu tabbatarwa ko bin tafiya da ke aiki yanzu."
+      },
+      "about": {
+        "title": "Game da Pryvo | Pryvo",
+        "description": "Karanta dalilin gina Pryvo, ƙa'idodin da ke jagorantar aikin da matakan da aka shirya na gaba."
+      },
+      "faq": {
+        "title": "Tambayoyi kafin ƙaddamarwa | Pryvo",
+        "description": "Amsoshi bayyanannu game da Pryvo a yau, abin da aka shirya da abin da ke buƙatar yanke shawara."
+      },
+      "contact": {
+        "title": "Tuntuɓi Pryvo | Pryvo",
+        "description": "Duba hanyoyin tuntuɓar da aka buga da hanyoyin da ke buɗe yayin da Pryvo ke shirye-shirye."
+      },
+      "privacy": {
+        "title": "Daftarin sanarwar sirri | Pryvo",
+        "description": "Daftarin sanarwar sirri ga wannan shafin na shirye-shirye. Lauyan Najeriya dole ne ya duba shi kafin ƙaddamarwa."
+      },
+      "terms": {
+        "title": "Daftarin sharuddan amfani | Pryvo",
+        "description": "Daftarin sharuddan amfani ga wannan shafin na shirye-shirye. Lauyan Najeriya dole ne ya duba shi kafin ƙaddamarwa."
+      }
     }
   },
   "common": {
@@ -31,7 +61,9 @@
     "preLaunch": "Pryvo na shirin ƙaddamarwa",
     "backHome": "Koma gida",
     "loading": "Ana lodawa",
-    "externalLink": "Yana buɗewa a sabon shafi"
+    "externalLink": "Yana buɗewa a sabon shafi",
+    "pauseSlides": "Dakatar da hotunan baya",
+    "playSlides": "Ci gaba da hotunan baya"
   },
   "nav": {
     "travel": "Tafiya",
@@ -91,7 +123,13 @@
     "operatorBg3": "Masu sufuri da motocinsu a kan hanya a Najeriya.",
     "businessesBg1": "Motar jigilar ma'aikatan kamfani a kan hanya a Najeriya.",
     "businessesBg2": "Motocin jigilar kasuwanci a kan hanya a Najeriya.",
-    "corporateTransport": "Ayyukan jigilar kamfani da kayan kasuwanci a Najeriya."
+    "corporateTransport": "Ayyukan jigilar kamfani da kayan kasuwanci a Najeriya.",
+    "howItWorksBg1": "Kujerun fasinja a cikin abin hawa, ana amfani da su azaman hoton baya na ado.",
+    "howItWorksBg2": "Motoci a tsayawar hanya, ana amfani da su azaman hoton baya na ado.",
+    "howItWorksBg3": "Hoton tafiya a hanya, ana amfani da shi azaman hoton baya na ado.",
+    "safetyAndTrustBg1": "Motocin kasuwanci a tsayawar hanya, ana amfani da su azaman hoton baya na ado.",
+    "safetyAndTrustBg2": "Hoton sufuri da mutane kusa, ana amfani da shi azaman hoton baya na ado.",
+    "safetyAndTrustBg3": "Motoci a hanya a Najeriya, ana amfani da su azaman hoton baya na ado."
   },
   "home": {
     "about": {
@@ -386,7 +424,7 @@
     "ctaSecondary": "Zama abokin kafa"
   },
   "footer": {
-    "tagline": "Wuri ɗaya amintacce don mutane, kaya da ayyuka a faɗin Najeriya.",
+    "brandHome": "Gidan Pryvo",
     "status": "Pryvo na shirin ƙaddamarwa. Shiga jerin jira don samun labarai.",
     "contact": "Tuntuɓe mu",
     "email": "Imel",
@@ -815,24 +853,351 @@
       }
     },
     "howItWorks": {
-      "title": "Yadda yake aiki",
-      "lead": "Zaɓi abin da kake son motsawa, kwatanta zaɓuɓɓuka, biya cikin aminci, sannan ka bi diddigin tafiya."
+      "title": "Yadda aka tsara Pryvo zai yi aiki",
+      "lead": "Hanyoyi biyu masu sauƙi, tafiya ɗaya bayyananniya. An tsara yin booking, bin diddigin tafiya da biyan kuɗi, amma ba su aiki yanzu ba.",
+      "process": {
+        "title": "Dubi tafiyar kafin a buɗe ta",
+        "lead": "Zaɓi hanyar da ta dace da kai. Kowane mataki shiri ne da aka tsara, ba fasalin da ke aiki ba.",
+        "label": "Zaɓi nau'in tafiya",
+        "travellers": {
+          "label": "Ga matafiya",
+          "heading": "Tafiyar matafiyi",
+          "note": "Ba a tabbatar da farashi, kwanaki ko hanyoyi ba tukuna.",
+          "steps": {
+            "one": {
+              "title": "Zaɓi abin da za ka matsar",
+              "body": "Zaɓi kujera ko kaya, sannan duba zaɓuɓɓukan da aka tsara don wannan hanya."
+            },
+            "two": {
+              "title": "Kwatanta kafin ka tabbatar",
+              "body": "Za a nuna bayanan tafiya da farashi kafin ka tabbatar. Farashin ba na ƙarshe ba ne tukuna."
+            },
+            "three": {
+              "title": "Tabbatar kuma ka shirya",
+              "body": "Lokacin da booking ya buɗe, za ka tabbatar da tafiya kuma ka ga inda za a haɗu."
+            },
+            "four": {
+              "title": "Bi diddigin tafiya",
+              "body": "An tsara bin diddigin tafiya kai tsaye da raba ta da wanda ka amince da shi."
+            },
+            "five": {
+              "title": "Gama a wuri ɗaya",
+              "body": "An tsara takardun biya da taimako su kasance tare da tafiyar."
+            }
+          }
+        },
+        "operators": {
+          "label": "Ga masu aiki",
+          "heading": "Tafiyar mai aiki",
+          "note": "Kuɗin shiga, lokacin biya da ka'idojin amincewa suna buƙatar yanke shawara daga mai kamfanin.",
+          "steps": {
+            "one": {
+              "title": "Nuna sha'awar shiga",
+              "body": "Yi amfani da shafin rajistar masu aiki. Ba a buga cikakkun sharuɗɗa ba tukuna."
+            },
+            "two": {
+              "title": "Raba hanyarka",
+              "body": "Za a jera tafiye tafiye da kujerun da aka tsara don dubawa."
+            },
+            "three": {
+              "title": "Duba kowane buƙatu",
+              "body": "An tsara masu aiki su tabbatar da kowane booking kafin tafiya ta fara."
+            },
+            "four": {
+              "title": "Gudanar da tafiya",
+              "body": "An tsara bayanan tafiya a cikin app na masu aiki, wanda bai samu ba tukuna."
+            },
+            "five": {
+              "title": "Ajiye bayanai",
+              "body": "An tsara bayanan tafiya da biya su kasance a wuri ɗaya."
+            }
+          }
+        }
+      },
+      "next": {
+        "title": "Zaɓi mataki na gaba",
+        "lead": "Pryvo yana shirin buɗewa. Waɗannan hanyoyin suna don nuna sha'awa da samun labarai, ba don yin booking ba.",
+        "travellerCta": "Shiga jerin sanarwa",
+        "operatorCta": "Yi rajista a matsayin mai aiki",
+        "note": "Babu booking, biya ko bin diddigin da ke aiki yau."
+      }
     },
     "safety": {
-      "title": "Tsaro da amana",
-      "lead": "Tabbatar da masu sufuri, bin diddigin tafiya, raba tafiya da shaidar dijital."
+      "title": "Aminci da amana, tun daga farko",
+      "lead": "Tsarin da aka tsara don dubawa, bayanan tafiya da taimako. Babu tabbatarwa, booking ko bin diddigin da ke aiki yau.",
+      "review": {
+        "title": "Yadda aka tsara dubawa",
+        "lead": "Matakai tara a cikin matakai uku. Shaidu da ka'idoji na ƙarshe suna buƙatar amincewar mai kamfanin.",
+        "label": "Zaɓi matakin aminci",
+        "before": {
+          "label": "Kafin",
+          "heading": "Kafin tafiya",
+          "steps": {
+            "one": {
+              "title": "An tsara duban mai aiki",
+              "body": "An tsara duba asali da takardu kafin amincewa."
+            },
+            "two": {
+              "title": "An tsara bayanan abin hawa",
+              "body": "An tsara duba bayanan abin hawa kafin a jera tafiya."
+            },
+            "three": {
+              "title": "Bayanan tafiya a bayyane",
+              "body": "Za a nuna wurin tashi, inda ake zuwa da hanya kafin tabbatarwa."
+            }
+          }
+        },
+        "during": {
+          "label": "Lokacin",
+          "heading": "Lokacin tafiya",
+          "steps": {
+            "four": {
+              "title": "Tabbatar da tafiya",
+              "body": "An tsara masu aiki su tabbatar da kowace tafiya kafin ta fara."
+            },
+            "five": {
+              "title": "Bi hanya",
+              "body": "An tsara bin diddigin tafiya kai tsaye da hanyar da ke nuna ci gaba."
+            },
+            "six": {
+              "title": "Raba tafiya",
+              "body": "An tsara raba tafiya da wanda ka amince da shi."
+            }
+          }
+        },
+        "after": {
+          "label": "Bayan",
+          "heading": "Bayan tafiya",
+          "steps": {
+            "seven": {
+              "title": "An ajiye takardar biya",
+              "body": "An tsara takardun biya su kasance tare da bayanan tafiya."
+            },
+            "eight": {
+              "title": "Rahoto game da matsala",
+              "body": "An tsara kayan rahoto don matsalolin bayan tafiya."
+            },
+            "nine": {
+              "title": "Taimako ya biya",
+              "body": "An tsara dubawar taimako. Ba a tabbatar da lokacin amsa ba."
+            }
+          }
+        }
+      },
+      "statuses": {
+        "title": "Matsayi biyar da aka tsara",
+        "lead": "Kowane matsayi yana da kalma da alama don fahimta mai sauƙi. Mai kamfanin zai tabbatar da lakabi da ka'idoji na ƙarshe.",
+        "verified": {
+          "title": "An tabbatar",
+          "body": "Matsayin da aka tsara bayan an gama dubawa da aka amince da shi."
+        },
+        "pending": {
+          "title": "Ana jira",
+          "body": "Dubawa bai cika ba. Mai kamfanin zai tabbatar da bayanai."
+        },
+        "expiring": {
+          "title": "Zai ƙare",
+          "body": "Tunatarwa da aka tsara cewa takarda tana buƙatar dubawa."
+        },
+        "expired": {
+          "title": "Ya ƙare",
+          "body": "Ba a ƙara karɓar takardar ba. Mai kamfanin zai tabbatar da ka'idoji."
+        },
+        "rejected": {
+          "title": "Ba a amince ba",
+          "body": "Aikace aikacen bai cika dubawa ba. Mai kamfanin zai tabbatar da ka'idojin daukaka kara."
+        },
+        "note": "Waɗannan lakabi suna bayyana tsarin da aka tsara. Ba su nufin cewa an tabbatar da kowane mai aiki yau ba."
+      },
+      "final": {
+        "title": "Tambayi game da aminci",
+        "lead": "Karanta cikakkun amsoshi ko tuntubi ƙungiyar. Babu tafiya ko biya da ke aiki yau.",
+        "contactCta": "Tuntubi Pryvo",
+        "faqCta": "Karanta tambayoyin",
+        "note": "Pryvo yana shirin buɗewa."
+      }
     },
     "about": {
-      "title": "Game da mu",
-      "lead": "Pryvo shine amintaccen gada tsakanin mutanen da suke son motsa wani abu da masu sufuri da aka tabbatar."
+      "title": "Game da Pryvo",
+      "lead": "Gada aminci da aka gina don matsar da abubuwa a Najeriya. Pryvo yana shirin buɗewa kuma ba kamfanin sufuri ba ne.",
+      "story": {
+        "title": "Dalilin da ya sa muke gina Pryvo",
+        "lead": "Sabon ra'ayi mai sauƙi, ana gina shi a hankali kafin a buɗe komai.",
+        "missionLabel": "Manufa",
+        "mission": "Sanya matsar da abu a Najeriya ta zama mai sauƙi, bayyananniya da aminci.",
+        "p1": "Ana gina Pryvo a matsayin gada ta dijital aminci tsakanin mutanen da ke buƙatar matsar da abu da masu aikin da za su iya matsar da shi. Mutane, kaya, kayayyakin kasuwanci da manya manyan kaya duk suna buƙatar hanya bayyananniya don shiryawa da bin diddigi.",
+        "p2": "Ba mu da kamfanin sufuri. Tsarin shine a haɗa amintattun masu aiki, bayanan tafiya bayyanannu da wuri ɗaya don biya da bayanai a cikin kwarewa ɗaya.",
+        "p3": "A yau shafin yana shirin buɗewa. Babu asusu, booking ko biya. Aikin yanzu shine tsara dubawa, apps da tsarin taimako kafin buɗewa."
+      },
+      "values": {
+        "title": "Ƙimar da ke jagorantar ginin",
+        "lead": "Kalmomi uku da muke amfani da su don gwada kowane fasalin da aka tsara.",
+        "reliable": {
+          "title": "Abin dogaro",
+          "body": "An tsara tabbatarwa da bayanan inda ake haɗuwa don kowace tafiya."
+        },
+        "confident": {
+          "title": "Kwarin gwiwa",
+          "body": "An tsara bayanai da takardun biya su kasance masu sauƙin samu kafin da bayan tafiya."
+        },
+        "trustworthy": {
+          "title": "Aminci",
+          "body": "An tsara dubawa da rahoton matsaloli, amma ka'idoji na ƙarshe suna buƙatar tabbatarwa."
+        }
+      },
+      "roadmap": {
+        "title": "Yanzu, gaba, daga baya",
+        "lead": "Matakai uku ba tare da sanar da kwanaki ba har sai kowanne ya shirya.",
+        "now": {
+          "title": "Yanzu",
+          "body": "Tsara ainihin kwarewar booking, bin diddigin tafiya da biya."
+        },
+        "next": {
+          "title": "Gaba",
+          "body": "Ƙara hanyoyi, masu aiki da kayan kasuwanci bayan dubawa."
+        },
+        "then": {
+          "title": "Daga baya",
+          "body": "Fadada a Najeriya tare da lada da sabbin ayyuka."
+        }
+      },
+      "final": {
+        "title": "Shiga cikin tattaunawar farko",
+        "lead": "Bi labaran buɗewa ko nuna sha'awar zama mai aiki. Babu ɗayan waɗannan da ke ƙirƙirar asusu yau.",
+        "waitlistCta": "Shiga jerin sanarwa",
+        "operatorCta": "Yi rajista a matsayin mai aiki",
+        "note": "Ba a sanar da ranar buɗewa ba."
+      }
     },
     "faq": {
-      "title": "Tambayoyi",
-      "lead": "Amsoshin tambayoyin da mutane ke yi kafin ƙaddamarwa."
+      "title": "Tambayoyi kafin buɗewa",
+      "lead": "Amsoshi bayyananniya game da Pryvo a yau, abin da aka tsara da abin da ke buƙatar yanke shawara.",
+      "groups": {
+        "title": "Tambayoyi ta jigo",
+        "lead": "Yi amfani da hanyoyin cikin shafin don zuwa jigo. Kowane amsa yana nan a cikin shafin.",
+        "tocLabel": "Jigogin tambayoyi",
+        "general": {
+          "label": "Gama gari da buɗewa",
+          "items": {
+            "item1": "what",
+            "item2": "live",
+            "item3": "launch",
+            "item4": "where"
+          }
+        },
+        "travellers": {
+          "label": "Matafiya da kaya",
+          "items": {
+            "item1": "cost",
+            "item2": "payments",
+            "item3": "tracking",
+            "item4": "languages"
+          }
+        },
+        "operators": {
+          "label": "Masu aiki da kasuwanci",
+          "items": {
+            "item1": "verification",
+            "item2": "business",
+            "item3": "join",
+            "item4": "fee"
+          }
+        },
+        "note": "Babu amsa da ke nuna cewa booking, biya ko bin diddigin yana aiki."
+      },
+      "final": {
+        "title": "Kuna buƙatar amsa?",
+        "lead": "Karanta shafin aminci ko tuntubi ƙungiyar. Babu fom ɗin tuntuɓa da ke aiki yau.",
+        "safetyCta": "Karanta game da aminci",
+        "contactCta": "Tuntubi Pryvo",
+        "note": "Pryvo yana shirin buɗewa."
+      },
+      "answers": {
+        "what": {
+          "question": "Menene Pryvo?",
+          "answer": "Ana gina Pryvo a matsayin amintaccen gada ta dijital tsakanin mutanen da ke son motsa wani abu da kuma ƙwararrun masu sufuri da za su iya yin hakan. Ba mu da kamfanin sufuri."
+        },
+        "live": {
+          "question": "An ƙaddamar da Pryvo yet?",
+          "answer": "A'a. Pryvo yana shirin ƙaddamarwa. Har yanzu babu yin rajista, bin diddigin tafiya ko biya. Shiga jerin jira don sabuntawa."
+        },
+        "launch": {
+          "question": "Yaushe Pryvo zai fara?",
+          "answer": "Ba mu sanya ranar ƙaddamarwa ta jama'a ba. Shiga jerin jira kuma za mu gaya maka idan rijista ta buɗe."
+        },
+        "where": {
+          "question": "A ina ne Pryvo zai fara ƙaddamarwa?",
+          "answer": "Ba a tabbatar da birni na farko da hanyar farko ba. Za mu wallafa su idan shawarar ta ƙare."
+        },
+        "cost": {
+          "question": "Nawa ne kuɗin tafiya ko aika kaya?",
+          "answer": "Farashi, kuɗi da hukuma ba su ƙare ba. Za ka ga farashi kafin ka tabbatar da wani abu."
+        },
+        "payments": {
+          "question": "Yaya biyan kuɗi zai kasance?",
+          "answer": "Ana shirin biyan kuɗi. Za mu bayyana hanyoyin da ake da su, rasit da ka'idojin mayarwa kafin ƙaddamarwa."
+        },
+        "tracking": {
+          "question": "Zan iya bin tafiya ko fakiti?",
+          "answer": "Ana shirin bin tafiye-tafiye da fakiti. Raba tafiya da wanda ka amince da shi ma ana shirinsa."
+        },
+        "languages": {
+          "question": "Wadanne harshe ake tallafawa?",
+          "answer": "Ana gina shafin da Turanci, Hausa da Larabci. Shafukan Larabci suna amfani da tsari na dama zuwa hagu. Har yanzu ana duba rubutun Hausa da Larabci."
+        },
+        "verification": {
+          "question": "Yaya ake tabbatar da masu sufuri?",
+          "answer": "Muna shirin bincika suna, takardu da bayanan mota kafin amincewa. Matakan ƙarshe suna buƙatar tabbatarwa daga mai shi."
+        },
+        "business": {
+          "question": "Kasuwancina zai iya samun daftari?",
+          "answer": "An shirya daftari da kula da asusu na musamman ga asusun kasuwanci. Bayanan ba su ƙare ba."
+        },
+        "join": {
+          "question": "Yaya zan shiga a matsayin mai jigila?",
+          "answer": "Yi amfani da shafin rijista na farko don nuna sha'awa. Kuɗin hukumar, lokacin biya da amfanin abokin tarayya na farko suna buƙatar tabbatarwa daga mai shi."
+        },
+        "fee": {
+          "question": "Akwai kuɗi ga masu sufuri?",
+          "answer": "Har yanzu ba a tabbatar da kuɗin shiga da tsarin kwamiti ba. Mai kamfanin zai yanke shawara kafin ƙaddamarwa. Yi rajista kuma za mu sanar da sharuɗɗan ƙarshe."
+        }
+      }
     },
     "contact": {
-      "title": "Tuntuɓe mu",
-      "lead": "Kana da tambaya? Aiko mana da saƙo, za mu amsa da zarar mun iya."
+      "title": "Tuntubi Pryvo",
+      "lead": "Ba a buga hanyar tuntuɓa ba tukuna. Yi amfani da ɗaya daga cikin hanyoyin da ke ƙasa yayin da Pryvo ke shirin buɗewa.",
+      "channels": {
+        "title": "Hanyoyin da aka buga",
+        "lead": "Muna nuna hanyoyin da mai kamfanin ya tabbatar kawai.",
+        "email": "Imel",
+        "phone": "Wayar tarho",
+        "address": "Adireshi",
+        "social": "Sadarwar zamani",
+        "none": "Ba a buga imel, waya, adireshi ko hanyar sadarwa ba tukuna.",
+        "note": "Wannan shafin bai karɓar saƙonni ba. Babu fom ɗin tuntuɓa da ke aiki."
+      },
+      "paths": {
+        "title": "Hanyoyi uku da za ka iya bi",
+        "lead": "Kowace hanya tana zuwa shafin da ke shirya a yau.",
+        "operator": {
+          "title": "Rajistar masu aiki",
+          "body": "Nuna sha'awarka kuma karanta abin da ke buƙatar yanke shawara."
+        },
+        "business": {
+          "title": "Sufuri na kasuwanci",
+          "body": "Duba zaɓuɓɓukan sufuri da kayan aiki da aka tsara don ƙungiyoyi."
+        },
+        "faq": {
+          "title": "Tambayoyi da amsoshi",
+          "body": "Fara da amsoshin buɗewa, biya da dubawa."
+        }
+      },
+      "final": {
+        "title": "Ka koma nan lokacin da aka tabbatar da bayanai",
+        "lead": "Za a nuna hanyar da aka tabbatar a nan lokacin da mai kamfanin ya buga ta. Har zuwa lokacin, tambayoyin sune mafi bayyanannun tushe.",
+        "faqCta": "Karanta tambayoyin",
+        "note": "Ba a sanar da ranar buɗewa ba."
+      }
     },
     "operatorRegistration": {
       "title": "Rajistar ma'aikacin sufuri",
@@ -843,19 +1208,120 @@
       "lead": "Shiga jerin jira mu sanar da kai lokacin da za a fara karɓar oda."
     },
     "privacy": {
-      "title": "Sirri",
-      "lead": "Ana shirya sanarwar sirrinmu kuma lauya zai duba ta kafin ƙaddamarwa."
+      "title": "Sanarwar sirri, daftarin aiki",
+      "lead": "Daftarin sanarwar sirri don dubawa. Yana bayyana wannan shafin na shirin buɗewa kawai, ba asusu ko tsarin booking na Pryvo da ke aiki ba.",
+      "document": {
+        "title": "Daftarin sanarwar sirri",
+        "lead": "Lauyan Najeriya zai duba wannan daftarin kafin buɗewa. Ba manufofin ƙarshe ba ne.",
+        "draftNotice": "Daftari don dubawan doka. Kada a ɗauka a matsayin cikakkun manufofin sirri.",
+        "lastUpdated": "An sabunta na ƙarshe: za a tabbatar",
+        "tocLabel": "A cikin wannan shafin",
+        "sections": {
+          "who": {
+            "title": "Wanene mu",
+            "p1": "Pryvo yana shirya gada ta dijital don matsar da abubuwa a Najeriya. A yau wannan shafin yana ba da bayanai da shafukan nuna sha'awa na shirin buɗewa.",
+            "p2": "Babu asusu da za a ƙirƙira a nan ga mai aiki, matafiyi ko kasuwanci yau."
+          },
+          "today": {
+            "title": "Abin da wannan shafin ke yi yau",
+            "p1": "Babu asusu kuma babu fom a wannan shafin. Ba ya karɓar booking, biya, saƙonni ko takardun da aka loda.",
+            "p2": "Babu sabis na ƙididdigar ziyara kuma babu mai bin diddigin talla a wannan shafin.",
+            "p3": "Abin da aka adana a cikin burauzarka kawai shine zaɓin launi da zaɓin harshe. Waɗannan zaɓuɓɓuka suna cikin burauzarka kuma wannan shafin bai aika su zuwa Pryvo ba."
+          },
+          "future": {
+            "title": "Abin da za a iya tattarawa daga baya",
+            "p1": "Idan aka ƙara asusu, kayan booking, tabbatarwa ko hanyoyin taimako, manufofin sirri na ƙarshe za su bayyana bayanan da aka tattara da dalilin haka.",
+            "p2": "Dole ne a amince da waɗannan manufofin kafin a buɗe kowane fasali. Ba a ba da alkawarin kwanaki a nan ba."
+          },
+          "use": {
+            "title": "Yadda za a yi amfani da bayanai",
+            "p1": "Dole ne kowane amfani na gaba da bayanan sirri ya sami dalili bayyananne, tushen doka da bayani mai sauƙi a cikin manufofin ƙarshe.",
+            "p2": "Bayanan sirri masu mahimmanci, takardu da bayanan biya za su buƙaci sanarwa dabam, ƙa'idoji masu tsauri da lokacin ajiyewa da aka duba."
+          },
+          "sharing": {
+            "title": "Raba bayanai da ajiyewa",
+            "p1": "Wannan daftarin bai yi iƙirarin cewa ana raba bayanai da abokan hulɗa, masu aiki ko wasu kamfanoni ba. Dole ne a bayyana kuma a amince da duk wannan aikin kafin ya fara.",
+            "p2": "Lokacin ajiyewa da matakan gogewa ba na ƙarshe ba ne kuma suna buƙatar shawarar mai kamfanin da ta doka."
+          },
+          "choices": {
+            "title": "Zaɓuɓɓukanka",
+            "p1": "Za ka iya canza launi da harshe a saman shafin. Za ka iya barin shafin a kowane lokaci.",
+            "p2": "Tambayoyi game da wannan daftarin ya kamata su jira hanyar tuntuɓa da aka buga ko amfani da tambayoyin yayin da Pryvo ke shirin buɗewa."
+          }
+        }
+      },
+      "final": {
+        "title": "Tambayoyi da sabuntawa",
+        "lead": "Za a canza wannan daftarin bayan dubawan doka. Duba tambayoyin don amsoshin shirin buɗewa na yau.",
+        "faqCta": "Karanta tambayoyin",
+        "contactCta": "Shafin tuntuɓa",
+        "note": "An sabunta na ƙarshe: za a tabbatar. Lauyan Najeriya zai duba kafin buɗewa."
+      }
     },
     "terms": {
-      "title": "Sharuɗɗa",
-      "lead": "Ana shirya sharuɗɗan amfani kuma lauya zai duba su kafin ƙaddamarwa."
+      "title": "Sharuɗɗan amfani, daftarin aiki",
+      "lead": "Daftarin sharuɗɗa don dubawa. Yana shafan wannan shafin na shirin buɗewa kawai kuma ba ya ƙirƙirar kwangilar sabis.",
+      "document": {
+        "title": "Daftarin sharuɗɗan amfani",
+        "lead": "Lauyan Najeriya zai duba wannan daftarin kafin buɗewa. Ba yarjejeniyar ƙarshe ba ne.",
+        "draftNotice": "Daftari don dubawan doka. Kada a ɗauka a matsayin sharuɗɗan ƙarshe.",
+        "lastUpdated": "An sabunta na ƙarshe: za a tabbatar",
+        "tocLabel": "A cikin wannan shafin",
+        "sections": {
+          "site": {
+            "title": "Amfani da wannan shafin",
+            "p1": "Wannan shafin yana ba da bayanai game da sabis da ake shiryawa. Za ka iya karanta shafukan kuma ka raba su don samun bayanai.",
+            "p2": "Babu asusu kuma babu fom a wannan shafin. Ba ya karɓar booking, biya, saƙonni ko takardun da aka loda."
+          },
+          "launch": {
+            "title": "Matsayin shirin buɗewa",
+            "p1": "Pryvo bai buɗe ba. Babu booking, bin diddigin tafiya, biya, yanke shawara ta tabbatarwa ko amincewar mai aiki da ke samuwa ta wannan shafin yau.",
+            "p2": "Shafukan jerin sanarwa da rajistar masu aiki suna rubuta sha'awa kawai. Ba su ƙirƙirar asusu ko kwangila ba."
+          },
+          "marketplace": {
+            "title": "Kasuwancin da aka tsara",
+            "p1": "Sabis da aka tsara gada ne tsakanin mutanen da ke buƙatar matsar da abu da masu aikin da za su iya matsar da shi. Pryvo ba kamfanin sufuri ba ne.",
+            "p2": "Za a bayyana ayyuka, nauyin kowanne bangare da ka'idojin rikici a cikin sharuɗɗan ƙarshe kafin a yiwu kowace mu'amala."
+          },
+          "accounts": {
+            "title": "Asusu da tabbatarwa",
+            "p1": "Dole ne a bayyana kowace hanyar asusu da tabbatarwa a cikin sharuɗɗan ƙarshe da manufofin sirri kafin a fara amfani da su.",
+            "p2": "Matakan dubawa tara da matsayi biyar da ke shafin aminci daftari ne. Ba alkawarin amincewa ba ne kuma ba sa nufin cewa an tabbatar da wani yau."
+          },
+          "payments": {
+            "title": "Biya da kuɗaɗe",
+            "p1": "Babu farashi, kuɗin tafiya, kwamiti, lokacin biya ko ka'idojin maida kuɗi da aka tabbatar a wannan shafin.",
+            "p2": "Dole ne a buga sharuɗɗan biya da kuɗaɗe na ƙarshe kafin a buɗe fasalin biya. Babu abin da ke wannan shafin da ke neman biya yau."
+          },
+          "content": {
+            "title": "Abubuwan shafin da mallaka",
+            "p1": "Rubutu, tsari da kayan alama a wannan shafin mallakin Pryvo ne ko na mai kayan asali da aka bayar. Kada a kwafe su don wani sabis.",
+            "p2": "Hotuna har yanzu ba a amince da su don samarwa ba har sai an cika rubutun tushe, lasisi da izini."
+          },
+          "changes": {
+            "title": "Canje canjen sharuɗɗa",
+            "p1": "Za a canza wannan daftarin bayan dubawan doka. Za a buga sigar ƙarshe kafin buɗewa.",
+            "p2": "Ba a ba da alkawarin kwanaki ba kuma babu sigar da ta gabata da ake ɗauka a matsayin ƙarshe."
+          }
+        }
+      },
+      "final": {
+        "title": "Tambayoyi da sabuntawa",
+        "lead": "Karanta tambayoyin don amsoshin shirin buɗewa na yau. Shafin tuntuɓa yana nuna hanyoyin da aka tabbatar kawai.",
+        "faqCta": "Karanta tambayoyin",
+        "contactCta": "Shafin tuntuɓa",
+        "note": "An sabunta na ƙarshe: za a tabbatar. Lauyan Najeriya zai duba kafin buɗewa."
+      }
     }
   },
   "notFound": {
     "title": "Ba mu sami wannan shafin ba.",
     "description": "Hanyar haɗin na iya zama tsohuwa, ko shafin ya koma wani wuri. Kana iya komawa gida ko shiga jerin jira.",
     "ctaHome": "Koma gida",
-    "ctaWaitlist": "Shiga jerin jira"
+    "ctaWaitlist": "Shiga jerin jira",
+    "ctaTravel": "Duba tafiye tafiye",
+    "ctaOperators": "Ga masu aiki",
+    "ctaContact": "Tuntubi Pryvo"
   },
   "placeholder": {
     "notice": "Ana shirya wannan shafi don ƙaddamarwa.",

@@ -8,6 +8,36 @@
     "notFound": {
       "title": "Page not found",
       "description": "The page you are looking for does not exist."
+    },
+    "pages": {
+      "howItWorks": {
+        "title": "How Pryvo is designed to work | Pryvo",
+        "description": "See the planned traveller and operator journeys. Pryvo is pre-launch and booking is not live."
+      },
+      "safety": {
+        "title": "Safety and trust | Pryvo",
+        "description": "See the planned checks, trip details and support stages. No verification or tracking is live."
+      },
+      "about": {
+        "title": "About Pryvo | Pryvo",
+        "description": "Read why Pryvo is being built, the values behind the build and the next planned stages."
+      },
+      "faq": {
+        "title": "Questions before launch | Pryvo",
+        "description": "Clear answers about what Pryvo is today, what is planned and what still needs a decision."
+      },
+      "contact": {
+        "title": "Contact Pryvo | Pryvo",
+        "description": "See the published contact channels and the honest paths available while Pryvo is pre-launch."
+      },
+      "privacy": {
+        "title": "Privacy notice draft | Pryvo",
+        "description": "A draft privacy notice for this pre-launch website. A Nigerian lawyer must review it before launch."
+      },
+      "terms": {
+        "title": "Terms of use draft | Pryvo",
+        "description": "A draft set of terms for this pre-launch website. A Nigerian lawyer must review it before launch."
+      }
     }
   },
   "common": {
@@ -31,7 +61,9 @@
     "preLaunch": "Pryvo is preparing to launch",
     "backHome": "Back to home",
     "loading": "Loading",
-    "externalLink": "Opens in a new tab"
+    "externalLink": "Opens in a new tab",
+    "pauseSlides": "Pause background slides",
+    "playSlides": "Play background slides"
   },
   "nav": {
     "travel": "Travel",
@@ -91,7 +123,13 @@
     "operatorBg3": "Transport operators with vehicles on a Nigerian route.",
     "businessesBg1": "A corporate staff shuttle on a road in Nigeria.",
     "businessesBg2": "Business transport vehicles on a Nigerian route.",
-    "corporateTransport": "Corporate transport and business supply operations in Nigeria."
+    "corporateTransport": "Corporate transport and business supply operations in Nigeria.",
+    "howItWorksBg1": "Passenger seats inside a vehicle, used as a decorative hero background.",
+    "howItWorksBg2": "Vehicles at a road stop, used as a decorative hero background.",
+    "howItWorksBg3": "A road journey scene, used as a decorative hero background.",
+    "safetyAndTrustBg1": "Commercial vehicles at a road stop, used as a decorative hero background.",
+    "safetyAndTrustBg2": "A transport scene with people nearby, used as a decorative hero background.",
+    "safetyAndTrustBg3": "Vehicles on a Nigerian route, used as a decorative hero background."
   },
   "home": {
     "about": {
@@ -386,7 +424,7 @@
     "ctaSecondary": "Become a founding partner"
   },
   "footer": {
-    "tagline": "One trusted place for people, goods and services across Nigeria.",
+    "brandHome": "Pryvo home",
     "status": "Pryvo is preparing to launch. Join the waitlist for updates.",
     "contact": "Contact",
     "email": "Email",
@@ -815,24 +853,351 @@
       }
     },
     "howItWorks": {
-      "title": "How it works",
-      "lead": "Choose what you want to move, compare options, pay safely and track the journey."
+      "title": "How Pryvo is designed to work",
+      "lead": "Two clear paths, one simple journey. Booking, tracking and payments are planned and are not live yet.",
+      "process": {
+        "title": "See the journey before it opens",
+        "lead": "Choose the path that fits you. Each step is a planned commitment, not a live feature.",
+        "label": "Choose a journey view",
+        "travellers": {
+          "label": "For travellers",
+          "heading": "Traveller journey",
+          "note": "No prices, dates or routes are confirmed yet.",
+          "steps": {
+            "one": {
+              "title": "Choose what you are moving",
+              "body": "Pick a seat or an item, then see the options planned for that route."
+            },
+            "two": {
+              "title": "Compare before you confirm",
+              "body": "Trip details and prices will be shown before you confirm. Prices are not final yet."
+            },
+            "three": {
+              "title": "Confirm and prepare",
+              "body": "When booking opens, you will confirm the trip and see where to meet."
+            },
+            "four": {
+              "title": "Follow the trip",
+              "body": "Live tracking and journey sharing are planned."
+            },
+            "five": {
+              "title": "Finish in one place",
+              "body": "Receipts and support are planned to stay with the trip."
+            }
+          }
+        },
+        "operators": {
+          "label": "For operators",
+          "heading": "Operator journey",
+          "note": "Commission, payout timing and approval rules still need owner confirmation.",
+          "steps": {
+            "one": {
+              "title": "Register interest",
+              "body": "Use the operator pre-registration page. Final terms are not published yet."
+            },
+            "two": {
+              "title": "Share your route",
+              "body": "Planned trips and spare capacity will be listed for review."
+            },
+            "three": {
+              "title": "Review each request",
+              "body": "Operators are planned to confirm each booking before a trip starts."
+            },
+            "four": {
+              "title": "Run the trip",
+              "body": "Trip details are planned for the operator app, which is not available yet."
+            },
+            "five": {
+              "title": "Keep records",
+              "body": "Trip and payment records are planned to stay in one place."
+            }
+          }
+        }
+      },
+      "next": {
+        "title": "Choose your next step",
+        "lead": "Pryvo is preparing to launch. These links are for interest and updates, not for booking.",
+        "travellerCta": "Join the waitlist",
+        "operatorCta": "Pre-register as an operator",
+        "note": "No booking, payment or tracking is live today."
+      }
     },
     "safety": {
-      "title": "Safety and trust",
-      "lead": "Verified operators, tracked journeys, trip sharing and digital receipts."
+      "title": "Safety and trust, by design",
+      "lead": "A planned approach to checks, trip details and support. No verification, booking or tracking is live today.",
+      "review": {
+        "title": "How the checks are planned",
+        "lead": "Nine steps across three stages. The final evidence and rules need owner approval.",
+        "label": "Choose a safety stage",
+        "before": {
+          "label": "Before",
+          "heading": "Before a trip",
+          "steps": {
+            "one": {
+              "title": "Operator checks planned",
+              "body": "Identity and document checks are planned before approval."
+            },
+            "two": {
+              "title": "Vehicle details planned",
+              "body": "Vehicle details are planned to be reviewed before a trip is listed."
+            },
+            "three": {
+              "title": "Trip details shown",
+              "body": "Pickup, destination and route details will be shown before confirmation."
+            }
+          }
+        },
+        "during": {
+          "label": "During",
+          "heading": "During a trip",
+          "steps": {
+            "four": {
+              "title": "Confirm the trip",
+              "body": "Operators are planned to confirm each trip before it starts."
+            },
+            "five": {
+              "title": "Follow the route",
+              "body": "Live tracking is planned, with a clear way to see progress."
+            },
+            "six": {
+              "title": "Share the journey",
+              "body": "Sharing the trip with someone you trust is planned."
+            }
+          }
+        },
+        "after": {
+          "label": "After",
+          "heading": "After a trip",
+          "steps": {
+            "seven": {
+              "title": "Receipt saved",
+              "body": "Receipts are planned to stay with the trip record."
+            },
+            "eight": {
+              "title": "Report a problem",
+              "body": "A report tool is planned for problems after a trip."
+            },
+            "nine": {
+              "title": "Support follows up",
+              "body": "Support review is planned. Response times are not confirmed."
+            }
+          }
+        }
+      },
+      "statuses": {
+        "title": "Five planned verification statuses",
+        "lead": "Each status pairs a word with an icon so the meaning stays clear. Final labels and rules need owner confirmation.",
+        "verified": {
+          "title": "Verified",
+          "body": "Planned status after the agreed checks are complete."
+        },
+        "pending": {
+          "title": "Pending",
+          "body": "Checks are not complete. Details need owner confirmation."
+        },
+        "expiring": {
+          "title": "Expiring",
+          "body": "A planned reminder that a document needs review."
+        },
+        "expired": {
+          "title": "Expired",
+          "body": "A document is no longer accepted. Rules need owner confirmation."
+        },
+        "rejected": {
+          "title": "Not approved",
+          "body": "The application did not meet the agreed checks. Appeal rules need owner confirmation."
+        },
+        "note": "These labels describe a planned system. They do not mean any operator is verified today."
+      },
+      "final": {
+        "title": "Ask about safety",
+        "lead": "Read the full answers or contact the team. No trip or payment is live today.",
+        "contactCta": "Contact Pryvo",
+        "faqCta": "Read the FAQ",
+        "note": "Pryvo is preparing to launch."
+      }
     },
     "about": {
-      "title": "About",
-      "lead": "Pryvo is a trusted digital bridge between people who need to move something and verified operators who can move it."
+      "title": "About Pryvo",
+      "lead": "The trusted bridge we are building for movement across Nigeria. Pryvo is pre-launch and is not a transport company.",
+      "story": {
+        "title": "Why we are building Pryvo",
+        "lead": "A plain idea, built carefully before anything goes live.",
+        "missionLabel": "Mission",
+        "mission": "Make moving something simple, clear and safe across Nigeria.",
+        "p1": "Pryvo is being built as a trusted digital bridge between people who need to move something and the operators who can move it. People, parcels, stock and cargo all need a clear way to be arranged and followed.",
+        "p2": "We are not a transport company. The plan is to bring trusted operators, clear trip details and one place for payment and records into a single experience.",
+        "p3": "Today the site is pre-launch. There are no accounts, bookings or payments. The work now is to design the checks, the apps and the support model before launch."
+      },
+      "values": {
+        "title": "The values guiding the build",
+        "lead": "Three words we use to test every planned feature.",
+        "reliable": {
+          "title": "Reliable",
+          "body": "Confirmations and clear pickup details are planned for every trip."
+        },
+        "confident": {
+          "title": "Confident",
+          "body": "Details and receipts are planned to be easy to find before and after a journey."
+        },
+        "trustworthy": {
+          "title": "Trustworthy",
+          "body": "Verification and problem reporting are planned, with final rules still to be confirmed."
+        }
+      },
+      "roadmap": {
+        "title": "Now, next, then",
+        "lead": "Three stops with no public dates until each one is ready.",
+        "now": {
+          "title": "Now",
+          "body": "Design the core booking, tracking and payment experience."
+        },
+        "next": {
+          "title": "Next",
+          "body": "Add more routes, operators and business tools after review."
+        },
+        "then": {
+          "title": "Then",
+          "body": "Grow across Nigeria with rewards and new services."
+        }
+      },
+      "final": {
+        "title": "Join the early conversation",
+        "lead": "Follow launch updates or register interest as an operator. Neither path creates an account today.",
+        "waitlistCta": "Join the waitlist",
+        "operatorCta": "Pre-register as an operator",
+        "note": "No launch date has been announced."
+      }
     },
     "faq": {
-      "title": "FAQ",
-      "lead": "Answers to common questions before launch."
+      "title": "Questions before launch",
+      "lead": "Clear answers about what Pryvo is today, what is planned and what still needs a decision.",
+      "groups": {
+        "title": "Questions by topic",
+        "lead": "Use the in page links to jump to a topic. Every answer remains in the page.",
+        "tocLabel": "Question topics",
+        "general": {
+          "label": "General and launch",
+          "items": {
+            "item1": "what",
+            "item2": "live",
+            "item3": "launch",
+            "item4": "where"
+          }
+        },
+        "travellers": {
+          "label": "Travellers and goods",
+          "items": {
+            "item1": "cost",
+            "item2": "payments",
+            "item3": "tracking",
+            "item4": "languages"
+          }
+        },
+        "operators": {
+          "label": "Operators and businesses",
+          "items": {
+            "item1": "verification",
+            "item2": "business",
+            "item3": "join",
+            "item4": "fee"
+          }
+        },
+        "note": "No answer here implies that booking, payment or tracking is live."
+      },
+      "final": {
+        "title": "Still need an answer",
+        "lead": "Read the safety page or contact the team. No contact form is live yet.",
+        "safetyCta": "Read about safety",
+        "contactCta": "Contact Pryvo",
+        "note": "Pryvo is preparing to launch."
+      },
+      "answers": {
+        "what": {
+          "question": "What is Pryvo?",
+          "answer": "Pryvo is being built as a trusted digital bridge between people who need to move something and the verified operators who can move it. We are not a transport company."
+        },
+        "live": {
+          "question": "Is Pryvo live yet?",
+          "answer": "No. Pryvo is preparing to launch. Booking, tracking and payments are not live. Join the waitlist for updates."
+        },
+        "launch": {
+          "question": "When will Pryvo launch?",
+          "answer": "We have not set a public launch date. Join the waitlist and we will tell you when booking opens."
+        },
+        "where": {
+          "question": "Where will Pryvo launch first?",
+          "answer": "The first city and corridor have not been confirmed. We will publish them when the decision is final."
+        },
+        "cost": {
+          "question": "How much will a trip or delivery cost?",
+          "answer": "Fares, fees and commission are not final. You will see the price before you confirm anything."
+        },
+        "payments": {
+          "question": "How will payments work?",
+          "answer": "Payments are being planned. We will explain the available methods, receipts and refund rules before launch."
+        },
+        "tracking": {
+          "question": "Can I track a trip or parcel?",
+          "answer": "Trip and parcel tracking is planned. Sharing a journey with someone you trust is also planned."
+        },
+        "languages": {
+          "question": "Which languages are supported?",
+          "answer": "The website is being built in English, Hausa and Arabic. Arabic pages use a right to left layout. Hausa and Arabic copy is still in draft review."
+        },
+        "verification": {
+          "question": "How are operators verified?",
+          "answer": "We plan to check identity, documents and vehicle details before approval. The final steps still need owner confirmation."
+        },
+        "business": {
+          "question": "Can my business get invoices?",
+          "answer": "Invoicing and dedicated account management are planned for business accounts. The details are not final."
+        },
+        "join": {
+          "question": "How do I join as an operator?",
+          "answer": "Use the operator pre-registration page to register interest. Commission, payout timing and founding partner benefits still need owner confirmation."
+        },
+        "fee": {
+          "question": "Is there a fee for operators?",
+          "answer": "The joining fee and commission model are not confirmed. The owner must decide them before launch. Pre-register and we will share the final terms."
+        }
+      }
     },
     "contact": {
-      "title": "Contact",
-      "lead": "Have a question? Send us a message and we will reply as soon as we can."
+      "title": "Contact Pryvo",
+      "lead": "No contact channel is published yet. Use one of the honest paths below while Pryvo prepares to launch.",
+      "channels": {
+        "title": "Published channels",
+        "lead": "We only show channels that the owner has confirmed.",
+        "email": "Email",
+        "phone": "Phone",
+        "address": "Address",
+        "social": "Social",
+        "none": "No email, phone number, address or social channel has been published yet.",
+        "note": "This page does not collect messages. A contact form is not live."
+      },
+      "paths": {
+        "title": "Three paths you can take",
+        "lead": "Each link goes to a page that is ready today.",
+        "operator": {
+          "title": "Operator pre-registration",
+          "body": "Register interest and read what still needs a decision."
+        },
+        "business": {
+          "title": "Business transport",
+          "body": "See the planned transport and logistics options for teams."
+        },
+        "faq": {
+          "title": "Questions and answers",
+          "body": "Check the launch, payment and verification answers first."
+        }
+      },
+      "final": {
+        "title": "Check back as details are confirmed",
+        "lead": "A confirmed channel will appear here when the owner publishes one. Until then, the FAQ is the clearest source.",
+        "faqCta": "Read the FAQ",
+        "note": "No launch date has been announced."
+      }
     },
     "operatorRegistration": {
       "title": "Operator pre-registration",
@@ -843,19 +1208,120 @@
       "lead": "Join the waitlist and we will tell you when booking opens."
     },
     "privacy": {
-      "title": "Privacy",
-      "lead": "Our privacy notice is being prepared and will be reviewed by a lawyer before launch."
+      "title": "Privacy notice, draft",
+      "lead": "A draft privacy notice for review. It describes this pre-launch website only, not a live Pryvo account or booking system.",
+      "document": {
+        "title": "Draft privacy notice",
+        "lead": "This draft will be reviewed by a Nigerian lawyer before launch. It is not a final policy.",
+        "draftNotice": "Draft for legal review. Do not treat this as a final privacy policy.",
+        "lastUpdated": "Last updated: to be confirmed",
+        "tocLabel": "On this page",
+        "sections": {
+          "who": {
+            "title": "Who we are",
+            "p1": "Pryvo is preparing a digital bridge for movement across Nigeria. This website currently provides information and pre-launch interest pages.",
+            "p2": "No operator, traveller or business account can be created on this site today."
+          },
+          "today": {
+            "title": "What this site does today",
+            "p1": "There are no accounts and no forms on this website. It does not accept bookings, payments, messages or uploaded documents.",
+            "p2": "There is no analytics service and no advertising tracker on this website.",
+            "p3": "The only information stored in your browser is your theme choice and your language choice. Those preferences stay in your browser and are not sent to Pryvo by this site."
+          },
+          "future": {
+            "title": "What may be collected later",
+            "p1": "If accounts, booking tools, verification or support channels are introduced, the final privacy policy will explain what information is collected and why.",
+            "p2": "That policy must be approved before any such feature goes live. No date is promised here."
+          },
+          "use": {
+            "title": "How information would be used",
+            "p1": "Any future use of personal information must have a clear purpose, a legal basis and a plain explanation in the final policy.",
+            "p2": "Sensitive identifiers, documents and payment details would need a separate notice, strict access rules and a reviewed retention period."
+          },
+          "sharing": {
+            "title": "Sharing and retention",
+            "p1": "This draft does not claim that information is shared with partners, operators or third parties. Any such practice must be described and approved before it begins.",
+            "p2": "Retention periods and deletion steps are not final and need owner and legal decisions."
+          },
+          "choices": {
+            "title": "Your choices",
+            "p1": "You can change the theme and language controls in the site header. You can leave the site at any time.",
+            "p2": "Questions about this draft should wait for a published contact channel or use the FAQ while Pryvo is pre-launch."
+          }
+        }
+      },
+      "final": {
+        "title": "Questions and updates",
+        "lead": "This draft will change after legal review. Check the FAQ for current pre-launch answers.",
+        "faqCta": "Read the FAQ",
+        "contactCta": "Contact page",
+        "note": "Last updated: to be confirmed. Nigerian lawyer review is required before launch."
+      }
     },
     "terms": {
-      "title": "Terms",
-      "lead": "Our terms of use are being prepared and will be reviewed by a lawyer before launch."
+      "title": "Terms of use, draft",
+      "lead": "A draft set of terms for review. It covers this pre-launch website only and does not create a service contract.",
+      "document": {
+        "title": "Draft terms of use",
+        "lead": "This draft will be reviewed by a Nigerian lawyer before launch. It is not a final agreement.",
+        "draftNotice": "Draft for legal review. Do not treat this as a final set of terms.",
+        "lastUpdated": "Last updated: to be confirmed",
+        "tocLabel": "On this page",
+        "sections": {
+          "site": {
+            "title": "Using this site",
+            "p1": "This website provides information about a service that is being prepared. You may read and share the pages for information.",
+            "p2": "There are no accounts and no forms on this website. It does not accept bookings, payments, messages or uploaded documents."
+          },
+          "launch": {
+            "title": "Pre-launch status",
+            "p1": "Pryvo is not live. No booking, tracking, payment, verification decision or operator approval is available through this website today.",
+            "p2": "Waitlist and operator pre-registration pages record interest only. They do not create an account or a contract."
+          },
+          "marketplace": {
+            "title": "The planned marketplace",
+            "p1": "The planned service is a bridge between people who need to move something and operators who can move it. Pryvo is not a transport company.",
+            "p2": "Roles, responsibilities and dispute rules will be set out in final terms before any transaction is possible."
+          },
+          "accounts": {
+            "title": "Accounts and verification",
+            "p1": "Any future account and verification process must be explained in final terms and in the privacy policy before it goes live.",
+            "p2": "The nine planned checks and five planned statuses on the safety page are drafts. They are not a promise of approval or a statement that anyone is verified today."
+          },
+          "payments": {
+            "title": "Payments and fees",
+            "p1": "No price, fare, commission, payout timing or refund rule is confirmed on this website.",
+            "p2": "Final payment and fee terms must be published before any payment feature opens. Nothing on this site invites a payment today."
+          },
+          "content": {
+            "title": "Site content and ownership",
+            "p1": "Text, layout and brand material on this site belong to Pryvo or to the owner of the supplied source material. Do not copy them for another service.",
+            "p2": "Photographs remain blocked for production until source, licence and release records are complete."
+          },
+          "changes": {
+            "title": "Changes to these terms",
+            "p1": "This draft will change after legal review. The final version will be published before launch.",
+            "p2": "No date is promised and no past version is represented as final."
+          }
+        }
+      },
+      "final": {
+        "title": "Questions and updates",
+        "lead": "Read the FAQ for current pre-launch answers. The contact page lists only confirmed channels.",
+        "faqCta": "Read the FAQ",
+        "contactCta": "Contact page",
+        "note": "Last updated: to be confirmed. Nigerian lawyer review is required before launch."
+      }
     }
   },
   "notFound": {
     "title": "We could not find that page.",
     "description": "The link may be old, or the page may have moved. You can go back home or join the waitlist.",
     "ctaHome": "Go to home",
-    "ctaWaitlist": "Join the waitlist"
+    "ctaWaitlist": "Join the waitlist",
+    "ctaTravel": "Explore travel",
+    "ctaOperators": "For operators",
+    "ctaContact": "Contact Pryvo"
   },
   "placeholder": {
     "notice": "This page is being prepared for launch.",
