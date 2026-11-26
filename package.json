@@ -36,6 +36,7 @@
     "lighthouse": "node scripts/lighthouse-report.mjs",
     "contrast:hero": "node scripts/check-hero-contrast.mjs",
     "media:optimize": "node scripts/optimize-hero-media.mjs",
+    "images:page-heroes": "node scripts/optimize-page-images.mjs",
     "brand:optimize": "node scripts/optimize-brand-images.mjs",
     "review:pack": "node scripts/review-pack.mjs",
     "docs:translation-review": "node scripts/build-translation-review.mjs",

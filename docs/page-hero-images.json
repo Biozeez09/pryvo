@@ -1,0 +1,167 @@
+{
+  "generatedAt": "2026-11-24T15:54:58.657Z",
+  "generator": "scripts/optimize-page-images.mjs",
+  "policy": {
+    "fullWidthMax": 1920,
+    "compactWidth": 960,
+    "fullTargetBytes": [
+      150000,
+      450000
+    ],
+    "compactTargetBytesMax": 250000,
+    "progressiveJpeg": true,
+    "metadataStripped": true
+  },
+  "images": [
+    {
+      "file": "every-empty-seat.jpg",
+      "use": "home.emptySeats",
+      "sourceDimensions": "5760x3840",
+      "sourceBytes": 2851929,
+      "metadataFound": [
+        "EXIF",
+        "IPTC",
+        "XMP"
+      ],
+      "fullDimensions": "1920x1280",
+      "fullBytes": 338466,
+      "fullQuality": 86,
+      "compactFile": "every-empty-seat-960.jpg",
+      "compactDimensions": "960x640",
+      "compactBytes": 82679,
+      "compactQuality": 78
+    },
+    {
+      "file": "the-whole-journey.jpg",
+      "use": "home.appCustomer",
+      "sourceDimensions": "5437x3987",
+      "sourceBytes": 3603329,
+      "metadataFound": [
+        "EXIF",
+        "IPTC",
+        "XMP"
+      ],
+      "fullDimensions": "1920x1408",
+      "fullBytes": 389598,
+      "fullQuality": 83,
+      "compactFile": "the-whole-journey-960.jpg",
+      "compactDimensions": "960x704",
+      "compactBytes": 107068,
+      "compactQuality": 78
+    },
+    {
+      "file": "how-work-bg1.jpg",
+      "use": "pageHeroes.howItWorks.1",
+      "sourceDimensions": "736x736",
+      "sourceBytes": 127662,
+      "metadataFound": [],
+      "fullDimensions": "736x736",
+      "fullBytes": 170717,
+      "fullQuality": 90,
+      "compactFile": "how-work-bg1-960.jpg",
+      "compactDimensions": "960x960",
+      "compactBytes": 162281,
+      "compactQuality": 78
+    },
+    {
+      "file": "how-work-bg2.jpg",
+      "use": "pageHeroes.howItWorks.2",
+      "sourceDimensions": "736x981",
+      "sourceBytes": 62022,
+      "metadataFound": [
+        "EXIF"
+      ],
+      "fullDimensions": "736x981",
+      "fullBytes": 148308,
+      "fullQuality": 96,
+      "compactFile": "how-work-bg2-960.jpg",
+      "compactDimensions": "960x1280",
+      "compactBytes": 90967,
+      "compactQuality": 78
+    },
+    {
+      "file": "how-work-bg3.jpg",
+      "use": "pageHeroes.howItWorks.3",
+      "sourceDimensions": "512x512",
+      "sourceBytes": 54440,
+      "metadataFound": [],
+      "fullDimensions": "512x512",
+      "fullBytes": 129252,
+      "fullQuality": 96,
+      "compactFile": "how-work-bg3-960.jpg",
+      "compactDimensions": "960x960",
+      "compactBytes": 140861,
+      "compactQuality": 78
+    },
+    {
+      "file": "safety-and-trust-bg1.jpg",
+      "use": "pageHeroes.safety.1",
+      "sourceDimensions": "735x490",
+      "sourceBytes": 62908,
+      "metadataFound": [],
+      "fullDimensions": "735x490",
+      "fullBytes": 122016,
+      "fullQuality": 96,
+      "compactFile": "safety-and-trust-bg1-960.jpg",
+      "compactDimensions": "960x640",
+      "compactBytes": 80296,
+      "compactQuality": 78
+    },
+    {
+      "file": "safety-and-trust-bg2.jpg",
+      "use": "pageHeroes.safety.2",
+      "sourceDimensions": "736x736",
+      "sourceBytes": 59629,
+      "metadataFound": [],
+      "fullDimensions": "736x736",
+      "fullBytes": 126747,
+      "fullQuality": 96,
+      "compactFile": "safety-and-trust-bg2-960.jpg",
+      "compactDimensions": "960x960",
+      "compactBytes": 81973,
+      "compactQuality": 78
+    },
+    {
+      "file": "safety-and-trust-bg3.jpg",
+      "use": "pageHeroes.safety.3",
+      "sourceDimensions": "735x490",
+      "sourceBytes": 48858,
+      "metadataFound": [],
+      "fullDimensions": "735x490",
+      "fullBytes": 112557,
+      "fullQuality": 96,
+      "compactFile": "safety-and-trust-bg3-960.jpg",
+      "compactDimensions": "960x640",
+      "compactBytes": 74564,
+      "compactQuality": 78
+    },
+    {
+      "file": "about-bg1.jpg",
+      "use": "pageHeroes.about.1",
+      "sourceDimensions": "736x736",
+      "sourceBytes": 85258,
+      "metadataFound": [],
+      "fullDimensions": "736x736",
+      "fullBytes": 177675,
+      "fullQuality": 96,
+      "compactFile": "about-bg1-960.jpg",
+      "compactDimensions": "960x960",
+      "compactBytes": 120067,
+      "compactQuality": 78
+    },
+    {
+      "file": "about-bg2.jpg",
+      "use": "pageHeroes.about.2",
+      "sourceDimensions": "736x736",
+      "sourceBytes": 45331,
+      "metadataFound": [],
+      "fullDimensions": "736x736",
+      "fullBytes": 103678,
+      "fullQuality": 96,
+      "compactFile": "about-bg2-960.jpg",
+      "compactDimensions": "960x960",
+      "compactBytes": 69197,
+      "compactQuality": 78
+    }
+  ]
+}

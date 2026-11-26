@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-15T15:41:37.051Z",
+  "generatedAt": "2026-11-24T16:00:20.882Z",
   "note": "Worst sampled frame contrast for the hero headline, accent words and body copy.",
   "results": [
     {
@@ -68,5 +68,362 @@
         "alpha": 0.811
       }
     }
-  ]
+  ],
+  "pageHeroes": {
+    "note": "Worst sampled contrast for each Stage 3B hero slide at desktop and mobile with the navy overlay applied.",
+    "results": [
+      {
+        "page": "howItWorks",
+        "slide": 1,
+        "src": "/images/how-work-bg1.jpg",
+        "viewport": "desktop",
+        "headline": {
+          "ratio": 9.14,
+          "position": {
+            "x": 0.614,
+            "y": 0.409
+          },
+          "alpha": 0.805
+        },
+        "intro": {
+          "ratio": 7.56,
+          "position": {
+            "x": 0.5,
+            "y": 0.546
+          },
+          "alpha": 0.823
+        }
+      },
+      {
+        "page": "howItWorks",
+        "slide": 1,
+        "src": "/images/how-work-bg1.jpg",
+        "viewport": "mobile",
+        "headline": {
+          "ratio": 9.06,
+          "position": {
+            "x": 0.612,
+            "y": 0.41
+          },
+          "alpha": 0.806
+        },
+        "intro": {
+          "ratio": 7.47,
+          "position": {
+            "x": 0.515,
+            "y": 0.56
+          },
+          "alpha": 0.821
+        }
+      },
+      {
+        "page": "howItWorks",
+        "slide": 2,
+        "src": "/images/how-work-bg2.jpg",
+        "viewport": "desktop",
+        "headline": {
+          "ratio": 9.18,
+          "position": {
+            "x": 0.606,
+            "y": 0.349
+          },
+          "alpha": 0.811
+        },
+        "intro": {
+          "ratio": 8.49,
+          "position": {
+            "x": 0.537,
+            "y": 0.636
+          },
+          "alpha": 0.827
+        }
+      },
+      {
+        "page": "howItWorks",
+        "slide": 2,
+        "src": "/images/how-work-bg2.jpg",
+        "viewport": "mobile",
+        "headline": {
+          "ratio": 8.96,
+          "position": {
+            "x": 0.595,
+            "y": 0.469
+          },
+          "alpha": 0.806
+        },
+        "intro": {
+          "ratio": 8.14,
+          "position": {
+            "x": 0.555,
+            "y": 0.563
+          },
+          "alpha": 0.812
+        }
+      },
+      {
+        "page": "howItWorks",
+        "slide": 3,
+        "src": "/images/how-work-bg3.jpg",
+        "viewport": "desktop",
+        "headline": {
+          "ratio": 10.09,
+          "position": {
+            "x": 0.613,
+            "y": 0.434
+          },
+          "alpha": 0.804
+        },
+        "intro": {
+          "ratio": 7.96,
+          "position": {
+            "x": 0.543,
+            "y": 0.641
+          },
+          "alpha": 0.827
+        }
+      },
+      {
+        "page": "howItWorks",
+        "slide": 3,
+        "src": "/images/how-work-bg3.jpg",
+        "viewport": "mobile",
+        "headline": {
+          "ratio": 9.99,
+          "position": {
+            "x": 0.559,
+            "y": 0.52
+          },
+          "alpha": 0.811
+        },
+        "intro": {
+          "ratio": 7.95,
+          "position": {
+            "x": 0.534,
+            "y": 0.631
+          },
+          "alpha": 0.827
+        }
+      },
+      {
+        "page": "safety",
+        "slide": 1,
+        "src": "/images/safety-and-trust-bg1.jpg",
+        "viewport": "desktop",
+        "headline": {
+          "ratio": 10.56,
+          "position": {
+            "x": 0.517,
+            "y": 0.402
+          },
+          "alpha": 0.827
+        },
+        "intro": {
+          "ratio": 8.49,
+          "position": {
+            "x": 0.554,
+            "y": 0.552
+          },
+          "alpha": 0.81
+        }
+      },
+      {
+        "page": "safety",
+        "slide": 1,
+        "src": "/images/safety-and-trust-bg1.jpg",
+        "viewport": "mobile",
+        "headline": {
+          "ratio": 9.92,
+          "position": {
+            "x": 0.568,
+            "y": 0.404
+          },
+          "alpha": 0.816
+        },
+        "intro": {
+          "ratio": 8.67,
+          "position": {
+            "x": 0.555,
+            "y": 0.61
+          },
+          "alpha": 0.819
+        }
+      },
+      {
+        "page": "safety",
+        "slide": 2,
+        "src": "/images/safety-and-trust-bg2.jpg",
+        "viewport": "desktop",
+        "headline": {
+          "ratio": 9.78,
+          "position": {
+            "x": 0.614,
+            "y": 0.311
+          },
+          "alpha": 0.811
+        },
+        "intro": {
+          "ratio": 7.93,
+          "position": {
+            "x": 0.455,
+            "y": 0.546
+          },
+          "alpha": 0.833
+        }
+      },
+      {
+        "page": "safety",
+        "slide": 2,
+        "src": "/images/safety-and-trust-bg2.jpg",
+        "viewport": "mobile",
+        "headline": {
+          "ratio": 9.48,
+          "position": {
+            "x": 0.612,
+            "y": 0.39
+          },
+          "alpha": 0.807
+        },
+        "intro": {
+          "ratio": 8.05,
+          "position": {
+            "x": 0.409,
+            "y": 0.543
+          },
+          "alpha": 0.84
+        }
+      },
+      {
+        "page": "safety",
+        "slide": 3,
+        "src": "/images/safety-and-trust-bg3.jpg",
+        "viewport": "desktop",
+        "headline": {
+          "ratio": 9.41,
+          "position": {
+            "x": 0.578,
+            "y": 0.448
+          },
+          "alpha": 0.811
+        },
+        "intro": {
+          "ratio": 8.23,
+          "position": {
+            "x": 0.55,
+            "y": 0.709
+          },
+          "alpha": 0.836
+        }
+      },
+      {
+        "page": "safety",
+        "slide": 3,
+        "src": "/images/safety-and-trust-bg3.jpg",
+        "viewport": "mobile",
+        "headline": {
+          "ratio": 11.55,
+          "position": {
+            "x": 0.608,
+            "y": 0.263
+          },
+          "alpha": 0.816
+        },
+        "intro": {
+          "ratio": 8.8,
+          "position": {
+            "x": 0.515,
+            "y": 0.684
+          },
+          "alpha": 0.839
+        }
+      },
+      {
+        "page": "about",
+        "slide": 1,
+        "src": "/images/about-bg1.jpg",
+        "viewport": "desktop",
+        "headline": {
+          "ratio": 9.09,
+          "position": {
+            "x": 0.618,
+            "y": 0.48
+          },
+          "alpha": 0.8
+        },
+        "intro": {
+          "ratio": 7.45,
+          "position": {
+            "x": 0.529,
+            "y": 0.552
+          },
+          "alpha": 0.816
+        }
+      },
+      {
+        "page": "about",
+        "slide": 1,
+        "src": "/images/about-bg1.jpg",
+        "viewport": "mobile",
+        "headline": {
+          "ratio": 9.14,
+          "position": {
+            "x": 0.594,
+            "y": 0.455
+          },
+          "alpha": 0.807
+        },
+        "intro": {
+          "ratio": 7.27,
+          "position": {
+            "x": 0.55,
+            "y": 0.572
+          },
+          "alpha": 0.814
+        }
+      },
+      {
+        "page": "about",
+        "slide": 2,
+        "src": "/images/about-bg2.jpg",
+        "viewport": "desktop",
+        "headline": {
+          "ratio": 9.24,
+          "position": {
+            "x": 0.618,
+            "y": 0.5
+          },
+          "alpha": 0.798
+        },
+        "intro": {
+          "ratio": 7.46,
+          "position": {
+            "x": 0.549,
+            "y": 0.533
+          },
+          "alpha": 0.812
+        }
+      },
+      {
+        "page": "about",
+        "slide": 2,
+        "src": "/images/about-bg2.jpg",
+        "viewport": "mobile",
+        "headline": {
+          "ratio": 9.17,
+          "position": {
+            "x": 0.594,
+            "y": 0.533
+          },
+          "alpha": 0.802
+        },
+        "intro": {
+          "ratio": 7.68,
+          "position": {
+            "x": 0.55,
+            "y": 0.572
+          },
+          "alpha": 0.814
+        }
+      }
+    ]
+  }
 }
