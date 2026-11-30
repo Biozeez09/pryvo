@@ -155,9 +155,9 @@ The How it works slides use the supplied `how-work-bg*.jpg` files. The Safety sl
 
 | Page | Full files | 960 files | Full bytes | 960 bytes | Metadata found | Status |
 | ---- | ---------- | --------- | ---------- | --------- | -------------- | ------ |
-| How it works | `/images/how-work-bg1.jpg`, `how-work-bg2.jpg`, `how-work-bg3.jpg` | Matching `-960.jpg` variants | 170,717, 148,308, 129,252 | 162,281, 90,967, 140,861 | `how-work-bg2.jpg` had EXIF, removed | Source URL, licence and release pending owner |
-| Safety | `/images/safety-and-trust-bg1.jpg`, `safety-and-trust-bg2.jpg`, `safety-and-trust-bg3.jpg` | Matching `-960.jpg` variants | 122,016, 126,747, 112,557 | 80,296, 81,973, 74,564 | None reported by `sharp`, verified absent after processing | Source URL, licence and release pending owner |
-| About | `/images/about-bg1.jpg`, `/images/about-bg2.jpg` | Matching `-960.jpg` variants | 177,675, 103,678 | 120,067, 69,197 | None reported by `sharp`, verified absent after processing | Source URL, licence and release pending owner |
+| How it works | `/images/how-work-bg1.jpg`, `how-work-bg2.jpg`, `how-work-bg3.jpg` | Matching 960px `-960.jpg` variants | 127,662, 61,900, 54,440 | 112,548, 54,994, 50,877 | `how-work-bg2.jpg` had EXIF, removed in place. The other two keep original bytes | Source URL, licence and release pending owner |
+| Safety | `/images/safety-and-trust-bg1.jpg`, `safety-and-trust-bg2.jpg`, `safety-and-trust-bg3.jpg` | Matching 960px `-960.jpg` variants | 62,908, 59,629, 48,858 | 54,523, 58,061, 46,161 | None reported by `sharp`, original bytes kept | Source URL, licence and release pending owner |
+| About | `/images/about-bg1.jpg`, `/images/about-bg2.jpg` | Matching 960px `-960.jpg` variants | 85,258, 45,331 | 84,668, 42,271 | None reported by `sharp`, original bytes kept | Source URL, licence and release pending owner |
 | Home | `/images/every-empty-seat.jpg`, `/images/the-whole-journey.jpg` | Matching `-960.jpg` variants | 338,466, 389,598 | 82,679, 107,068 | Both had EXIF, IPTC and XMP, removed | Recompressed in place, licence pending owner |
 
 Originals were copied to the git ignored `media-source/images/` folder before any processing. Every processed file is progressive JPEG, has a maximum width of 1920px and is under 1 MB. All 960 variants are under 250 KB. `docs/page-hero-images.json` records real dimensions, byte sizes, quality settings and metadata findings.

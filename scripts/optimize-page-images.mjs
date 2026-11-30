@@ -74,10 +74,52 @@ function metadataLabels(metadata) {
   return labels;
 }
 
-async function encode(input, width, quality) {
+function stripJpegMetadata(buffer) {
+  if (buffer.length < 4 || buffer[0] !== 0xff || buffer[1] !== 0xd8) {
+    return buffer;
+  }
+
+  const chunks = [buffer.subarray(0, 2)];
+  let offset = 2;
+
+  while (offset + 3 < buffer.length) {
+    if (buffer[offset] !== 0xff) {
+      chunks.push(buffer.subarray(offset));
+      break;
+    }
+
+    let markerOffset = offset;
+    while (markerOffset < buffer.length && buffer[markerOffset] === 0xff) {
+      markerOffset += 1;
+    }
+
+    const marker = buffer[markerOffset];
+    if (marker === undefined || marker === 0xda || marker === 0xd9) {
+      chunks.push(buffer.subarray(offset));
+      break;
+    }
+
+    const length = buffer.readUInt16BE(markerOffset + 1);
+    if (length < 2 || markerOffset + 1 + length > buffer.length) {
+      chunks.push(buffer.subarray(offset));
+      break;
+    }
+
+    const segmentEnd = markerOffset + 1 + length;
+    const isMetadata = (marker >= 0xe0 && marker <= 0xef) || marker === 0xfe;
+    if (!isMetadata) {
+      chunks.push(buffer.subarray(offset, segmentEnd));
+    }
+    offset = segmentEnd;
+  }
+
+  return Buffer.concat(chunks);
+}
+
+async function encode(input, width, quality, withoutEnlargement = true) {
   return sharp(input)
     .rotate()
-    .resize({ width, withoutEnlargement: false, kernel: sharp.kernel.lanczos3 })
+    .resize({ width, withoutEnlargement, kernel: sharp.kernel.lanczos3 })
     .jpeg({ quality, progressive: true, mozjpeg: true, chromaSubsampling: "4:4:4" })
     .toBuffer();
 }
@@ -122,6 +164,8 @@ async function main() {
       compactTargetBytesMax: 250_000,
       progressiveJpeg: true,
       metadataStripped: true,
+      neverLargerThanSource: true,
+      keepOriginalUnder300KB: true,
     },
     images: [],
   };
@@ -141,21 +185,74 @@ async function main() {
     }
 
     const beforeBytes = fs.statSync(archivePath).size;
+    const originalBuffer = fs.readFileSync(archivePath);
+    const strippedOriginal = stripJpegMetadata(originalBuffer);
     const beforeMetadata = await sharp(archivePath).metadata();
     const foundMetadata = metadataLabels(beforeMetadata);
     const fullWidth = Math.min(beforeMetadata.width, 1920);
 
-    const full = await chooseBuffer(
-      archivePath,
-      fullWidth,
-      150_000,
-      450_000,
-      beforeBytes > 1_000_000 ? 86 : 90,
-    );
-    fs.writeFileSync(sourcePath, full.output);
+    let fullBuffer = strippedOriginal;
+    let fullQuality = null;
+    let fullStrategy = "stripped metadata in original bytes";
 
-    const compact = await chooseBuffer(archivePath, 960, 1, 250_000, 78);
-    fs.writeFileSync(compactPath, compact.output);
+    if (beforeBytes >= 1_000_000) {
+      const candidate = await chooseBuffer(
+        archivePath,
+        fullWidth,
+        150_000,
+        450_000,
+        86,
+      );
+      if (candidate.output.length < strippedOriginal.length) {
+        fullBuffer = candidate.output;
+        fullQuality = candidate.quality;
+        fullStrategy = "recompressed";
+      }
+    } else if (beforeBytes >= 300_000 || foundMetadata.length > 0) {
+      const candidate = await chooseBuffer(
+        archivePath,
+        fullWidth,
+        150_000,
+        450_000,
+        90,
+      );
+      if (candidate.output.length < strippedOriginal.length) {
+        fullBuffer = candidate.output;
+        fullQuality = candidate.quality;
+        fullStrategy = "recompressed";
+      }
+    } else {
+      fullBuffer = originalBuffer;
+      fullStrategy = "kept original bytes";
+    }
+
+    fs.writeFileSync(sourcePath, fullBuffer);
+
+    let compactCandidate = {
+      output: await encode(archivePath, 960, 78, false),
+      quality: 78,
+    };
+
+    for (const quality of [70, 62, 54, 46, 38, 30, 25, 20]) {
+      const tooLarge =
+        compactCandidate.output.length >= strippedOriginal.length ||
+        compactCandidate.output.length >= 250_000;
+      if (!tooLarge) {
+        break;
+      }
+      compactCandidate = {
+        output: await encode(archivePath, 960, quality, false),
+        quality,
+      };
+    }
+
+    const compactBuffer =
+      compactCandidate.output.length < strippedOriginal.length
+        ? compactCandidate.output
+        : strippedOriginal;
+    const compactQuality =
+      compactBuffer === compactCandidate.output ? compactCandidate.quality : null;
+    fs.writeFileSync(compactPath, compactBuffer);
 
     const afterMetadata = await sharp(sourcePath).metadata();
     const compactMetadata = await sharp(compactPath).metadata();
@@ -180,11 +277,12 @@ async function main() {
       metadataFound: foundMetadata,
       fullDimensions: `${afterMetadata.width}x${afterMetadata.height}`,
       fullBytes: afterBytes,
-      fullQuality: full.quality,
+      fullStrategy,
+      fullQuality,
       compactFile: compactName,
       compactDimensions: `${compactMetadata.width}x${compactMetadata.height}`,
       compactBytes,
-      compactQuality: compact.quality,
+      compactQuality,
     };
     report.images.push(row);
 
@@ -225,6 +323,7 @@ async function main() {
       `${job.file}: ${beforeBytes} B ${beforeMetadata.width}x${beforeMetadata.height} to ` +
         `${afterBytes} B ${afterMetadata.width}x${afterMetadata.height}, ` +
         `metadata ${foundMetadata.length > 0 ? foundMetadata.join(", ") : "none"}, ` +
+        `strategy ${fullStrategy}, ` +
         `${compactName} ${compactBytes} B ${compactMetadata.width}x${compactMetadata.height}`,
     );
   }
