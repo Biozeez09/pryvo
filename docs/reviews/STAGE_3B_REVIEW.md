@@ -63,26 +63,26 @@ The final gate was run from the repository root on Windows in the required order
 ### Image sizes
 
 ```text
-every-empty-seat.jpg before=2851929 after=338466 metadataFound=EXIF,IPTC,XMP
+every-empty-seat.jpg before=2851929 after=338466 metadataFound=EXIF,IPTC,XMP strategy=recompressed
 every-empty-seat-960.jpg variant=82679
-the-whole-journey.jpg before=3603329 after=389598 metadataFound=EXIF,IPTC,XMP
+the-whole-journey.jpg before=3603329 after=389598 metadataFound=EXIF,IPTC,XMP strategy=recompressed
 the-whole-journey-960.jpg variant=107068
-how-work-bg1.jpg before=127662 after=170717 metadataFound=none
-how-work-bg1-960.jpg variant=162281
-how-work-bg2.jpg before=62022 after=148308 metadataFound=EXIF
-how-work-bg2-960.jpg variant=90967
-how-work-bg3.jpg before=54440 after=129252 metadataFound=none
-how-work-bg3-960.jpg variant=140861
-safety-and-trust-bg1.jpg before=62908 after=122016 metadataFound=none
-safety-and-trust-bg1-960.jpg variant=80296
-safety-and-trust-bg2.jpg before=59629 after=126747 metadataFound=none
-safety-and-trust-bg2-960.jpg variant=81973
-safety-and-trust-bg3.jpg before=48858 after=112557 metadataFound=none
-safety-and-trust-bg3-960.jpg variant=74564
-about-bg1.jpg before=85258 after=177675 metadataFound=none
-about-bg1-960.jpg variant=120067
-about-bg2.jpg before=45331 after=103678 metadataFound=none
-about-bg2-960.jpg variant=69197
+how-work-bg1.jpg before=127662 after=127662 metadataFound=none strategy=kept-original-bytes
+how-work-bg1-960.jpg variant=112548
+how-work-bg2.jpg before=62022 after=61900 metadataFound=EXIF strategy=stripped-metadata-in-original-bytes
+how-work-bg2-960.jpg variant=54994
+how-work-bg3.jpg before=54440 after=54440 metadataFound=none strategy=kept-original-bytes
+how-work-bg3-960.jpg variant=50877
+safety-and-trust-bg1.jpg before=62908 after=62908 metadataFound=none strategy=kept-original-bytes
+safety-and-trust-bg1-960.jpg variant=54523
+safety-and-trust-bg2.jpg before=59629 after=59629 metadataFound=none strategy=kept-original-bytes
+safety-and-trust-bg2-960.jpg variant=58061
+safety-and-trust-bg3.jpg before=48858 after=48858 metadataFound=none strategy=kept-original-bytes
+safety-and-trust-bg3-960.jpg variant=46161
+about-bg1.jpg before=85258 after=85258 metadataFound=none strategy=kept-original-bytes
+about-bg1-960.jpg variant=84668
+about-bg2.jpg before=45331 after=45331 metadataFound=none strategy=kept-original-bytes
+about-bg2-960.jpg variant=42271
 files_over_1MB_done
 ```
 
@@ -208,16 +208,16 @@ The legal documents use `h3` subsections inside the single showcase section. The
 | --- | ---: | ---: | ---: | --- |
 | `every-empty-seat.jpg` | 2,851,929 | 338,466 | 82,679 | EXIF, IPTC, XMP |
 | `the-whole-journey.jpg` | 3,603,329 | 389,598 | 107,068 | EXIF, IPTC, XMP |
-| `how-work-bg1.jpg` | 127,662 | 170,717 | 162,281 | None |
-| `how-work-bg2.jpg` | 62,022 | 148,308 | 90,967 | EXIF |
-| `how-work-bg3.jpg` | 54,440 | 129,252 | 140,861 | None |
-| `safety-and-trust-bg1.jpg` | 62,908 | 122,016 | 80,296 | None |
-| `safety-and-trust-bg2.jpg` | 59,629 | 126,747 | 81,973 | None |
-| `safety-and-trust-bg3.jpg` | 48,858 | 112,557 | 74,564 | None |
-| `about-bg1.jpg` | 85,258 | 177,675 | 120,067 | None |
-| `about-bg2.jpg` | 45,331 | 103,678 | 69,197 | None |
+| `how-work-bg1.jpg` | 127,662 | 127,662 | 112,548 | None |
+| `how-work-bg2.jpg` | 62,022 | 61,900 | 54,994 | EXIF |
+| `how-work-bg3.jpg` | 54,440 | 54,440 | 50,877 | None |
+| `safety-and-trust-bg1.jpg` | 62,908 | 62,908 | 54,523 | None |
+| `safety-and-trust-bg2.jpg` | 59,629 | 59,629 | 58,061 | None |
+| `safety-and-trust-bg3.jpg` | 48,858 | 48,858 | 46,161 | None |
+| `about-bg1.jpg` | 85,258 | 85,258 | 84,668 | None |
+| `about-bg2.jpg` | 45,331 | 45,331 | 42,271 | None |
 
-Only the two home files were larger than 1 MB on arrival. Both were recompressed in place, kept their filenames, stayed inside the 150 KB to 450 KB target and had metadata stripped. Every other supplied slide was already under 1 MB and was kept under 1 MB after progressive JPEG processing. Every 960 variant is under 250 KB. No file in `public/images` exceeds 1 MB.
+Only the two home files were larger than 1 MB on arrival. Both were recompressed in place, kept their filenames, stayed inside the 150 KB to 450 KB target and had metadata stripped. Every other supplied slide was already under 1 MB. Files under 300 KB with no metadata keep their original bytes. Files with metadata had it removed without recompression. Every 960 variant is under 250 KB and never larger than its source. No file in `public/images` exceeds 1 MB.
 
 ### Hero contrast
 

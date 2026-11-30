@@ -48,7 +48,7 @@ Status: all English, Hausa and Arabic copy in this repository is a draft. Native
 - Stage 3B Arabic layout: route timelines, status lists and document tables of contents must mirror in RTL. Logical properties and the `rtl-flip` helper are used, but a native reviewer must check the rendered result.
 - Stage 3A Arabic layout: route timelines, comparison bars and status lists must mirror in RTL. Logical properties and the `rtl-flip` helper are used, but a native reviewer must check the rendered result.
 
-## Every key (789 keys)
+## Every key (788 keys)
 
 | Key | English draft | Review focus |
 | --- | --- | --- |
@@ -334,7 +334,6 @@ Status: all English, Hausa and Arabic copy in this repository is a draft. Native
 | `pageShell.ctaLead` | Join the waitlist and we will tell you when booking opens in your area. | Inner page shell copy. Must not imply the feature is live. |
 | `pageShell.ctaPrimary` | Join the waitlist | Inner page shell copy. Must not imply the feature is live. |
 | `pageShell.ctaSecondary` | Become a founding partner | Inner page shell copy. Must not imply the feature is live. |
-| `footer.brandHome` | Pryvo home | Footer wording. Check legal and contact accuracy. |
 | `footer.status` | Pryvo is preparing to launch. Join the waitlist for updates. | Footer wording. Check legal and contact accuracy. |
 | `footer.contact` | Contact | Footer wording. Check legal and contact accuracy. |
 | `footer.email` | Email | Footer wording. Check legal and contact accuracy. |
