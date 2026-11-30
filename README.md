@@ -41,6 +41,8 @@ On Windows PowerShell, use `Copy-Item .env.example .env.local` instead of `cp`.
 
 Set `NEXT_PUBLIC_SITE_URL` to the live domain before a production build. If it is not set, the build uses `http://localhost:3000` so local metadata stays valid. Canonical links, hreflang, the sitemap and robots.txt read this value.
 
+To judge real page loading speed, run `npm run build` and then `npm run preview`. The development server compiles each page on first visit, so it is not a fair speed test. The Next.js development indicator is disabled because it only reports that first compile. A thin blue RouteProgress bar is shown for client navigation in both development and the static export.
+
 ## Scripts
 
 | Script                            | Purpose                                                              |
@@ -57,6 +59,7 @@ Set `NEXT_PUBLIC_SITE_URL` to the live domain before a production build. If it i
 | `npm run test:interaction`        | Run header, button, FAQ and section interaction checks               |
 | `npm run check:i18n`              | Fail if a locale has a missing or extra message key                  |
 | `npm run check:dashes`            | Fail if an en dash or em dash appears in source, messages or docs    |
+| `npm run check:report-placeholders` | Fail if a review document contains a placeholder                   |
 | `npm run check:rules`             | Fail if the locked rules are missing from `AGENTS.md`                |
 | `npm run check:claims`            | Fail if home copy is missing from `docs/CLAIMS_REGISTER.md`          |
 | `npm run check:contrast`          | Check text, UI and hero accent contrast in both themes               |
