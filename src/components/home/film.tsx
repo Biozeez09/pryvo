@@ -4,7 +4,6 @@ import { getTranslations } from "next-intl/server";
 import { LazyVideoPlayer } from "@/components/media/lazy-video-player";
 import { Container } from "@/components/ui/container";
 import { Reveal } from "@/components/ui/reveal";
-import { RouteLine } from "@/components/ui/route";
 import { Section } from "@/components/ui/section";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { media } from "@/config/media";
@@ -20,12 +19,6 @@ export async function HomeFilm() {
       data-surface="light"
       className="surface-film relative overflow-hidden"
     >
-      <div
-        aria-hidden="true"
-        className="film-route pointer-events-none absolute inset-x-0 bottom-8 hidden md:block"
-      >
-        <RouteLine />
-      </div>
       <Container>
         <Reveal>
           <SectionHeading
