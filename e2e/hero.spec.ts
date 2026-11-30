@@ -163,3 +163,70 @@ test("Stage 3B overlay mirrors in RTL and unused pages have no slides", async ({
     await expect(page.locator("[data-page-hero]"), `${contentPage} has no slides`).toHaveCount(0);
   }
 });
+
+test("about loads the second slide after load and crossfades", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto("/en/about/", { waitUntil: "load" });
+
+  let timing = { loadEventEnd: 0, slides: [] as { name: string; startTime: number }[] };
+  await expect
+    .poll(async () => {
+      timing = await page.evaluate(() => {
+        const navigation = performance.getEntriesByType(
+          "navigation",
+        )[0] as PerformanceNavigationTiming;
+        const slides = performance
+          .getEntriesByType("resource")
+          .filter((entry) => entry.name.includes("about-bg"))
+          .map((entry) => ({
+            name: entry.name,
+            startTime: (entry as PerformanceResourceTiming).startTime,
+          }));
+        return { loadEventEnd: navigation.loadEventEnd, slides };
+      });
+      return timing.slides.some((slide) => slide.name.includes("about-bg2"));
+    }, { timeout: 5_000 })
+    .toBe(true);
+
+  const second = timing.slides.find((slide) => slide.name.includes("about-bg2"));
+  expect(second, "about-bg2 request is recorded").toBeDefined();
+  expect(second?.startTime ?? 0, "about-bg2 starts after the load event").toBeGreaterThanOrEqual(
+    timing.loadEventEnd - 1,
+  );
+
+  const hero = page.locator(pageHero("about"));
+  await expect(hero.locator("img")).toHaveCount(2);
+  await expect(hero.locator("img").first()).toHaveAttribute("src", /about-bg1\.jpg/);
+  await expect(hero.locator("img").nth(1)).toHaveAttribute("src", /about-bg2\.jpg/);
+
+  await expect(hero).toHaveAttribute("data-hero-paused", "false");
+
+  const duration = await hero
+    .locator("img")
+    .first()
+    .evaluate((element) => getComputedStyle(element).transitionDuration);
+  expect(duration).toContain("1.35s");
+
+  await expect(hero).toHaveAttribute("data-hero-active", "2", { timeout: 8_000 });
+});
+
+test("about holds the first slide under reduced motion and the pause control works", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/en/about/", { waitUntil: "load" });
+
+  const hero = page.locator(pageHero("about"));
+  await expect(hero.locator("img")).toHaveCount(1);
+  await expect(hero).toHaveAttribute("data-hero-static", "true");
+  await expect(page.locator("[data-page-hero-toggle]")).toHaveCount(0);
+
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.reload({ waitUntil: "load" });
+
+  await expect(hero.locator("img")).toHaveCount(2);
+  await page.getByRole("button", { name: "Pause background slides" }).click();
+  await expect(hero).toHaveAttribute("data-hero-paused", "true");
+  await page.getByRole("button", { name: "Play background slides" }).click();
+  await expect(hero).toHaveAttribute("data-hero-paused", "false");
+});

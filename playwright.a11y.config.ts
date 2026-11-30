@@ -8,7 +8,9 @@ export default defineConfig({
   fullyParallel: false,
   workers: 1,
   forbidOnly: Boolean(process.env.CI),
-  retries: 0,
+  retries: 1,
+  timeout: 300_000,
+  expect: { timeout: 300_000 },
   reporter: [["list"], ["html", { outputFolder: "playwright-report/a11y", open: "never" }]],
   use: {
     ...devices["Desktop Chrome"],

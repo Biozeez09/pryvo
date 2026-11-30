@@ -1214,6 +1214,7 @@ async function main() {
   results.push(runCheck("check-i18n", ["run", "check:i18n"]));
   results.push(runCheck("check-dashes", ["run", "check:dashes"]));
   results.push(runCheck("check-rules", ["run", "check:rules"]));
+  results.push(runCheck("check-report-placeholders", ["run", "check:report-placeholders"]));
   results.push(runCheck("check-contrast", ["run", "check:contrast"]));
   results.push(runCheck("check-claims", ["run", "check:claims"]));
   results.push(runCheck("scan-secrets", ["run", "scan:secrets"]));

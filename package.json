@@ -25,6 +25,7 @@
     "test:core-pages": "playwright test --config playwright.core.config.ts",
     "check:i18n": "node scripts/check-i18n.mjs",
     "check:dashes": "node scripts/check-dashes.mjs",
+    "check:report-placeholders": "node scripts/check-report-placeholders.mjs",
     "check:rules": "node scripts/check-rules.mjs",
     "check:contrast": "node scripts/check-contrast.mjs",
     "check:claims": "node scripts/check-claims.mjs",
