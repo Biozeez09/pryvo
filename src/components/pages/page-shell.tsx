@@ -4,7 +4,6 @@ import type { ReactNode } from "react";
 
 import { Button, type ButtonVariant } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
-import { RouteLine, RouteNode } from "@/components/ui/route";
 import { cn } from "@/lib/cn";
 import { Link } from "@/i18n/navigation";
 
@@ -92,15 +91,6 @@ export async function PageShell({
               ))}
             </div>
           ) : null}
-
-          <div
-            aria-hidden="true"
-            className="mt-9 flex max-w-xs items-center gap-3 [--pryvo-route-line:rgba(255,255,255,0.4)] [--pryvo-route-node:#ffffff]"
-          >
-            <RouteNode />
-            <RouteLine className="flex-1" />
-            <RouteNode className="border-on-dark bg-transparent" />
-          </div>
         </Container>
       </section>
 

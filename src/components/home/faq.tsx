@@ -4,7 +4,7 @@ import { getTranslations } from "next-intl/server";
 import { FaqHub, type FaqCategory, type FaqEntry } from "@/components/home/faq-hub";
 import { Container } from "@/components/ui/container";
 import { Reveal } from "@/components/ui/reveal";
-import { RouteLine, RouteNode } from "@/components/ui/route";
+
 import { Section } from "@/components/ui/section";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { Link } from "@/i18n/navigation";
@@ -65,11 +65,6 @@ export async function HomeFaq() {
             <SectionHeading id="faq-title" title={t("title")} lead={t("lead")} />
 
             <div className="tile-card mt-8 rounded-[16px] p-5">
-              <div className="flex items-center gap-2" aria-hidden="true">
-                <RouteNode />
-                <RouteLine className="flex-1" />
-                <RouteNode live className="size-3" />
-              </div>
               <h3 className="type-h3 text-text mt-5">{t("trust.title")}</h3>
               <p className="type-body text-muted mt-2 text-sm">{t("trust.body")}</p>
 

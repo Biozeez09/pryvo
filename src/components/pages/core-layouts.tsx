@@ -8,7 +8,7 @@ import { Card } from "@/components/ui/card";
 import { Container } from "@/components/ui/container";
 import { IconTile } from "@/components/ui/icon-tile";
 import { Reveal } from "@/components/ui/reveal";
-import { RouteLine, RouteNode } from "@/components/ui/route";
+import { RouteNode } from "@/components/ui/route";
 import { Section } from "@/components/ui/section";
 import { SectionHeading } from "@/components/ui/section-heading";
 import type { ImageMedia } from "@/config/media";
@@ -207,11 +207,6 @@ export function RouteTimeline({
             <p className="type-body text-muted mt-7 max-w-2xl text-sm">{note}</p>
           </Reveal>
         ) : null}
-        <div aria-hidden="true" className="mt-8 flex max-w-sm items-center gap-3">
-          <RouteNode />
-          <RouteLine className="flex-1" />
-          <RouteNode />
-        </div>
       </Container>
     </Section>
   );

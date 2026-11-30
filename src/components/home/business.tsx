@@ -4,7 +4,7 @@ import { getTranslations } from "next-intl/server";
 import { Button } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
 import { Reveal } from "@/components/ui/reveal";
-import { RouteLine, RouteNode } from "@/components/ui/route";
+import { RouteNode } from "@/components/ui/route";
 import { Section } from "@/components/ui/section";
 import { SectionHeading } from "@/components/ui/section-heading";
 
@@ -54,11 +54,6 @@ export async function HomeBusiness() {
                   </li>
                 ))}
               </ul>
-              <div aria-hidden="true" className="mt-8 flex items-center gap-3">
-                <span className="bg-border h-1.5 w-1.5 rounded-full" />
-                <RouteLine className="flex-1" />
-                <span className="bg-accent h-2.5 w-2.5 rounded-full" />
-              </div>
             </div>
           </Reveal>
         </div>

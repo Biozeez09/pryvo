@@ -3,7 +3,6 @@ import { getTranslations } from "next-intl/server";
 
 import { Button } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
-import { RouteLine, RouteNode } from "@/components/ui/route";
 import { Section } from "@/components/ui/section";
 
 const recoveryLinks = [
@@ -27,12 +26,6 @@ export async function NotFoundContent() {
           </h1>
           <p className="type-lead text-muted mt-4">{t("description")}</p>
           <p className="type-body text-muted mt-3">{tCommon("preLaunch")}</p>
-
-          <div className="mt-10 flex items-center gap-3" aria-hidden="true">
-            <RouteNode />
-            <RouteLine className="flex-1" />
-            <RouteNode />
-          </div>
 
           <nav aria-label={tCommon("backHome")} className="mt-6">
             <ul className="grid gap-3 sm:grid-cols-2">
