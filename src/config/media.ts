@@ -61,6 +61,17 @@ export type VideoMedia = {
   note?: string;
 };
 
+export type PageHeroSlide = {
+  src: string;
+  compactSrc: string;
+  width: number;
+  height: number;
+  compactWidth: number;
+  compactHeight: number;
+  bytes: number;
+  compactBytes: number;
+};
+
 export type CaptionTrack = {
   locale: Locale;
   src: string;
@@ -101,6 +112,7 @@ export type MediaItem = ImageMedia | VideoMedia | AdvertMedia;
 const hero = mediaGenerated.hero;
 const advert = mediaGenerated.advert;
 const suppliedImages = mediaGenerated.suppliedImages;
+const pageHeroes = mediaGenerated.pageHeroes;
 
 if (!advert) {
   throw new Error(
@@ -221,11 +233,11 @@ export const media = {
       height: suppliedImages.wholeJourney.height,
       bytes: suppliedImages.wholeJourney.bytes,
       altKey: "media.homeWholeJourney",
-      recommendedSize: "Supplied 5437x3987 JPEG, served as supplied",
+      recommendedSize: "Optimised progressive JPEG, maximum 1920px wide, with a 960px srcset variant",
       format: "JPEG",
       stockSearchTerms: [],
       available: true,
-      note: "Supplied home photography. Licence, source and model release still need owner records. See docs/MEDIA_TODO.md and docs/LICENSES.md.",
+      note: "Supplied home photography, recompressed by npm run images:page-heroes. Licence, source and model release still need owner records. See docs/MEDIA_TODO.md and docs/LICENSES.md.",
     },
     appOperator: {
       id: "home.appOperator",
@@ -252,11 +264,11 @@ export const media = {
       height: suppliedImages.emptySeats.height,
       bytes: suppliedImages.emptySeats.bytes,
       altKey: "media.homeEmptySeats",
-      recommendedSize: "Supplied 5760x3840 JPEG, served as supplied",
+      recommendedSize: "Optimised progressive JPEG, maximum 1920px wide, with a 960px srcset variant",
       format: "JPEG",
       stockSearchTerms: [],
       available: true,
-      note: "Supplied home photography. Licence, source and model release still need owner records. See docs/MEDIA_TODO.md and docs/LICENSES.md.",
+      note: "Supplied home photography, recompressed by npm run images:page-heroes. Licence, source and model release still need owner records. See docs/MEDIA_TODO.md and docs/LICENSES.md.",
     },
     operators: {
       id: "home.operators",
@@ -620,6 +632,16 @@ export const media = {
     },
   },
 } as const satisfies Record<string, MediaItem | Record<string, MediaItem>>;
+
+export const pageHeroSlides = {
+  howItWorks: pageHeroes.howItWorks,
+  safety: pageHeroes.safety,
+  about: pageHeroes.about,
+  faq: pageHeroes.faq,
+  contact: pageHeroes.contact,
+  privacy: pageHeroes.privacy,
+  terms: pageHeroes.terms,
+} satisfies Record<string, readonly PageHeroSlide[]>;
 
 export const heroPoster = media.hero.poster;
 export const heroVideo = media.hero.video;

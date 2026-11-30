@@ -12,6 +12,7 @@ const nextConfig: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
   productionBrowserSourceMaps: false,
+  devIndicators: false,
   compiler: {
     removeConsole: process.env.NODE_ENV === "production",
   },

@@ -21,6 +21,7 @@ This table records every tool and service used by the repository. It is maintain
 | Prettier                   | Formatting                               | Free                                         | MIT                                          | None                                                       |
 | serve                      | Local static preview and review server   | Free                                         | MIT                                          | None                                                       |
 | ffmpeg                     | Local image and video optimisation       | Free                                         | LGPL 2.1 or later build used locally         | None for this project                                      |
+| sharp                      | Local JPEG resize and metadata stripping | Free                                         | Apache 2.0                                   | None for this project                                      |
 | GitHub Free                | Source control, issues and pull requests | Free, commercial use allowed                 | GitHub Terms of Service                      | More minutes or private repo seats beyond the free allowance |
 | GitHub Actions             | CI checks                                | Free within GitHub Free minutes              | GitHub Terms of Service                      | Extra minutes after the free allowance                     |
 | Dependabot                 | Weekly grouped dependency updates        | Free                                         | GitHub Terms of Service                      | None                                                       |
@@ -36,5 +37,6 @@ This table records every tool and service used by the repository. It is maintain
 - The Semgrep CLI rulesets are `p/security-audit`, `p/owasp-top-ten`, `p/javascript`, `p/typescript`, `p/react` and `p/nextjs`. Only the free registry rulesets are used. No Semgrep platform account or token is required.
 - gitleaks is downloaded as a pinned CLI binary in the workflow. The wrapper action is not used, so no licence gate is added.
 - Lighthouse CI writes reports to `review/lighthouse/`. It does not upload to temporary public storage.
+- Stage 3B reused the installed `sharp` and `ffmpeg` tools through `scripts/optimize-page-images.mjs`. No paid service and no new package was added for page hero images.
 - No analytics, tracking, font CDN, image CDN or paid app service is used.
 - Composer and Laravel tools belong to the backend phase and are not added here. Rule 19 requires `composer audit` when that phase starts.

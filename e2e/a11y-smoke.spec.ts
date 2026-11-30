@@ -164,6 +164,15 @@ for (const locale of locales) {
 }
 
 const corePages = ["operators", "travel", "send-goods", "businesses"] as const;
+const stage3bPages = [
+  "how-it-works",
+  "safety",
+  "about",
+  "faq",
+  "contact",
+  "privacy",
+  "terms",
+] as const;
 
 for (const locale of locales) {
   for (const theme of themes) {
@@ -182,6 +191,32 @@ for (const locale of locales) {
           const message =
             results.violations.length > 0
               ? `Accessibility violations for ${corePage} ${locale} ${theme} ${viewport.name}:\n\n${describeViolations(results.violations)}`
+              : "";
+
+          expect(results.violations, message).toEqual([]);
+        }
+      });
+    }
+  }
+}
+
+for (const locale of locales) {
+  for (const theme of themes) {
+    for (const viewport of viewports) {
+      test(`Stage 3B pages pass axe WCAG AA: ${locale}, ${theme}, ${viewport.name}`, async ({
+        page,
+      }) => {
+        for (const contentPage of stage3bPages) {
+          await preparePage(page, locale, theme, viewport.width, viewport.height, `/${contentPage}/`);
+          await expect(page.locator("h1")).toHaveCount(1);
+
+          const results = await new AxeBuilder({ page })
+            .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
+            .analyze();
+
+          const message =
+            results.violations.length > 0
+              ? `Accessibility violations for ${contentPage} ${locale} ${theme} ${viewport.name}:\n\n${describeViolations(results.violations)}`
               : "";
 
           expect(results.violations, message).toEqual([]);

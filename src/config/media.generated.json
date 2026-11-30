@@ -132,16 +132,16 @@
   "suppliedImages": {
     "emptySeats": {
       "src": "/images/every-empty-seat.jpg",
-      "width": 5760,
-      "height": 3840,
-      "bytes": 2851929,
+      "width": 1920,
+      "height": 1280,
+      "bytes": 338466,
       "format": "JPEG"
     },
     "wholeJourney": {
       "src": "/images/the-whole-journey.jpg",
-      "width": 5437,
-      "height": 3987,
-      "bytes": 3603329,
+      "width": 1920,
+      "height": 1408,
+      "bytes": 389598,
       "format": "JPEG"
     },
     "travelBg1": {
@@ -256,5 +256,97 @@
       "bytes": 146274,
       "format": "JPEG"
     }
+  },
+  "pageHeroes": {
+    "howItWorks": [
+      {
+        "src": "/images/how-work-bg1.jpg",
+        "compactSrc": "/images/how-work-bg1-960.jpg",
+        "width": 736,
+        "height": 736,
+        "compactWidth": 960,
+        "compactHeight": 960,
+        "bytes": 127662,
+        "compactBytes": 112548
+      },
+      {
+        "src": "/images/how-work-bg2.jpg",
+        "compactSrc": "/images/how-work-bg2-960.jpg",
+        "width": 736,
+        "height": 981,
+        "compactWidth": 960,
+        "compactHeight": 1280,
+        "bytes": 61900,
+        "compactBytes": 54994
+      },
+      {
+        "src": "/images/how-work-bg3.jpg",
+        "compactSrc": "/images/how-work-bg3-960.jpg",
+        "width": 512,
+        "height": 512,
+        "compactWidth": 960,
+        "compactHeight": 960,
+        "bytes": 54440,
+        "compactBytes": 50877
+      }
+    ],
+    "safety": [
+      {
+        "src": "/images/safety-and-trust-bg1.jpg",
+        "compactSrc": "/images/safety-and-trust-bg1-960.jpg",
+        "width": 735,
+        "height": 490,
+        "compactWidth": 960,
+        "compactHeight": 640,
+        "bytes": 62908,
+        "compactBytes": 54523
+      },
+      {
+        "src": "/images/safety-and-trust-bg2.jpg",
+        "compactSrc": "/images/safety-and-trust-bg2-960.jpg",
+        "width": 736,
+        "height": 736,
+        "compactWidth": 960,
+        "compactHeight": 960,
+        "bytes": 59629,
+        "compactBytes": 58061
+      },
+      {
+        "src": "/images/safety-and-trust-bg3.jpg",
+        "compactSrc": "/images/safety-and-trust-bg3-960.jpg",
+        "width": 735,
+        "height": 490,
+        "compactWidth": 960,
+        "compactHeight": 640,
+        "bytes": 48858,
+        "compactBytes": 46161
+      }
+    ],
+    "about": [
+      {
+        "src": "/images/about-bg1.jpg",
+        "compactSrc": "/images/about-bg1-960.jpg",
+        "width": 736,
+        "height": 736,
+        "compactWidth": 960,
+        "compactHeight": 960,
+        "bytes": 85258,
+        "compactBytes": 84668
+      },
+      {
+        "src": "/images/about-bg2.jpg",
+        "compactSrc": "/images/about-bg2-960.jpg",
+        "width": 736,
+        "height": 736,
+        "compactWidth": 960,
+        "compactHeight": 960,
+        "bytes": 45331,
+        "compactBytes": 42271
+      }
+    ],
+    "faq": [],
+    "contact": [],
+    "privacy": [],
+    "terms": []
   }
 }

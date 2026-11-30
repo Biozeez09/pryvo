@@ -1,6 +1,6 @@
 # Claims register
 
-This register lists every public claim in the hero, home sections, film and the four Stage 3A core pages. It is generated from `messages/en.json` by `npm run docs:claims-register`.
+This register lists every public claim in the hero, home sections, film, the four Stage 3A core pages and the seven Stage 3B content pages. It is generated from `messages/en.json` by `npm run docs:claims-register`.
 
 `npm run check:claims` and `src/lib/home-claims.test.ts` fail when a registered claim is missing. When copy changes, update the message catalogue, regenerate this file, then run `npm run docs:owner-decisions` and `npm run docs:translation-review`.
 
@@ -21,17 +21,19 @@ This register lists every public claim in the hero, home sections, film and the 
 - Business invoicing and account management scope.
 - Hero and advert media licence, source URL, contributor and model release.
 - Legal review of privacy, terms and marketplace obligations.
+- Confirmation of Stage 3B safety evidence, verification labels and FAQ decisions.
+- Source, licence, release status and alt text for Stage 3B hero photographs.
 
 The grouped worksheet with empty decision and date columns is `docs/OWNER_DECISIONS.md`.
 
 ## Summary
 
-- Published: 58
-- Planned: 294
-- Needs owner decision: 69
+- Published: 44
+- Planned: 495
+- Needs owner decision: 146
 - Draft translation: 0
 
-Generated on 2026-11-22.
+Generated on 2026-11-24.
 
 | Key | English copy | Status | Note |
 | --- | --- | --- | --- |
@@ -438,21 +440,285 @@ Generated on 2026-11-22.
 | `pages.businesses.records.items.receipts` | Digital receipts | Planned | Describes a product feature that is not live yet. |
 | `pages.businesses.records.items.trips` | Trip records | Planned | Describes a product feature that is not live yet. |
 | `pages.businesses.records.note` | Record formats and retention need owner and legal review. | Needs owner decision | Invoicing, budgets, account management and record retention need owner and legal approval. |
-| `pages.howItWorks.title` | How it works | Published | Visible on the pre-launch site today. |
-| `pages.howItWorks.lead` | Choose what you want to move, compare options, pay safely and track the journey. | Published | Visible on the pre-launch site today. |
-| `pages.safety.title` | Safety and trust | Published | Visible on the pre-launch site today. |
-| `pages.safety.lead` | Verified operators, tracked journeys, trip sharing and digital receipts. | Published | Visible on the pre-launch site today. |
-| `pages.about.title` | About | Published | Visible on the pre-launch site today. |
-| `pages.about.lead` | Pryvo is a trusted digital bridge between people who need to move something and verified operators who can move it. | Published | Visible on the pre-launch site today. |
-| `pages.faq.title` | FAQ | Published | Visible on the pre-launch site today. |
-| `pages.faq.lead` | Answers to common questions before launch. | Published | Visible on the pre-launch site today. |
-| `pages.contact.title` | Contact | Published | Visible on the pre-launch site today. |
-| `pages.contact.lead` | Have a question? Send us a message and we will reply as soon as we can. | Published | Visible on the pre-launch site today. |
+| `pages.howItWorks.title` | How Pryvo is designed to work | Planned | Describes a product feature that is not live yet. |
+| `pages.howItWorks.lead` | Two clear paths, one simple journey. Booking, tracking and payments are planned and are not live yet. | Planned | Describes a product feature that is not live yet. |
+| `pages.howItWorks.process.title` | See the journey before it opens | Planned | Describes a product feature that is not live yet. |
+| `pages.howItWorks.process.lead` | Choose the path that fits you. Each step is a planned commitment, not a live feature. | Planned | Describes a product feature that is not live yet. |
+| `pages.howItWorks.process.label` | Choose a journey view | Planned | Describes a product feature that is not live yet. |
+| `pages.howItWorks.process.travellers.label` | For travellers | Planned | Describes a product feature that is not live yet. |
+| `pages.howItWorks.process.travellers.heading` | Traveller journey | Planned | Describes a product feature that is not live yet. |
+| `pages.howItWorks.process.travellers.note` | No prices, dates or routes are confirmed yet. | Planned | Describes a product feature that is not live yet. |
+| `pages.howItWorks.process.travellers.steps.one.title` | Choose what you are moving | Planned | Describes a product feature that is not live yet. |
+| `pages.howItWorks.process.travellers.steps.one.body` | Pick a seat or an item, then see the options planned for that route. | Planned | Describes a product feature that is not live yet. |
+| `pages.howItWorks.process.travellers.steps.two.title` | Compare before you confirm | Planned | Describes a product feature that is not live yet. |
+| `pages.howItWorks.process.travellers.steps.two.body` | Trip details and prices will be shown before you confirm. Prices are not final yet. | Planned | Describes a product feature that is not live yet. |
+| `pages.howItWorks.process.travellers.steps.three.title` | Confirm and prepare | Planned | Describes a product feature that is not live yet. |
+| `pages.howItWorks.process.travellers.steps.three.body` | When booking opens, you will confirm the trip and see where to meet. | Planned | Describes a product feature that is not live yet. |
+| `pages.howItWorks.process.travellers.steps.four.title` | Follow the trip | Planned | Describes a product feature that is not live yet. |
+| `pages.howItWorks.process.travellers.steps.four.body` | Live tracking and journey sharing are planned. | Planned | Describes a product feature that is not live yet. |
+| `pages.howItWorks.process.travellers.steps.five.title` | Finish in one place | Planned | Describes a product feature that is not live yet. |
+| `pages.howItWorks.process.travellers.steps.five.body` | Receipts and support are planned to stay with the trip. | Planned | Describes a product feature that is not live yet. |
+| `pages.howItWorks.process.operators.label` | For operators | Planned | Describes a product feature that is not live yet. |
+| `pages.howItWorks.process.operators.heading` | Operator journey | Planned | Describes a product feature that is not live yet. |
+| `pages.howItWorks.process.operators.note` | Commission, payout timing and approval rules still need owner confirmation. | Needs owner decision | Commission, payout timing and approval rules need owner approval. |
+| `pages.howItWorks.process.operators.steps.one.title` | Register interest | Planned | Describes a product feature that is not live yet. |
+| `pages.howItWorks.process.operators.steps.one.body` | Use the operator pre-registration page. Final terms are not published yet. | Planned | Describes a product feature that is not live yet. |
+| `pages.howItWorks.process.operators.steps.two.title` | Share your route | Planned | Describes a product feature that is not live yet. |
+| `pages.howItWorks.process.operators.steps.two.body` | Planned trips and spare capacity will be listed for review. | Planned | Describes a product feature that is not live yet. |
+| `pages.howItWorks.process.operators.steps.three.title` | Review each request | Planned | Describes a product feature that is not live yet. |
+| `pages.howItWorks.process.operators.steps.three.body` | Operators are planned to confirm each booking before a trip starts. | Planned | Describes a product feature that is not live yet. |
+| `pages.howItWorks.process.operators.steps.four.title` | Run the trip | Planned | Describes a product feature that is not live yet. |
+| `pages.howItWorks.process.operators.steps.four.body` | Trip details are planned for the operator app, which is not available yet. | Planned | Describes a product feature that is not live yet. |
+| `pages.howItWorks.process.operators.steps.five.title` | Keep records | Planned | Describes a product feature that is not live yet. |
+| `pages.howItWorks.process.operators.steps.five.body` | Trip and payment records are planned to stay in one place. | Planned | Describes a product feature that is not live yet. |
+| `pages.howItWorks.next.title` | Choose your next step | Planned | Describes a product feature that is not live yet. |
+| `pages.howItWorks.next.lead` | Pryvo is preparing to launch. These links are for interest and updates, not for booking. | Planned | Describes a product feature that is not live yet. |
+| `pages.howItWorks.next.travellerCta` | Join the waitlist | Planned | Describes a product feature that is not live yet. |
+| `pages.howItWorks.next.operatorCta` | Pre-register as an operator | Planned | Describes a product feature that is not live yet. |
+| `pages.howItWorks.next.note` | No booking, payment or tracking is live today. | Planned | Describes a product feature that is not live yet. |
+| `pages.safety.title` | Safety and trust, by design | Planned | Describes a product feature that is not live yet. |
+| `pages.safety.lead` | A planned approach to checks, trip details and support. No verification, booking or tracking is live today. | Planned | Describes a product feature that is not live yet. |
+| `pages.safety.review.title` | How the checks are planned | Planned | Describes a product feature that is not live yet. |
+| `pages.safety.review.lead` | Nine steps across three stages. The final evidence and rules need owner approval. | Needs owner decision | Final verification evidence, labels and rules need owner approval. |
+| `pages.safety.review.label` | Choose a safety stage | Planned | Describes a product feature that is not live yet. |
+| `pages.safety.review.before.label` | Before | Planned | Describes a product feature that is not live yet. |
+| `pages.safety.review.before.heading` | Before a trip | Planned | Describes a product feature that is not live yet. |
+| `pages.safety.review.before.steps.one.title` | Operator checks planned | Planned | Describes a product feature that is not live yet. |
+| `pages.safety.review.before.steps.one.body` | Identity and document checks are planned before approval. | Planned | Describes a product feature that is not live yet. |
+| `pages.safety.review.before.steps.two.title` | Vehicle details planned | Planned | Describes a product feature that is not live yet. |
+| `pages.safety.review.before.steps.two.body` | Vehicle details are planned to be reviewed before a trip is listed. | Planned | Describes a product feature that is not live yet. |
+| `pages.safety.review.before.steps.three.title` | Trip details shown | Planned | Describes a product feature that is not live yet. |
+| `pages.safety.review.before.steps.three.body` | Pickup, destination and route details will be shown before confirmation. | Planned | Describes a product feature that is not live yet. |
+| `pages.safety.review.during.label` | During | Planned | Describes a product feature that is not live yet. |
+| `pages.safety.review.during.heading` | During a trip | Planned | Describes a product feature that is not live yet. |
+| `pages.safety.review.during.steps.four.title` | Confirm the trip | Planned | Describes a product feature that is not live yet. |
+| `pages.safety.review.during.steps.four.body` | Operators are planned to confirm each trip before it starts. | Planned | Describes a product feature that is not live yet. |
+| `pages.safety.review.during.steps.five.title` | Follow the route | Planned | Describes a product feature that is not live yet. |
+| `pages.safety.review.during.steps.five.body` | Live tracking is planned, with a clear way to see progress. | Planned | Describes a product feature that is not live yet. |
+| `pages.safety.review.during.steps.six.title` | Share the journey | Planned | Describes a product feature that is not live yet. |
+| `pages.safety.review.during.steps.six.body` | Sharing the trip with someone you trust is planned. | Planned | Describes a product feature that is not live yet. |
+| `pages.safety.review.after.label` | After | Planned | Describes a product feature that is not live yet. |
+| `pages.safety.review.after.heading` | After a trip | Planned | Describes a product feature that is not live yet. |
+| `pages.safety.review.after.steps.seven.title` | Receipt saved | Planned | Describes a product feature that is not live yet. |
+| `pages.safety.review.after.steps.seven.body` | Receipts are planned to stay with the trip record. | Planned | Describes a product feature that is not live yet. |
+| `pages.safety.review.after.steps.eight.title` | Report a problem | Planned | Describes a product feature that is not live yet. |
+| `pages.safety.review.after.steps.eight.body` | A report tool is planned for problems after a trip. | Planned | Describes a product feature that is not live yet. |
+| `pages.safety.review.after.steps.nine.title` | Support follows up | Planned | Describes a product feature that is not live yet. |
+| `pages.safety.review.after.steps.nine.body` | Support review is planned. Response times are not confirmed. | Planned | Describes a product feature that is not live yet. |
+| `pages.safety.statuses.title` | Five planned verification statuses | Planned | Describes a product feature that is not live yet. |
+| `pages.safety.statuses.lead` | Each status pairs a word with an icon so the meaning stays clear. Final labels and rules need owner confirmation. | Needs owner decision | Final verification evidence, labels and rules need owner approval. |
+| `pages.safety.statuses.verified.title` | Verified | Planned | Describes a product feature that is not live yet. |
+| `pages.safety.statuses.verified.body` | Planned status after the agreed checks are complete. | Planned | Describes a product feature that is not live yet. |
+| `pages.safety.statuses.pending.title` | Pending | Planned | Describes a product feature that is not live yet. |
+| `pages.safety.statuses.pending.body` | Checks are not complete. Details need owner confirmation. | Planned | Describes a product feature that is not live yet. |
+| `pages.safety.statuses.expiring.title` | Expiring | Planned | Describes a product feature that is not live yet. |
+| `pages.safety.statuses.expiring.body` | A planned reminder that a document needs review. | Planned | Describes a product feature that is not live yet. |
+| `pages.safety.statuses.expired.title` | Expired | Planned | Describes a product feature that is not live yet. |
+| `pages.safety.statuses.expired.body` | A document is no longer accepted. Rules need owner confirmation. | Planned | Describes a product feature that is not live yet. |
+| `pages.safety.statuses.rejected.title` | Not approved | Planned | Describes a product feature that is not live yet. |
+| `pages.safety.statuses.rejected.body` | The application did not meet the agreed checks. Appeal rules need owner confirmation. | Planned | Describes a product feature that is not live yet. |
+| `pages.safety.statuses.note` | These labels describe a planned system. They do not mean any operator is verified today. | Needs owner decision | Final verification evidence, labels and rules need owner approval. |
+| `pages.safety.final.title` | Ask about safety | Planned | Describes a product feature that is not live yet. |
+| `pages.safety.final.lead` | Read the full answers or contact the team. No trip or payment is live today. | Planned | Describes a product feature that is not live yet. |
+| `pages.safety.final.contactCta` | Contact Pryvo | Planned | Describes a product feature that is not live yet. |
+| `pages.safety.final.faqCta` | Read the FAQ | Planned | Describes a product feature that is not live yet. |
+| `pages.safety.final.note` | Pryvo is preparing to launch. | Planned | Describes a product feature that is not live yet. |
+| `pages.about.title` | About Pryvo | Planned | Describes a product feature that is not live yet. |
+| `pages.about.lead` | The trusted bridge we are building for movement across Nigeria. Pryvo is pre-launch and is not a transport company. | Planned | Describes a product feature that is not live yet. |
+| `pages.about.story.title` | Why we are building Pryvo | Planned | Describes a product feature that is not live yet. |
+| `pages.about.story.lead` | A plain idea, built carefully before anything goes live. | Planned | Describes a product feature that is not live yet. |
+| `pages.about.story.missionLabel` | Mission | Planned | Describes a product feature that is not live yet. |
+| `pages.about.story.mission` | Make moving something simple, clear and safe across Nigeria. | Planned | Describes a product feature that is not live yet. |
+| `pages.about.story.p1` | Pryvo is being built as a trusted digital bridge between people who need to move something and the operators who can move it. People, parcels, stock and cargo all need a clear way to be arranged and followed. | Planned | Describes a product feature that is not live yet. |
+| `pages.about.story.p2` | We are not a transport company. The plan is to bring trusted operators, clear trip details and one place for payment and records into a single experience. | Planned | Describes a product feature that is not live yet. |
+| `pages.about.story.p3` | Today the site is pre-launch. There are no accounts, bookings or payments. The work now is to design the checks, the apps and the support model before launch. | Planned | Describes a product feature that is not live yet. |
+| `pages.about.values.title` | The values guiding the build | Planned | Describes a product feature that is not live yet. |
+| `pages.about.values.lead` | Three words we use to test every planned feature. | Planned | Describes a product feature that is not live yet. |
+| `pages.about.values.reliable.title` | Reliable | Planned | Describes a product feature that is not live yet. |
+| `pages.about.values.reliable.body` | Confirmations and clear pickup details are planned for every trip. | Planned | Describes a product feature that is not live yet. |
+| `pages.about.values.confident.title` | Confident | Planned | Describes a product feature that is not live yet. |
+| `pages.about.values.confident.body` | Details and receipts are planned to be easy to find before and after a journey. | Planned | Describes a product feature that is not live yet. |
+| `pages.about.values.trustworthy.title` | Trustworthy | Planned | Describes a product feature that is not live yet. |
+| `pages.about.values.trustworthy.body` | Verification and problem reporting are planned, with final rules still to be confirmed. | Planned | Describes a product feature that is not live yet. |
+| `pages.about.roadmap.title` | Now, next, then | Planned | Describes a product feature that is not live yet. |
+| `pages.about.roadmap.lead` | Three stops with no public dates until each one is ready. | Planned | Describes a product feature that is not live yet. |
+| `pages.about.roadmap.now.title` | Now | Planned | Describes a product feature that is not live yet. |
+| `pages.about.roadmap.now.body` | Design the core booking, tracking and payment experience. | Planned | Describes a product feature that is not live yet. |
+| `pages.about.roadmap.next.title` | Next | Planned | Describes a product feature that is not live yet. |
+| `pages.about.roadmap.next.body` | Add more routes, operators and business tools after review. | Planned | Describes a product feature that is not live yet. |
+| `pages.about.roadmap.then.title` | Then | Planned | Describes a product feature that is not live yet. |
+| `pages.about.roadmap.then.body` | Grow across Nigeria with rewards and new services. | Planned | Describes a product feature that is not live yet. |
+| `pages.about.final.title` | Join the early conversation | Planned | Describes a product feature that is not live yet. |
+| `pages.about.final.lead` | Follow launch updates or register interest as an operator. Neither path creates an account today. | Planned | Describes a product feature that is not live yet. |
+| `pages.about.final.waitlistCta` | Join the waitlist | Planned | Describes a product feature that is not live yet. |
+| `pages.about.final.operatorCta` | Pre-register as an operator | Planned | Describes a product feature that is not live yet. |
+| `pages.about.final.note` | No launch date has been announced. | Planned | Describes a product feature that is not live yet. |
+| `pages.faq.title` | Questions before launch | Planned | Describes a product feature that is not live yet. |
+| `pages.faq.lead` | Clear answers about what Pryvo is today, what is planned and what still needs a decision. | Planned | Describes a product feature that is not live yet. |
+| `pages.faq.groups.title` | Questions by topic | Planned | Describes a product feature that is not live yet. |
+| `pages.faq.groups.lead` | Use the in page links to jump to a topic. Every answer remains in the page. | Planned | Describes a product feature that is not live yet. |
+| `pages.faq.groups.tocLabel` | Question topics | Planned | Describes a product feature that is not live yet. |
+| `pages.faq.groups.general.label` | General and launch | Planned | Describes a product feature that is not live yet. |
+| `pages.faq.groups.general.items.item1` | what | Planned | Describes a product feature that is not live yet. |
+| `pages.faq.groups.general.items.item2` | live | Planned | Describes a product feature that is not live yet. |
+| `pages.faq.groups.general.items.item3` | launch | Planned | Describes a product feature that is not live yet. |
+| `pages.faq.groups.general.items.item4` | where | Planned | Describes a product feature that is not live yet. |
+| `pages.faq.groups.travellers.label` | Travellers and goods | Planned | Describes a product feature that is not live yet. |
+| `pages.faq.groups.travellers.items.item1` | cost | Planned | Describes a product feature that is not live yet. |
+| `pages.faq.groups.travellers.items.item2` | payments | Planned | Describes a product feature that is not live yet. |
+| `pages.faq.groups.travellers.items.item3` | tracking | Planned | Describes a product feature that is not live yet. |
+| `pages.faq.groups.travellers.items.item4` | languages | Planned | Describes a product feature that is not live yet. |
+| `pages.faq.groups.operators.label` | Operators and businesses | Planned | Describes a product feature that is not live yet. |
+| `pages.faq.groups.operators.items.item1` | verification | Planned | Describes a product feature that is not live yet. |
+| `pages.faq.groups.operators.items.item2` | business | Planned | Describes a product feature that is not live yet. |
+| `pages.faq.groups.operators.items.item3` | join | Planned | Describes a product feature that is not live yet. |
+| `pages.faq.groups.operators.items.item4` | fee | Planned | Describes a product feature that is not live yet. |
+| `pages.faq.groups.note` | No answer here implies that booking, payment or tracking is live. | Planned | Describes a product feature that is not live yet. |
+| `pages.faq.final.title` | Still need an answer | Planned | Describes a product feature that is not live yet. |
+| `pages.faq.final.lead` | Read the safety page or contact the team. No contact form is live yet. | Planned | Describes a product feature that is not live yet. |
+| `pages.faq.final.safetyCta` | Read about safety | Planned | Describes a product feature that is not live yet. |
+| `pages.faq.final.contactCta` | Contact Pryvo | Planned | Describes a product feature that is not live yet. |
+| `pages.faq.final.note` | Pryvo is preparing to launch. | Planned | Describes a product feature that is not live yet. |
+| `pages.faq.answers.what.question` | What is Pryvo? | Planned | Describes a product feature that is not live yet. |
+| `pages.faq.answers.what.answer` | Pryvo is being built as a trusted digital bridge between people who need to move something and the verified operators who can move it. We are not a transport company. | Planned | Describes a product feature that is not live yet. |
+| `pages.faq.answers.live.question` | Is Pryvo live yet? | Planned | Describes a product feature that is not live yet. |
+| `pages.faq.answers.live.answer` | No. Pryvo is preparing to launch. Booking, tracking and payments are not live. Join the waitlist for updates. | Planned | Describes a product feature that is not live yet. |
+| `pages.faq.answers.launch.question` | When will Pryvo launch? | Planned | Describes a product feature that is not live yet. |
+| `pages.faq.answers.launch.answer` | We have not set a public launch date. Join the waitlist and we will tell you when booking opens. | Planned | Describes a product feature that is not live yet. |
+| `pages.faq.answers.where.question` | Where will Pryvo launch first? | Planned | Describes a product feature that is not live yet. |
+| `pages.faq.answers.where.answer` | The first city and corridor have not been confirmed. We will publish them when the decision is final. | Needs owner decision | The answer depends on a decision the owner has not made. |
+| `pages.faq.answers.cost.question` | How much will a trip or delivery cost? | Planned | Describes a product feature that is not live yet. |
+| `pages.faq.answers.cost.answer` | Fares, fees and commission are not final. You will see the price before you confirm anything. | Needs owner decision | The answer depends on a decision the owner has not made. |
+| `pages.faq.answers.payments.question` | How will payments work? | Planned | Describes a product feature that is not live yet. |
+| `pages.faq.answers.payments.answer` | Payments are being planned. We will explain the available methods, receipts and refund rules before launch. | Needs owner decision | The answer depends on a decision the owner has not made. |
+| `pages.faq.answers.tracking.question` | Can I track a trip or parcel? | Planned | Describes a product feature that is not live yet. |
+| `pages.faq.answers.tracking.answer` | Trip and parcel tracking is planned. Sharing a journey with someone you trust is also planned. | Planned | Describes a product feature that is not live yet. |
+| `pages.faq.answers.languages.question` | Which languages are supported? | Planned | Describes a product feature that is not live yet. |
+| `pages.faq.answers.languages.answer` | The website is being built in English, Hausa and Arabic. Arabic pages use a right to left layout. Hausa and Arabic copy is still in draft review. | Planned | Describes a product feature that is not live yet. |
+| `pages.faq.answers.verification.question` | How are operators verified? | Planned | Describes a product feature that is not live yet. |
+| `pages.faq.answers.verification.answer` | We plan to check identity, documents and vehicle details before approval. The final steps still need owner confirmation. | Needs owner decision | The answer depends on a decision the owner has not made. |
+| `pages.faq.answers.business.question` | Can my business get invoices? | Planned | Describes a product feature that is not live yet. |
+| `pages.faq.answers.business.answer` | Invoicing and dedicated account management are planned for business accounts. The details are not final. | Needs owner decision | The answer depends on a decision the owner has not made. |
+| `pages.faq.answers.join.question` | How do I join as an operator? | Planned | Describes a product feature that is not live yet. |
+| `pages.faq.answers.join.answer` | Use the operator pre-registration page to register interest. Commission, payout timing and founding partner benefits still need owner confirmation. | Needs owner decision | The answer depends on a decision the owner has not made. |
+| `pages.faq.answers.fee.question` | Is there a fee for operators? | Planned | Describes a product feature that is not live yet. |
+| `pages.faq.answers.fee.answer` | The joining fee and commission model are not confirmed. The owner must decide them before launch. Pre-register and we will share the final terms. | Needs owner decision | Fee and commission model need owner approval. |
+| `pages.contact.title` | Contact Pryvo | Planned | Describes a product feature that is not live yet. |
+| `pages.contact.lead` | No contact channel is published yet. Use one of the honest paths below while Pryvo prepares to launch. | Planned | Describes a product feature that is not live yet. |
+| `pages.contact.channels.title` | Published channels | Planned | Describes a product feature that is not live yet. |
+| `pages.contact.channels.lead` | We only show channels that the owner has confirmed. | Planned | Describes a product feature that is not live yet. |
+| `pages.contact.channels.email` | Email | Planned | Describes a product feature that is not live yet. |
+| `pages.contact.channels.phone` | Phone | Planned | Describes a product feature that is not live yet. |
+| `pages.contact.channels.address` | Address | Planned | Describes a product feature that is not live yet. |
+| `pages.contact.channels.social` | Social | Planned | Describes a product feature that is not live yet. |
+| `pages.contact.channels.none` | No email, phone number, address or social channel has been published yet. | Planned | Describes a product feature that is not live yet. |
+| `pages.contact.channels.note` | This page does not collect messages. A contact form is not live. | Planned | Describes a product feature that is not live yet. |
+| `pages.contact.paths.title` | Three paths you can take | Planned | Describes a product feature that is not live yet. |
+| `pages.contact.paths.lead` | Each link goes to a page that is ready today. | Planned | Describes a product feature that is not live yet. |
+| `pages.contact.paths.operator.title` | Operator pre-registration | Planned | Describes a product feature that is not live yet. |
+| `pages.contact.paths.operator.body` | Register interest and read what still needs a decision. | Planned | Describes a product feature that is not live yet. |
+| `pages.contact.paths.business.title` | Business transport | Planned | Describes a product feature that is not live yet. |
+| `pages.contact.paths.business.body` | See the planned transport and logistics options for teams. | Planned | Describes a product feature that is not live yet. |
+| `pages.contact.paths.faq.title` | Questions and answers | Planned | Describes a product feature that is not live yet. |
+| `pages.contact.paths.faq.body` | Check the launch, payment and verification answers first. | Planned | Describes a product feature that is not live yet. |
+| `pages.contact.final.title` | Check back as details are confirmed | Planned | Describes a product feature that is not live yet. |
+| `pages.contact.final.lead` | A confirmed channel will appear here when the owner publishes one. Until then, the FAQ is the clearest source. | Planned | Describes a product feature that is not live yet. |
+| `pages.contact.final.faqCta` | Read the FAQ | Planned | Describes a product feature that is not live yet. |
+| `pages.contact.final.note` | No launch date has been announced. | Planned | Describes a product feature that is not live yet. |
 | `pages.operatorRegistration.title` | Operator pre-registration | Published | Visible on the pre-launch site today. |
 | `pages.operatorRegistration.lead` | Register your interest in the Founding Partner Programme. | Published | Visible on the pre-launch site today. |
 | `pages.waitlist.title` | Waitlist | Published | Visible on the pre-launch site today. |
 | `pages.waitlist.lead` | Join the waitlist and we will tell you when booking opens. | Published | Visible on the pre-launch site today. |
-| `pages.privacy.title` | Privacy | Published | Visible on the pre-launch site today. |
-| `pages.privacy.lead` | Our privacy notice is being prepared and will be reviewed by a lawyer before launch. | Published | Visible on the pre-launch site today. |
-| `pages.terms.title` | Terms | Published | Visible on the pre-launch site today. |
-| `pages.terms.lead` | Our terms of use are being prepared and will be reviewed by a lawyer before launch. | Published | Visible on the pre-launch site today. |
+| `pages.privacy.title` | Privacy notice, draft | Planned | Describes a product feature that is not live yet. |
+| `pages.privacy.lead` | A draft privacy notice for review. It describes this pre-launch website only, not a live Pryvo account or booking system. | Planned | Describes a product feature that is not live yet. |
+| `pages.privacy.document.title` | Draft privacy notice | Needs owner decision | Draft legal text needs Nigerian lawyer review before launch. |
+| `pages.privacy.document.lead` | This draft will be reviewed by a Nigerian lawyer before launch. It is not a final policy. | Needs owner decision | Draft legal text needs Nigerian lawyer review before launch. |
+| `pages.privacy.document.draftNotice` | Draft for legal review. Do not treat this as a final privacy policy. | Needs owner decision | Draft legal text needs Nigerian lawyer review before launch. |
+| `pages.privacy.document.lastUpdated` | Last updated: to be confirmed | Needs owner decision | Draft legal text needs Nigerian lawyer review before launch. |
+| `pages.privacy.document.tocLabel` | On this page | Needs owner decision | Draft legal text needs Nigerian lawyer review before launch. |
+| `pages.privacy.document.sections.who.title` | Who we are | Needs owner decision | Draft legal text needs Nigerian lawyer review before launch. |
+| `pages.privacy.document.sections.who.p1` | Pryvo is preparing a digital bridge for movement across Nigeria. This website currently provides information and pre-launch interest pages. | Needs owner decision | Draft legal text needs Nigerian lawyer review before launch. |
+| `pages.privacy.document.sections.who.p2` | No operator, traveller or business account can be created on this site today. | Needs owner decision | Draft legal text needs Nigerian lawyer review before launch. |
+| `pages.privacy.document.sections.today.title` | What this site does today | Needs owner decision | Draft legal text needs Nigerian lawyer review before launch. |
+| `pages.privacy.document.sections.today.p1` | There are no accounts and no forms on this website. It does not accept bookings, payments, messages or uploaded documents. | Needs owner decision | Draft legal text needs Nigerian lawyer review before launch. |
+| `pages.privacy.document.sections.today.p2` | There is no analytics service and no advertising tracker on this website. | Needs owner decision | Draft legal text needs Nigerian lawyer review before launch. |
+| `pages.privacy.document.sections.today.p3` | The only information stored in your browser is your theme choice and your language choice. Those preferences stay in your browser and are not sent to Pryvo by this site. | Needs owner decision | Draft legal text needs Nigerian lawyer review before launch. |
+| `pages.privacy.document.sections.future.title` | What may be collected later | Needs owner decision | Draft legal text needs Nigerian lawyer review before launch. |
+| `pages.privacy.document.sections.future.p1` | If accounts, booking tools, verification or support channels are introduced, the final privacy policy will explain what information is collected and why. | Needs owner decision | Draft legal text needs Nigerian lawyer review before launch. |
+| `pages.privacy.document.sections.future.p2` | That policy must be approved before any such feature goes live. No date is promised here. | Needs owner decision | Draft legal text needs Nigerian lawyer review before launch. |
+| `pages.privacy.document.sections.use.title` | How information would be used | Needs owner decision | Draft legal text needs Nigerian lawyer review before launch. |
+| `pages.privacy.document.sections.use.p1` | Any future use of personal information must have a clear purpose, a legal basis and a plain explanation in the final policy. | Needs owner decision | Draft legal text needs Nigerian lawyer review before launch. |
+| `pages.privacy.document.sections.use.p2` | Sensitive identifiers, documents and payment details would need a separate notice, strict access rules and a reviewed retention period. | Needs owner decision | Draft legal text needs Nigerian lawyer review before launch. |
+| `pages.privacy.document.sections.sharing.title` | Sharing and retention | Needs owner decision | Draft legal text needs Nigerian lawyer review before launch. |
+| `pages.privacy.document.sections.sharing.p1` | This draft does not claim that information is shared with partners, operators or third parties. Any such practice must be described and approved before it begins. | Needs owner decision | Draft legal text needs Nigerian lawyer review before launch. |
+| `pages.privacy.document.sections.sharing.p2` | Retention periods and deletion steps are not final and need owner and legal decisions. | Needs owner decision | Draft legal text needs Nigerian lawyer review before launch. |
+| `pages.privacy.document.sections.choices.title` | Your choices | Needs owner decision | Draft legal text needs Nigerian lawyer review before launch. |
+| `pages.privacy.document.sections.choices.p1` | You can change the theme and language controls in the site header. You can leave the site at any time. | Needs owner decision | Draft legal text needs Nigerian lawyer review before launch. |
+| `pages.privacy.document.sections.choices.p2` | Questions about this draft should wait for a published contact channel or use the FAQ while Pryvo is pre-launch. | Needs owner decision | Draft legal text needs Nigerian lawyer review before launch. |
+| `pages.privacy.final.title` | Questions and updates | Needs owner decision | Draft legal text needs Nigerian lawyer review before launch. |
+| `pages.privacy.final.lead` | This draft will change after legal review. Check the FAQ for current pre-launch answers. | Needs owner decision | Draft legal text needs Nigerian lawyer review before launch. |
+| `pages.privacy.final.faqCta` | Read the FAQ | Needs owner decision | Draft legal text needs Nigerian lawyer review before launch. |
+| `pages.privacy.final.contactCta` | Contact page | Needs owner decision | Draft legal text needs Nigerian lawyer review before launch. |
+| `pages.privacy.final.note` | Last updated: to be confirmed. Nigerian lawyer review is required before launch. | Needs owner decision | Draft legal text needs Nigerian lawyer review before launch. |
+| `pages.terms.title` | Terms of use, draft | Planned | Describes a product feature that is not live yet. |
+| `pages.terms.lead` | A draft set of terms for review. It covers this pre-launch website only and does not create a service contract. | Planned | Describes a product feature that is not live yet. |
+| `pages.terms.document.title` | Draft terms of use | Needs owner decision | Draft legal text needs Nigerian lawyer review before launch. |
+| `pages.terms.document.lead` | This draft will be reviewed by a Nigerian lawyer before launch. It is not a final agreement. | Needs owner decision | Draft legal text needs Nigerian lawyer review before launch. |
+| `pages.terms.document.draftNotice` | Draft for legal review. Do not treat this as a final set of terms. | Needs owner decision | Draft legal text needs Nigerian lawyer review before launch. |
+| `pages.terms.document.lastUpdated` | Last updated: to be confirmed | Needs owner decision | Draft legal text needs Nigerian lawyer review before launch. |
+| `pages.terms.document.tocLabel` | On this page | Needs owner decision | Draft legal text needs Nigerian lawyer review before launch. |
+| `pages.terms.document.sections.site.title` | Using this site | Needs owner decision | Draft legal text needs Nigerian lawyer review before launch. |
+| `pages.terms.document.sections.site.p1` | This website provides information about a service that is being prepared. You may read and share the pages for information. | Needs owner decision | Draft legal text needs Nigerian lawyer review before launch. |
+| `pages.terms.document.sections.site.p2` | There are no accounts and no forms on this website. It does not accept bookings, payments, messages or uploaded documents. | Needs owner decision | Draft legal text needs Nigerian lawyer review before launch. |
+| `pages.terms.document.sections.launch.title` | Pre-launch status | Needs owner decision | Draft legal text needs Nigerian lawyer review before launch. |
+| `pages.terms.document.sections.launch.p1` | Pryvo is not live. No booking, tracking, payment, verification decision or operator approval is available through this website today. | Needs owner decision | Draft legal text needs Nigerian lawyer review before launch. |
+| `pages.terms.document.sections.launch.p2` | Waitlist and operator pre-registration pages record interest only. They do not create an account or a contract. | Needs owner decision | Draft legal text needs Nigerian lawyer review before launch. |
+| `pages.terms.document.sections.marketplace.title` | The planned marketplace | Needs owner decision | Draft legal text needs Nigerian lawyer review before launch. |
+| `pages.terms.document.sections.marketplace.p1` | The planned service is a bridge between people who need to move something and operators who can move it. Pryvo is not a transport company. | Needs owner decision | Draft legal text needs Nigerian lawyer review before launch. |
+| `pages.terms.document.sections.marketplace.p2` | Roles, responsibilities and dispute rules will be set out in final terms before any transaction is possible. | Needs owner decision | Draft legal text needs Nigerian lawyer review before launch. |
+| `pages.terms.document.sections.accounts.title` | Accounts and verification | Needs owner decision | Draft legal text needs Nigerian lawyer review before launch. |
+| `pages.terms.document.sections.accounts.p1` | Any future account and verification process must be explained in final terms and in the privacy policy before it goes live. | Needs owner decision | Draft legal text needs Nigerian lawyer review before launch. |
+| `pages.terms.document.sections.accounts.p2` | The nine planned checks and five planned statuses on the safety page are drafts. They are not a promise of approval or a statement that anyone is verified today. | Needs owner decision | Draft legal text needs Nigerian lawyer review before launch. |
+| `pages.terms.document.sections.payments.title` | Payments and fees | Needs owner decision | Draft legal text needs Nigerian lawyer review before launch. |
+| `pages.terms.document.sections.payments.p1` | No price, fare, commission, payout timing or refund rule is confirmed on this website. | Needs owner decision | Draft legal text needs Nigerian lawyer review before launch. |
+| `pages.terms.document.sections.payments.p2` | Final payment and fee terms must be published before any payment feature opens. Nothing on this site invites a payment today. | Needs owner decision | Draft legal text needs Nigerian lawyer review before launch. |
+| `pages.terms.document.sections.content.title` | Site content and ownership | Needs owner decision | Draft legal text needs Nigerian lawyer review before launch. |
+| `pages.terms.document.sections.content.p1` | Text, layout and brand material on this site belong to Pryvo or to the owner of the supplied source material. Do not copy them for another service. | Needs owner decision | Draft legal text needs Nigerian lawyer review before launch. |
+| `pages.terms.document.sections.content.p2` | Photographs remain blocked for production until source, licence and release records are complete. | Needs owner decision | Draft legal text needs Nigerian lawyer review before launch. |
+| `pages.terms.document.sections.changes.title` | Changes to these terms | Needs owner decision | Draft legal text needs Nigerian lawyer review before launch. |
+| `pages.terms.document.sections.changes.p1` | This draft will change after legal review. The final version will be published before launch. | Needs owner decision | Draft legal text needs Nigerian lawyer review before launch. |
+| `pages.terms.document.sections.changes.p2` | No date is promised and no past version is represented as final. | Needs owner decision | Draft legal text needs Nigerian lawyer review before launch. |
+| `pages.terms.final.title` | Questions and updates | Needs owner decision | Draft legal text needs Nigerian lawyer review before launch. |
+| `pages.terms.final.lead` | Read the FAQ for current pre-launch answers. The contact page lists only confirmed channels. | Needs owner decision | Draft legal text needs Nigerian lawyer review before launch. |
+| `pages.terms.final.faqCta` | Read the FAQ | Needs owner decision | Draft legal text needs Nigerian lawyer review before launch. |
+| `pages.terms.final.contactCta` | Contact page | Needs owner decision | Draft legal text needs Nigerian lawyer review before launch. |
+| `pages.terms.final.note` | Last updated: to be confirmed. Nigerian lawyer review is required before launch. | Needs owner decision | Draft legal text needs Nigerian lawyer review before launch. |
+| `meta.pages.howItWorks.title` | How Pryvo is designed to work \| Pryvo | Planned | Describes a product feature that is not live yet. |
+| `meta.pages.howItWorks.description` | See the planned traveller and operator journeys. Pryvo is pre-launch and booking is not live. | Planned | Describes a product feature that is not live yet. |
+| `meta.pages.safety.title` | Safety and trust \| Pryvo | Planned | Describes a product feature that is not live yet. |
+| `meta.pages.safety.description` | See the planned checks, trip details and support stages. No verification or tracking is live. | Planned | Describes a product feature that is not live yet. |
+| `meta.pages.about.title` | About Pryvo \| Pryvo | Planned | Describes a product feature that is not live yet. |
+| `meta.pages.about.description` | Read why Pryvo is being built, the values behind the build and the next planned stages. | Planned | Describes a product feature that is not live yet. |
+| `meta.pages.faq.title` | Questions before launch \| Pryvo | Planned | Describes a product feature that is not live yet. |
+| `meta.pages.faq.description` | Clear answers about what Pryvo is today, what is planned and what still needs a decision. | Planned | Describes a product feature that is not live yet. |
+| `meta.pages.contact.title` | Contact Pryvo \| Pryvo | Planned | Describes a product feature that is not live yet. |
+| `meta.pages.contact.description` | See the published contact channels and the honest paths available while Pryvo is pre-launch. | Planned | Describes a product feature that is not live yet. |
+| `meta.pages.privacy.title` | Privacy notice draft \| Pryvo | Planned | Describes a product feature that is not live yet. |
+| `meta.pages.privacy.description` | A draft privacy notice for this pre-launch website. A Nigerian lawyer must review it before launch. | Planned | Describes a product feature that is not live yet. |
+| `meta.pages.terms.title` | Terms of use draft \| Pryvo | Planned | Describes a product feature that is not live yet. |
+| `meta.pages.terms.description` | A draft set of terms for this pre-launch website. A Nigerian lawyer must review it before launch. | Planned | Describes a product feature that is not live yet. |
+| `common.pauseSlides` | Pause background slides | Planned | Describes a product feature that is not live yet. |
+| `common.playSlides` | Play background slides | Planned | Describes a product feature that is not live yet. |
+| `media.howItWorksBg1` | Passenger seats inside a vehicle, used as a decorative hero background. | Needs owner decision | Owner must confirm the photo description, source, licence and release status. |
+| `media.howItWorksBg2` | Vehicles at a road stop, used as a decorative hero background. | Needs owner decision | Owner must confirm the photo description, source, licence and release status. |
+| `media.howItWorksBg3` | A road journey scene, used as a decorative hero background. | Needs owner decision | Owner must confirm the photo description, source, licence and release status. |
+| `media.safetyAndTrustBg1` | Commercial vehicles at a road stop, used as a decorative hero background. | Needs owner decision | Owner must confirm the photo description, source, licence and release status. |
+| `media.safetyAndTrustBg2` | A transport scene with people nearby, used as a decorative hero background. | Needs owner decision | Owner must confirm the photo description, source, licence and release status. |
+| `media.safetyAndTrustBg3` | Vehicles on a Nigerian route, used as a decorative hero background. | Needs owner decision | Owner must confirm the photo description, source, licence and release status. |
+| `notFound.title` | We could not find that page. | Planned | Describes a product feature that is not live yet. |
+| `notFound.description` | The link may be old, or the page may have moved. You can go back home or join the waitlist. | Planned | Describes a product feature that is not live yet. |
+| `notFound.ctaHome` | Go to home | Planned | Describes a product feature that is not live yet. |
+| `notFound.ctaWaitlist` | Join the waitlist | Planned | Describes a product feature that is not live yet. |
+| `notFound.ctaTravel` | Explore travel | Planned | Describes a product feature that is not live yet. |
+| `notFound.ctaOperators` | For operators | Planned | Describes a product feature that is not live yet. |
+| `notFound.ctaContact` | Contact Pryvo | Planned | Describes a product feature that is not live yet. |

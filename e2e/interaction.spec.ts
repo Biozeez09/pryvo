@@ -312,3 +312,266 @@ test.describe("FAQ disclosure", () => {
       .not.toBe(defaultBackground);
   });
 });
+
+test.describe("Stage 3B accessible tabs", () => {
+  async function openTabs(page: Page, path: string) {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto(path, { waitUntil: "load" });
+    await page.evaluate(() => document.fonts.ready);
+  }
+
+  test("how it works switches with mouse and arrow keys", async ({ page }) => {
+    await openTabs(page, "/en/how-it-works/");
+
+    const tablist = page.getByRole("tablist");
+    await expect(tablist).toBeVisible();
+    const tabs = page.getByRole("tab");
+    await expect(tabs).toHaveCount(2);
+    await expect(tabs.first()).toHaveAttribute("aria-selected", "true");
+
+    const panels = page.locator('[role="tabpanel"]');
+    await expect(panels).toHaveCount(2);
+    expect(
+      await panels.evaluateAll((nodes) => nodes.map((node) => (node as HTMLElement).hidden)),
+    ).toEqual([false, true]);
+
+    await tabs.nth(1).click();
+    await expect(tabs.nth(1)).toHaveAttribute("aria-selected", "true");
+    expect(
+      await panels.evaluateAll((nodes) => nodes.map((node) => (node as HTMLElement).hidden)),
+    ).toEqual([true, false]);
+
+    await tabs.nth(1).focus();
+    await page.keyboard.press("ArrowRight");
+    await expect(tabs.first()).toHaveAttribute("aria-selected", "true");
+    await expect(tabs.first()).toBeFocused();
+    await page.keyboard.press("ArrowLeft");
+    await expect(tabs.nth(1)).toHaveAttribute("aria-selected", "true");
+    await expect(tabs.nth(1)).toBeFocused();
+    await page.keyboard.press("Home");
+    await expect(tabs.first()).toHaveAttribute("aria-selected", "true");
+    await page.keyboard.press("End");
+    await expect(tabs.nth(1)).toHaveAttribute("aria-selected", "true");
+  });
+
+  test("safety keeps three stages and all panels in the HTML", async ({ page }) => {
+    await openTabs(page, "/en/safety/");
+
+    const tabs = page.getByRole("tab");
+    const panels = page.locator('[role="tabpanel"]');
+    await expect(tabs).toHaveCount(3);
+    await expect(panels).toHaveCount(3);
+
+    for (const index of [0, 1, 2]) {
+      await tabs.nth(index).click();
+      const hidden = await panels.evaluateAll((nodes) =>
+        nodes.map((node) => (node as HTMLElement).hidden),
+      );
+      expect(hidden[index]).toBe(false);
+      expect(hidden.filter((item) => !item)).toHaveLength(1);
+    }
+
+    await tabs.nth(2).focus();
+    await page.keyboard.press("ArrowRight");
+    await expect(tabs.first()).toHaveAttribute("aria-selected", "true");
+  });
+});
+
+test.describe("Stage 3B FAQ disclosures", () => {
+  test("answers stay in HTML and open with keyboard", async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto("/en/faq/", { waitUntil: "load" });
+    await page.evaluate(() => document.fonts.ready);
+
+    const first = page.locator("#faq-general button").first();
+    const panelId = await first.getAttribute("aria-controls");
+    expect(panelId).toBeTruthy();
+
+    await expect(first).toHaveAttribute("aria-expanded", "false");
+    const panel = page.locator(`#${panelId}`);
+    await expect(panel).toBeAttached();
+    expect(await panel.evaluate((node) => (node as HTMLElement).hidden)).toBe(true);
+
+    await first.click();
+    await expect(first).toHaveAttribute("aria-expanded", "true");
+    expect(await panel.evaluate((node) => (node as HTMLElement).hidden)).toBe(false);
+    await expect(panel).toContainText("trusted digital bridge");
+
+    await first.focus();
+    await page.keyboard.press("Enter");
+    await expect(first).toHaveAttribute("aria-expanded", "false");
+    await page.keyboard.press("Space");
+    await expect(first).toHaveAttribute("aria-expanded", "true");
+  });
+});
+
+test.describe("footer layout", () => {
+  const locales = ["en", "ha", "ar"] as const;
+  const widths = [360, 390, 768, 1024, 1440] as const;
+
+  for (const locale of locales) {
+    test(`${locale} has no horizontal overflow at five widths`, async ({ page }) => {
+      await page.goto(`/${locale}/`, { waitUntil: "load" });
+
+      for (const width of widths) {
+        await page.setViewportSize({ width, height: 900 });
+        await page.evaluate(() => document.fonts.ready);
+
+        const overflow = await page.evaluate(() => ({
+          document: document.documentElement.scrollWidth - window.innerWidth,
+          body: document.body.scrollWidth - window.innerWidth,
+        }));
+
+        expect(overflow.document, `${locale} ${width}px document overflow`).toBeLessThanOrEqual(0);
+        expect(overflow.body, `${locale} ${width}px body overflow`).toBeLessThanOrEqual(0);
+      }
+    });
+  }
+
+  test("four footer headings share one row at 1440px without a logo", async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto("/en/", { waitUntil: "load" });
+    await page.evaluate(() => document.fonts.ready);
+
+    const headings = page.locator("footer nav[aria-labelledby] h2");
+    await expect(headings).toHaveCount(4);
+
+    const tops = await headings.evaluateAll((nodes) =>
+      nodes.map((node) => Math.round(node.getBoundingClientRect().top)),
+    );
+    expect(new Set(tops).size, `heading tops: ${tops.join(", ")}`).toBe(1);
+    await expect(page.locator("footer img")).toHaveCount(0);
+  });
+});
+
+test.describe("route progress", () => {
+  test("an internal link shows then clears the top bar", async ({ page }) => {
+    await openHome(page, "light");
+
+    const bar = page.locator("[data-route-progress]");
+    await expect(bar).toHaveAttribute("data-state", "idle");
+
+    await travelLink(page).click({ noWaitAfter: true });
+    await expect(bar).toHaveAttribute("data-state", "active", { timeout: 2_000 });
+    await expect(page).toHaveURL(/\/en\/travel\/$/);
+    await expect(bar).toHaveAttribute("data-state", "idle", { timeout: 5_000 });
+    await expect(bar.locator("div")).toHaveCSS("opacity", "0");
+  });
+});
+
+test.describe("film autoplay", () => {
+  async function openFilm(page: Page, width: number) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto("/en/", { waitUntil: "load" });
+    await page.locator("#film").scrollIntoViewIfNeeded();
+    await expect(page.locator("#film [data-film-state]")).toHaveAttribute(
+      "data-film-state",
+      "playing",
+      { timeout: 12_000 },
+    );
+  }
+
+  async function measureFirstView(page: Page, width: number, expectedTier: string) {
+    const session = await page.context().newCDPSession(page);
+    const urls = new Map<string, string>();
+    const received = new Map<string, number>();
+
+    await session.send("Network.enable");
+    await session.send("Network.setCacheDisabled", { cacheDisabled: true });
+    session.on(
+      "Network.requestWillBeSent",
+      (event: { requestId: string; request: { url: string } }) => {
+        urls.set(event.requestId, event.request.url);
+      },
+    );
+    session.on(
+      "Network.dataReceived",
+      (event: { requestId: string; encodedDataLength: number }) => {
+        const url = urls.get(event.requestId) ?? "";
+        if (url.includes("/videos/advert-")) {
+          received.set(event.requestId, (received.get(event.requestId) ?? 0) + event.encodedDataLength);
+        }
+      },
+    );
+
+    await openFilm(page, width);
+    await expect
+      .poll(() =>
+        page.locator("#film video").evaluate((element) => (element as HTMLVideoElement).currentSrc),
+      )
+      .toContain(expectedTier);
+    await page.waitForTimeout(2_500);
+
+    const bytes = [...received.values()].reduce((total, value) => total + value, 0);
+    console.warn(`Film first view at ${width}px loaded ${bytes} bytes for ${expectedTier}`);
+    expect(bytes).toBeGreaterThan(0);
+    await session.detach();
+  }
+
+  test("plays muted, advances, pauses offscreen and unmutes", async ({ page }) => {
+    await openFilm(page, 1440);
+
+    const film = page.locator("#film [data-film-state]");
+    const video = page.locator("#film video");
+
+    await expect
+      .poll(() => video.evaluate((element) => (element as HTMLVideoElement).muted))
+      .toBe(true);
+    await expect
+      .poll(() => video.evaluate((element) => (element as HTMLVideoElement).paused))
+      .toBe(false);
+    await expect
+      .poll(
+        () => video.evaluate((element) => (element as HTMLVideoElement).currentTime),
+        { timeout: 15_000 },
+      )
+      .toBeGreaterThan(0.1);
+
+    await page.evaluate(() => window.scrollTo(0, 0));
+    await expect
+      .poll(() => video.evaluate((element) => (element as HTMLVideoElement).paused))
+      .toBe(true);
+    await expect(film).toHaveAttribute("data-film-state", "poster-offscreen");
+
+    await page.locator("#film").scrollIntoViewIfNeeded();
+    await expect(film).toHaveAttribute("data-film-state", "playing", { timeout: 12_000 });
+
+    const unmute = page.locator('#film button[aria-label="Unmute video"]');
+    await expect(unmute).toBeVisible();
+    await unmute.click();
+    await expect
+      .poll(() => video.evaluate((element) => (element as HTMLVideoElement).muted))
+      .toBe(false);
+  });
+
+  test("reports real bytes for the desktop tier", async ({ page }) => {
+    await measureFirstView(page, 1440, "advert-1080.webm");
+  });
+
+  test("reports real bytes for the 540 tier", async ({ page }) => {
+    await measureFirstView(page, 360, "advert-540.webm");
+  });
+
+  test.describe("reduced motion", () => {
+    test.use({ reducedMotion: "reduce" });
+
+    test("holds the poster and shows the play button", async ({ page }) => {
+      await page.setViewportSize({ width: 1440, height: 900 });
+      await page.goto("/en/", { waitUntil: "load" });
+      await page.locator("#film").scrollIntoViewIfNeeded();
+
+      await expect(page.locator("#film [data-film-state]")).toHaveAttribute(
+        "data-film-state",
+        "poster-reduced-motion",
+      );
+      await expect(
+        page.locator('#film button[aria-label="Play video"]').first(),
+      ).toBeVisible();
+      await expect
+        .poll(() =>
+          page.locator("#film video").evaluate((element) => (element as HTMLVideoElement).paused),
+        )
+        .toBe(true);
+    });
+  });
+});

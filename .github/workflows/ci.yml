@@ -46,6 +46,9 @@ jobs:
       - name: Dashes
         run: npm run check:dashes
 
+      - name: Review placeholders
+        run: npm run check:report-placeholders
+
       - name: Claims register
         run: npm run check:claims
 

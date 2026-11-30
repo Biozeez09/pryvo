@@ -3,7 +3,6 @@ import { getTranslations } from "next-intl/server";
 
 import { Button } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
-import { RouteLine, RouteNode } from "@/components/ui/route";
 import { Section } from "@/components/ui/section";
 import { SectionHeading } from "@/components/ui/section-heading";
 
@@ -16,14 +15,6 @@ export async function HomeCta() {
       aria-labelledby="cta-title"
       className="bg-brand corridor-texture text-on-dark relative isolate overflow-hidden"
     >
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-1/2 -z-10 flex items-center gap-3 px-4 opacity-30"
-      >
-        <RouteNode />
-        <RouteLine className="flex-1" />
-        <RouteNode live />
-      </div>
       <div
         aria-hidden="true"
         className="pointer-events-none absolute end-[-8rem] top-[-8rem] -z-10 size-72 rounded-full bg-[radial-gradient(circle,rgb(16_185_129/0.18),transparent_65%)]"

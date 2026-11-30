@@ -4,7 +4,6 @@ import type { ReactNode } from "react";
 
 import { Button, type ButtonVariant } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
-import { RouteLine, RouteNode } from "@/components/ui/route";
 import { cn } from "@/lib/cn";
 import { Link } from "@/i18n/navigation";
 
@@ -22,6 +21,8 @@ type PageShellProps = {
   heroBackdrop?: ReactNode;
   heroBackdropClass?: string;
   heroOverlayClass?: string;
+  heroClassName?: string;
+  showClosingCta?: boolean;
 };
 
 export async function PageShell({
@@ -32,6 +33,8 @@ export async function PageShell({
   heroBackdrop,
   heroBackdropClass,
   heroOverlayClass,
+  heroClassName,
+  showClosingCta = true,
 }: PageShellProps) {
   const t = await getTranslations("pageShell");
   const tCommon = await getTranslations("common");
@@ -43,13 +46,10 @@ export async function PageShell({
         className={cn(
           "corridor-texture bg-brand relative overflow-hidden pt-28 pb-16 md:pt-40 md:pb-20",
           heroBackdrop ? (heroBackdropClass ?? "travel-hero") : undefined,
+          heroClassName,
         )}
       >
-        {heroBackdrop ? (
-          <div className="absolute inset-0" aria-hidden="true">
-            {heroBackdrop}
-          </div>
-        ) : null}
+        {heroBackdrop ? <div className="absolute inset-0">{heroBackdrop}</div> : null}
         {heroBackdrop ? (
           <div
             className={cn("absolute inset-0", heroOverlayClass ?? "travel-hero-overlay")}
@@ -91,42 +91,35 @@ export async function PageShell({
               ))}
             </div>
           ) : null}
-
-          <div
-            aria-hidden="true"
-            className="mt-9 flex max-w-xs items-center gap-3 [--pryvo-route-line:rgba(255,255,255,0.4)] [--pryvo-route-node:#ffffff]"
-          >
-            <RouteNode />
-            <RouteLine className="flex-1" />
-            <RouteNode className="border-on-dark bg-transparent" />
-          </div>
         </Container>
       </section>
 
       {children}
 
-      <section
-        aria-labelledby="page-cta-title"
-        className="corridor-texture bg-brand relative overflow-hidden"
-      >
-        <Container className="section-y">
-          <div className="max-w-2xl">
-            <h2 id="page-cta-title" className="type-h2 text-on-dark">
-              {t("ctaTitle")}
-            </h2>
-            <p className="type-lead text-on-dark/85 measure mt-4">{t("ctaLead")}</p>
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <Button href="/waitlist" variant="primary" size="lg">
-                {t("ctaPrimary")}
-                <ArrowRight className="rtl-flip size-5" aria-hidden="true" />
-              </Button>
-              <Button href="/operator-preregistration" variant="accent" size="lg">
-                {t("ctaSecondary")}
-              </Button>
+      {showClosingCta ? (
+        <section
+          aria-labelledby="page-cta-title"
+          className="corridor-texture bg-brand relative overflow-hidden"
+        >
+          <Container className="section-y">
+            <div className="max-w-2xl">
+              <h2 id="page-cta-title" className="type-h2 text-on-dark">
+                {t("ctaTitle")}
+              </h2>
+              <p className="type-lead text-on-dark/85 measure mt-4">{t("ctaLead")}</p>
+              <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+                <Button href="/waitlist" variant="primary" size="lg">
+                  {t("ctaPrimary")}
+                  <ArrowRight className="rtl-flip size-5" aria-hidden="true" />
+                </Button>
+                <Button href="/operator-preregistration" variant="accent" size="lg">
+                  {t("ctaSecondary")}
+                </Button>
+              </div>
             </div>
-          </div>
-        </Container>
-      </section>
+          </Container>
+        </section>
+      ) : null}
     </>
   );
 }

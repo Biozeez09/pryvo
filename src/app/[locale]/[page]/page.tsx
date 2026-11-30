@@ -2,9 +2,15 @@ import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 
+import { AboutPage } from "@/components/pages/about-page";
 import { BusinessesPage } from "@/components/pages/businesses-page";
+import { ContactPage } from "@/components/pages/contact-page";
+import { FaqPage } from "@/components/pages/faq-page";
+import { HowItWorksPage } from "@/components/pages/how-it-works-page";
+import { LegalPage } from "@/components/pages/legal-page";
 import { OperatorsPage } from "@/components/pages/operators-page";
 import { PlaceholderPage } from "@/components/pages/placeholder-page";
+import { SafetyPage } from "@/components/pages/safety-page";
 import { SendGoodsPage } from "@/components/pages/send-goods-page";
 import { TravelPage } from "@/components/pages/travel-page";
 import { isLocale, openGraphLocales } from "@/config/locales";
@@ -16,6 +22,16 @@ import { canonicalPath, languageAlternates } from "@/lib/metadata";
 type ContentPageProps = {
   params: Promise<{ locale: string; page: string }>;
 };
+
+const pagesWithUniqueMeta = [
+  "howItWorks",
+  "safety",
+  "about",
+  "faq",
+  "contact",
+  "privacy",
+  "terms",
+] as const;
 
 export const dynamicParams = false;
 
@@ -33,8 +49,11 @@ export async function generateMetadata({ params }: ContentPageProps): Promise<Me
 
   const tMeta = await getTranslations({ locale, namespace: "meta" });
   const tPages = await getTranslations({ locale, namespace: "pages" });
-  const title = tPages(`${entry.key}.title`);
-  const description = tPages(`${entry.key}.lead`);
+  const hasUniqueMeta = (pagesWithUniqueMeta as readonly string[]).includes(entry.key);
+  const title = hasUniqueMeta ? tMeta(`pages.${entry.key}.title`) : tPages(`${entry.key}.title`);
+  const description = hasUniqueMeta
+    ? tMeta(`pages.${entry.key}.description`)
+    : tPages(`${entry.key}.lead`);
   const canonical = canonicalPath(locale, page);
 
   return {
@@ -88,6 +107,20 @@ export default async function ContentPage({ params }: ContentPageProps) {
       return <SendGoodsPage />;
     case "businesses":
       return <BusinessesPage />;
+    case "how-it-works":
+      return <HowItWorksPage />;
+    case "safety":
+      return <SafetyPage />;
+    case "about":
+      return <AboutPage />;
+    case "faq":
+      return <FaqPage />;
+    case "contact":
+      return <ContactPage />;
+    case "privacy":
+      return <LegalPage page="privacy" />;
+    case "terms":
+      return <LegalPage page="terms" />;
     default:
       return <PlaceholderPage titleKey={entry.key} />;
   }

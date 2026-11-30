@@ -9,6 +9,7 @@ import type { ReactNode } from "react";
 import "../globals.css";
 import { Footer } from "@/components/layout/footer";
 import { Header } from "@/components/layout/header";
+import { RouteProgress } from "@/components/layout/route-progress";
 import { SkipLink } from "@/components/layout/skip-link";
 import { cairo, notoSans, poppins, spaceGrotesk } from "@/config/fonts";
 import { isLocale, localeDirections, openGraphLocales } from "@/config/locales";
@@ -173,6 +174,7 @@ export default async function LocaleLayout({ children, params }: LocaleLayoutPro
         >
           <NextIntlClientProvider locale={locale} messages={clientMessages} timeZone="Africa/Lagos">
             <SkipLink />
+            <RouteProgress />
             <Header />
             <main id="main-content">{children}</main>
             <Footer />

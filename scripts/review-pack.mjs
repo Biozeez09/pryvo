@@ -693,6 +693,7 @@ function createStaticServer(directory) {
 }
 
 async function captureScreenshots(server, stage) {
+  const stageNumber = Number.parseInt(stage, 10);
   const address = server.address();
   const port = typeof address === "object" && address ? address.port : 0;
   const baseUrl = `http://127.0.0.1:${port}`;
@@ -724,7 +725,7 @@ async function captureScreenshots(server, stage) {
     beforeShot,
     fullPage = false,
     skipFinal = false,
-    path = "/",
+    routePath = "/",
   }) {
     const context = await browser.newContext({
       viewport: { width, height },
@@ -747,7 +748,7 @@ async function captureScreenshots(server, stage) {
     );
 
     const page = await context.newPage();
-    await page.goto(`${baseUrl}/${locale}${path}`, { waitUntil: "load" });
+    await page.goto(`${baseUrl}/${locale}${routePath}`, { waitUntil: "load" });
     await page.evaluate(() => document.fonts.ready);
     await page.waitForTimeout(300);
 
@@ -764,7 +765,7 @@ async function captureScreenshots(server, stage) {
     await page.screenshot({
       path: path.join(screenshotsDir, `${name}.jpg`),
       type: "jpeg",
-      quality: 60,
+      quality: 45,
       fullPage,
     });
 
@@ -787,7 +788,7 @@ async function captureScreenshots(server, stage) {
     }
   }
 
-  if (stage >= 3) {
+  if (stageNumber >= 3) {
     const corePageSlugs = ["operators", "travel", "send-goods", "businesses"];
     for (const locale of ["en", "ar"]) {
       for (const theme of themes) {
@@ -799,7 +800,7 @@ async function captureScreenshots(server, stage) {
               theme,
               width: preset.width,
               height: preset.height,
-              path: `/${corePage}/`,
+              routePath: `/${corePage}/`,
               name: `${corePage}-${locale}-${theme}-${preset.label}-full`,
               fullPage: true,
             });
@@ -815,8 +816,46 @@ async function captureScreenshots(server, stage) {
         theme: "light",
         width: 1440,
         height: 900,
-        path: `/${corePage}/`,
+        routePath: `/${corePage}/`,
         name: `${corePage}-ha-light-desktop-full`,
+        fullPage: true,
+      });
+    }
+  }
+
+  if (stageNumber >= 3 && stage.toLowerCase().startsWith("3b")) {
+    const contentPageSlugs = [
+      "how-it-works",
+      "safety",
+      "about",
+      "faq",
+      "contact",
+      "privacy",
+      "terms",
+    ];
+    for (const locale of ["en", "ar"]) {
+      for (const contentPage of contentPageSlugs) {
+        log(`Screenshot ${contentPage} ${locale} light desktop full page`);
+        await capture({
+          locale,
+          theme: "light",
+          width: 1440,
+          height: 900,
+          routePath: `/${contentPage}/`,
+          name: `${contentPage}-${locale}-light-desktop-full`,
+          fullPage: true,
+        });
+      }
+    }
+    for (const contentPage of contentPageSlugs) {
+      log(`Screenshot ${contentPage} ha light desktop full page`);
+      await capture({
+        locale: "ha",
+        theme: "light",
+        width: 1440,
+        height: 900,
+        routePath: `/${contentPage}/`,
+        name: `${contentPage}-ha-light-desktop-full`,
         fullPage: true,
       });
     }
@@ -905,7 +944,7 @@ async function captureScreenshots(server, stage) {
         await film.screenshot({
           path: path.join(screenshotsDir, `en-${theme}-film.jpg`),
           type: "jpeg",
-          quality: 60,
+          quality: 45,
         });
       },
     });
@@ -925,7 +964,7 @@ async function captureScreenshots(server, stage) {
         await footer.screenshot({
           path: path.join(screenshotsDir, `en-${theme}-footer.jpg`),
           type: "jpeg",
-          quality: 60,
+          quality: 45,
         });
       },
     });
@@ -971,14 +1010,14 @@ async function captureScreenshots(server, stage) {
         await button.screenshot({
           path: path.join(screenshotsDir, `button-${variant}-default.jpg`),
           type: "jpeg",
-          quality: 60,
+          quality: 45,
         });
         await button.hover();
         await page.waitForTimeout(250);
         await button.screenshot({
           path: path.join(screenshotsDir, `button-${variant}-hover.jpg`),
           type: "jpeg",
-          quality: 60,
+          quality: 45,
         });
         await page.mouse.move(0, 0);
         await page.waitForTimeout(220);
@@ -1011,7 +1050,7 @@ async function captureScreenshots(server, stage) {
       await page.locator("#favicon-preview").screenshot({
         path: path.join(screenshotsDir, "favicon-64.jpg"),
         type: "jpeg",
-        quality: 60,
+        quality: 45,
       });
     },
   });
@@ -1030,7 +1069,7 @@ async function captureScreenshots(server, stage) {
     await page.screenshot({
       path: path.join(screenshotsDir, "logo-previews.jpg"),
       type: "jpeg",
-      quality: 60,
+      quality: 45,
       fullPage: true,
     });
     await page.close();
@@ -1175,6 +1214,7 @@ async function main() {
   results.push(runCheck("check-i18n", ["run", "check:i18n"]));
   results.push(runCheck("check-dashes", ["run", "check:dashes"]));
   results.push(runCheck("check-rules", ["run", "check:rules"]));
+  results.push(runCheck("check-report-placeholders", ["run", "check:report-placeholders"]));
   results.push(runCheck("check-contrast", ["run", "check:contrast"]));
   results.push(runCheck("check-claims", ["run", "check:claims"]));
   results.push(runCheck("scan-secrets", ["run", "scan:secrets"]));
@@ -1213,9 +1253,13 @@ async function main() {
     const address = server.address();
     const port = typeof address === "object" && address ? address.port : 0;
     results.push(
-      await runCheckAsync("a11y-smoke", ["run", "test:a11y-smoke"], {
-        PLAYWRIGHT_BASE_URL: `http://127.0.0.1:${port}`,
-      }),
+      await runCheckAsync(
+        "a11y-smoke",
+        ["run", "test:a11y-smoke", "--", "--timeout=300000"],
+        {
+          PLAYWRIGHT_BASE_URL: `http://127.0.0.1:${port}`,
+        },
+      ),
     );
     results.push(
       await runCheckAsync("hero", ["run", "test:hero"], {

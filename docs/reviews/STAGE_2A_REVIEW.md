@@ -115,6 +115,7 @@ The header uses two logo images toggled in CSS to avoid a theme flash and a hydr
 ## 4. The Route design language
 
 - Route line: 2px, dashed, using the border token mixed with transparency at 60 percent. Nodes are 12px circles with a 2px ring. The computed line is `stroke-width: 2px` and `stroke-dasharray: 3px, 3px`.
+- Stage 3B correction: the route line and node pair is no longer decorative. It is kept only for process steps, timelines, roadmaps and checklists. The inner page hero band, footer, final call to action band, film section and 404 hero use plain spacing instead. See `docs/decisions/0008-visual-simplification.md`.
 - Live dot: emerald dot with a soft pulsing ring. The pulse stops under reduced motion.
 - Corridor texture: a CSS radial dot grid at 4 percent white on navy bands only.
 - Section padding: 112px desktop, 80px tablet, 64px mobile.

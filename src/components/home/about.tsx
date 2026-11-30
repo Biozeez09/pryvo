@@ -5,7 +5,6 @@ import { MediaImage } from "@/components/media/media-image";
 import { Container } from "@/components/ui/container";
 import { IconTile } from "@/components/ui/icon-tile";
 import { Reveal } from "@/components/ui/reveal";
-import { RouteLine, RouteNode } from "@/components/ui/route";
 import { Section } from "@/components/ui/section";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { media } from "@/config/media";
@@ -59,11 +58,6 @@ export async function HomeAbout() {
                 aria-hidden="true"
                 className="from-brand/75 absolute inset-0 bg-gradient-to-t via-transparent to-transparent"
               />
-              <div className="[--pryvo-route-line:rgba(255,255,255,0.55)] [--pryvo-route-node:#ffffff] absolute inset-x-6 bottom-7 flex items-center gap-3">
-                <RouteNode />
-                <RouteLine className="flex-1" />
-                <RouteNode className="border-on-dark bg-transparent" />
-              </div>
             </div>
           </Reveal>
         </div>

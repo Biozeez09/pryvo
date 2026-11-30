@@ -53,6 +53,28 @@ const verticalStops = [
   [1, 0.72],
 ];
 
+const pageHorizontalStops = [
+  [0, 0.88],
+  [0.45, 0.82],
+  [1, 0.68],
+];
+
+const pageVerticalStops = [
+  [0, 0.24],
+  [0.55, 0.08],
+  [1, 0.42],
+];
+
+const pageViewports = [
+  { name: "desktop", width: 1440, height: 900 },
+  { name: "mobile", width: 390, height: 844 },
+];
+
+const pageRegions = {
+  headline: { x0: 0.04, x1: 0.62, y0: 0.24, y1: 0.54 },
+  intro: { x0: 0.04, x1: 0.56, y0: 0.52, y1: 0.72 },
+};
+
 function overlayAlpha(t, stops) {
   const clamped = Math.min(1, Math.max(0, t));
 
@@ -100,6 +122,52 @@ function bodyColor(background) {
     Math.round(255 * bodyMix + background[1] * (1 - bodyMix)),
     Math.round(255 * bodyMix + background[2] * (1 - bodyMix)),
   ];
+}
+
+function pageOverlayAlpha(x, y) {
+  const horizontal = overlayAlpha(x, pageHorizontalStops);
+  const vertical = overlayAlpha(y, pageVerticalStops);
+  return 1 - (1 - horizontal) * (1 - vertical);
+}
+
+function screenPosition(info, viewport, x, y) {
+  const imageAspect = info.width / info.height;
+  const viewportAspect = viewport.width / viewport.height;
+
+  if (imageAspect > viewportAspect) {
+    const visibleWidth = info.height * viewportAspect;
+    const xOffset = (info.width - visibleWidth) / 2;
+    return { x: (x - xOffset) / visibleWidth, y: y / info.height };
+  }
+
+  const visibleHeight = info.width / viewportAspect;
+  const yOffset = (info.height - visibleHeight) / 2;
+  return { x: x / info.width, y: (y - yOffset) / visibleHeight };
+}
+
+function coverPixels(info, viewport, region) {
+  const imageAspect = info.width / info.height;
+  const viewportAspect = viewport.width / viewport.height;
+
+  if (imageAspect > viewportAspect) {
+    const visibleWidth = info.height * viewportAspect;
+    const xOffset = (info.width - visibleWidth) / 2;
+    return {
+      x0: Math.floor(xOffset + region.x0 * visibleWidth),
+      x1: Math.floor(xOffset + region.x1 * visibleWidth),
+      y0: Math.floor(region.y0 * info.height),
+      y1: Math.floor(region.y1 * info.height),
+    };
+  }
+
+  const visibleHeight = info.width / viewportAspect;
+  const yOffset = (info.height - visibleHeight) / 2;
+  return {
+    x0: Math.floor(region.x0 * info.width),
+    x1: Math.floor(region.x1 * info.width),
+    y0: Math.floor(yOffset + region.y0 * visibleHeight),
+    y1: Math.floor(yOffset + region.y1 * visibleHeight),
+  };
 }
 
 const tempRoot = path.join(os.tmpdir(), `pryvo-contrast-${Date.now()}`);
@@ -193,6 +261,74 @@ for (const video of videos) {
   });
 }
 
+const mediaGenerated = JSON.parse(
+  fs.readFileSync(path.join(process.cwd(), "src", "config", "media.generated.json"), "utf8"),
+);
+const pageHeroResults = [];
+
+for (const [pageKey, slides] of Object.entries(mediaGenerated.pageHeroes)) {
+  for (const [slideIndex, slide] of slides.entries()) {
+    const file = path.join(process.cwd(), "public", slide.src.replace(/^\//, ""));
+
+    if (!fs.existsSync(file)) {
+      throw new Error(`Missing page hero ${slide.src}.`);
+    }
+
+    for (const viewport of pageViewports) {
+      const image = sharp(file).removeAlpha();
+      const { data, info } = await image.raw().toBuffer({ resolveWithObject: true });
+      const worst = {
+        headline: { ratio: Number.POSITIVE_INFINITY, position: null },
+        intro: { ratio: Number.POSITIVE_INFINITY, position: null },
+      };
+
+      for (const [regionName, region] of Object.entries(pageRegions)) {
+        const pixels = coverPixels(info, viewport, region);
+
+        for (let y = pixels.y0; y < pixels.y1; y += 3) {
+          for (let x = pixels.x0; x < pixels.x1; x += 3) {
+            const offset = (y * info.width + x) * info.channels;
+            const pixel = [data[offset], data[offset + 1], data[offset + 2]];
+            const { x: screenX, y: screenY } = screenPosition(info, viewport, x, y);
+            const alpha = pageOverlayAlpha(
+              Math.min(1, Math.max(0, screenX)),
+              Math.min(1, Math.max(0, screenY)),
+            );
+            const background = composite(pixel, navy, alpha);
+            const ratio =
+              regionName === "headline"
+                ? contrast(headline, background)
+                : contrast(bodyColor(background), background);
+
+            if (ratio < worst[regionName].ratio) {
+              worst[regionName] = {
+                ratio,
+                position: { x: Number(screenX.toFixed(3)), y: Number(screenY.toFixed(3)) },
+                alpha: Number(alpha.toFixed(3)),
+              };
+            }
+          }
+        }
+      }
+
+      pageHeroResults.push({
+        page: pageKey,
+        slide: slideIndex + 1,
+        src: slide.src,
+        viewport: viewport.name,
+        headline: {
+          ...worst.headline,
+          ratio: Number(worst.headline.ratio.toFixed(2)),
+        },
+        intro: {
+          ...worst.intro,
+          ratio: Number(worst.intro.ratio.toFixed(2)),
+        },
+      });
+    }
+  }
+}
+
 fs.rmSync(tempRoot, { recursive: true, force: true });
 
 const evidencePath = path.join(process.cwd(), "docs", "hero-contrast.json");
@@ -203,6 +339,10 @@ fs.writeFileSync(
       generatedAt: new Date().toISOString(),
       note: "Worst sampled frame contrast for the hero headline, accent words and body copy.",
       results,
+      pageHeroes: {
+        note: "Worst sampled contrast for each Stage 3B hero slide at desktop and mobile with the navy overlay applied.",
+        results: pageHeroResults,
+      },
     },
     null,
     2,
@@ -233,6 +373,22 @@ for (const result of results) {
   if (result.body.ratio < 4.5) {
     failed = true;
     console.error(`${result.name} body contrast is below 4.5:1.`);
+  }
+}
+
+for (const result of pageHeroResults) {
+  console.log(
+    `${result.page} slide ${result.slide} ${result.viewport}: headline worst ${result.headline.ratio}:1, intro worst ${result.intro.ratio}:1 at ${JSON.stringify(result.intro.position)} (overlay ${result.intro.alpha})`,
+  );
+
+  if (result.headline.ratio < 3) {
+    failed = true;
+    console.error(`${result.page} slide ${result.slide} ${result.viewport} headline is below 3:1.`);
+  }
+
+  if (result.intro.ratio < 4.5) {
+    failed = true;
+    console.error(`${result.page} slide ${result.slide} ${result.viewport} intro is below 4.5:1.`);
   }
 }
 
